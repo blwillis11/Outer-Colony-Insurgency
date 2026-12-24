@@ -12,10 +12,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Militia (both sides): Leader, Medic, MG, AT, Engineer and Scout, plus the first militia groups
 - Blackhorse: Engineer and Radio Operator
 - Peacekeepers: the M12A, M831A and M41 Warthogs have their own white paint with a blue stripe and vehicle numbers
+- Blackhorse: the MRAP and LSVs are black with M81 camo sides and a white horse head
 
 ### Fixed
 
 - Blackhorse groups now load and use units that exist
+- Blackhorse armed LSV is now based on `B_LSV_01_armed_F`; the class it used is not in the game
 - Blackhorse units no longer inherit an undefined vest and uniforms
 
 ##[1.2.0] - 10-01-2026

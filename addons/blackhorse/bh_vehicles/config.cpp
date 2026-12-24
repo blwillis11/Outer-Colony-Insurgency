@@ -42,8 +42,8 @@ class CfgVehicles {
         textureList[] = {};
     };
 
-    class B_LSV_01_armed_G_noMMG;
-    class OCI_Blackhorse_LSV_01_armed : B_LSV_01_armed_G_noMMG
+    class B_LSV_01_armed_F;
+    class OCI_Blackhorse_LSV_01_armed : B_LSV_01_armed_F
     {
         displayName="[OCI] Blackhorse LSV (Armed)";
         faction = "OCI_Blackhorse";
