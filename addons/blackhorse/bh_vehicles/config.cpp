@@ -100,6 +100,15 @@ class CfgVehicles {
         scope=2;
         side=2;
         crew = "oci_o_bh_pmg_s_soldier";
+        hiddenSelectionsTextures[] = {
+            "\z\OCI\addons\blackhorse\data\vehicles\M411_Body_CO.paa",
+            "\z\OCI\addons\blackhorse\data\vehicles\M411_Misc_CO.paa",
+            "\z\OCI\addons\blackhorse\data\vehicles\M411_WheelsCannon_CO.paa",
+            "\OPTRE_Vehicles\Bison\data\Bison_Seats_CO.paa",
+            "\OPTRE_Vehicles\Bison\data\Bison_Interior_CO.paa",
+            "\OPTRE_Vehicles\Bison\data\Bison_MFCDScreens_CO.paa"
+        };
+        textureList[] = {};
     };
 
     class OPTRE_UNSC_MH_144_Falcon;
@@ -112,6 +121,15 @@ class CfgVehicles {
         scope=2;
         side=2;
         crew = "oci_o_bh_pmg_s_soldier";
+        hiddenSelectionsTextures[] = {
+            "\z\OCI\addons\blackhorse\data\vehicles\Falcon_Main_CO.paa",
+            "\z\OCI\addons\blackhorse\data\vehicles\Falcon_Attachments_CO.paa",
+            "\OPTRE_Vehicles_Air\Falcon\data\falcon_interior_co.paa",
+            "\OPTRE_Vehicles_Air\Falcon\data\falcon_glass_ca.paa",
+            "\OPTRE_Vehicles_Air\Falcon\data\falcon_glass_ca.paa",
+            "\z\OCI\addons\blackhorse\data\vehicles\Falcon_Decal_CA.paa"
+        };
+        textureList[] = {};
     };
 
     class OPTRE_UNSC_MH_144S_Falcon;
@@ -124,5 +142,14 @@ class CfgVehicles {
         scope=2;
         side=2;
         crew = "oci_o_bh_pmg_s_soldier";
+        hiddenSelectionsTextures[] = {
+            "\z\OCI\addons\blackhorse\data\vehicles\Falcon_Main_CO.paa",
+            "\z\OCI\addons\blackhorse\data\vehicles\Falcon_Attachments_CO.paa",
+            "\OPTRE_Vehicles_Air\Falcon\data\falcon_interior_co.paa",
+            "\OPTRE_Vehicles_Air\Falcon\data\falcon_glass_ca.paa",
+            "\OPTRE_Vehicles_Air\Falcon\data\falcon_glass_ca.paa",
+            "\z\OCI\addons\blackhorse\data\vehicles\Falcon_Decal_CA.paa"
+        };
+        textureList[] = {};
     };
 };

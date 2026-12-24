@@ -102,6 +102,14 @@ class cfgVehicles
         scopeCurator = 2;
         side = 2;
         crew = "OCI_Peacekeeper_Rifleman";
+        hiddenSelectionsTextures[] =
+        {
+            "\z\OCI\addons\peacekeepers\data\vehicles\stallion\Truck_ext01_CO.paa",
+            "\z\OCI\addons\peacekeepers\data\vehicles\stallion\Truck_ext02_CO.paa",
+            "\z\OCI\addons\peacekeepers\data\vehicles\stallion\Truck_cargo_CO.paa",
+            "\A3\Structures_F\Data\Metal\Containers\Containers_colors_05_co.paa"
+        };
+        textureList[] = {};
     };
 
     class OPTRE_m1087_stallion_unsc;
@@ -115,6 +123,13 @@ class cfgVehicles
         scopeCurator = 2;
         side = 2;
         crew = "OCI_Peacekeeper_Rifleman";
+        hiddenSelectionsTextures[] =
+        {
+            "\z\OCI\addons\peacekeepers\data\vehicles\stallion\Truck_ext01_CO.paa",
+            "\z\OCI\addons\peacekeepers\data\vehicles\stallion\Truck_ext02_CO.paa",
+            "\z\OCI\addons\peacekeepers\data\vehicles\stallion\Truck_cargo_CO.paa"
+        };
+        textureList[] = {};
     };
 
     class OPTRE_m1087_stallion_unsc_medical;
@@ -128,5 +143,13 @@ class cfgVehicles
         scopeCurator = 2;
         side = 2;
         crew = "OCI_Peacekeeper_Rifleman";
+        hiddenSelectionsTextures[] =
+        {
+            "\z\OCI\addons\peacekeepers\data\vehicles\stallion\Truck_ext01_medical_CO.paa",
+            "\z\OCI\addons\peacekeepers\data\vehicles\stallion\Truck_ext02_CO.paa",
+            "\z\OCI\addons\peacekeepers\data\vehicles\stallion\Truck_cargo_medical_CO.paa",
+            "\z\OCI\addons\peacekeepers\data\vehicles\stallion\Truck_cover_CO.paa"
+        };
+        textureList[] = {};
     };
 };

@@ -12,7 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Militia (both sides): Leader, Medic, MG, AT, Engineer and Scout, plus the first militia groups
 - Blackhorse: Engineer and Radio Operator
 - Peacekeepers: the M12A, M831A and M41 Warthogs have their own white paint with a blue stripe and vehicle numbers
+- Peacekeepers: the three M1087 Stallions are white with a blue stripe; the medical one has a red stripe and a white cover
 - Blackhorse: the MRAP and LSVs are black with M81 camo sides and a white horse head
+- Blackhorse: the M411 and both Falcons are black with M81 camo, the horse head and BPG 13
 
 ### Fixed
 
