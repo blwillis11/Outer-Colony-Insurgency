@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Militia (both sides): the offroads, vans, jeep and quadbike spawn in worn yellow, teal or primer brown, picked at random, with the green sun (independent) or the red OCLF fist (OPFOR); the mortar is primer brown
 - OCLF Army: all 12 ground vehicles spawn in their region's camo (Woodland, Desert, Arctic, Tropic) with OCLF logos and accents in the OCLF blue-green
 - OCLF Army and Blackhorse: Crewman and Pilot units
+- ORCS: Rifleman (AT), Ammo Bearer, Assistant AT and UAV Operator, so all ORCS squads load complete
 - Vehicle groups: motorized and support groups for the Peacekeepers and Militia; motorized, mechanized and air groups for Blackhorse; Warthog patrol, Warthog transport squad and supply convoy for the OCLF
 
 ### Fixed
@@ -27,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - OCLF unmanned launchers and radars are run by AI again instead of riflemen
 - Peacekeeper vehicles are listed in `units[]`, so Zeus can place them
 - OCLF groups: recon and EOD groups named units that don't exist, drone teams used NATO drones, and the Warthog AT, AA and MG teams had more people than seats
+- OCLF Army Assistant AT now carries AT rockets instead of AA ones
 - Blackhorse groups now load and use units that exist
 - Blackhorse armed LSV is now based on `B_LSV_01_armed_F`; the class it used is not in the game
 - Blackhorse units no longer inherit an undefined vest and uniforms

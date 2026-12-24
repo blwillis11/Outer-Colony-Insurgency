@@ -64,7 +64,7 @@ class DOUBLES(PFACTION,Soldier_AAT): DOUBLES(PFACTION,Soldier_Support)
 	
 	displayName = "$STR_B_soldier_AAT_F0";
 
-	backpack = QUOTE(TRIPLES(BACKPACK,SUBCOMPONENT3,AA));
+	backpack = QUOTE(TRIPLES(BACKPACK,SUBCOMPONENT3,AT));
 };
 
 //--- Gunner (GMG)

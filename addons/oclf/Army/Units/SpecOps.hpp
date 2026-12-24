@@ -800,3 +800,135 @@ class DOUBLES(PFACTION,Soldier_Spotter): DOUBLES(PFACTION,Soldier_Sniper)
 		MAG_2(LIGHT)
 	};
 };
+
+//--- Rifleman (AT)
+class DOUBLES(PFACTION,Soldier_LAT): DOUBLES(PFACTION,Soldier_Base_04)
+{
+	dlc = Q(PREFIX);
+    author = AUTHOR;
+	SCOPE_S
+
+	cost = 130000;
+	threat[] = {0.8,0.8,0.3};
+
+	icon = "iconManAT";
+	role = "MissileSpecialist";
+
+	secondaryAmmoCoef = 0.5;
+
+	class SpeechVariants
+	{
+		class Default
+		{
+			speechSingular[] = {"veh_infantry_AT_s"};
+			speechPlural[] = {"veh_infantry_AT_p"};
+		};
+	};
+
+	textSingular = "$STR_A3_nameSound_veh_infantry_AT_s";
+	textPlural = "$STR_A3_nameSound_veh_infantry_AT_p";
+
+	nameSound = "veh_infantry_AT_s";
+
+	weapons[] = 
+	{
+		QUOTE(RIFLE),
+		QUOTE(PISTOL),
+		QUOTE(LAUNCHER),
+		"Throw",
+		"Put"
+	};
+	respawnWeapons[] = 
+	{
+		QUOTE(RIFLE),
+		QUOTE(PISTOL),
+		QUOTE(LAUNCHER),
+		"Throw",
+		"Put"
+	};
+
+	magazines[] = 
+	{
+		MAG_6(RIFLE_MAG),
+		MAG_2(PISTOL_MAG),
+		MAG_1(LAUNCHER_MAG),
+		MAG_1(FRAG),
+		MAG_1(SMOKE),
+		MAG_2(LIGHT)
+	};
+	respawnMagazines[] = 
+	{
+		MAG_6(RIFLE_MAG),
+		MAG_2(PISTOL_MAG),
+		MAG_1(LAUNCHER_MAG),
+		MAG_1(FRAG),
+		MAG_1(SMOKE),
+		MAG_2(LIGHT)
+	};
+
+	displayName = "$STR_B_soldier_LAT_F0";
+
+	backpack = QUOTE(TRIPLES(BACKPACK,SUBCOMPONENT3,AT));
+};
+
+//--- Ammo Bearer
+class DOUBLES(PFACTION,Soldier_A): DOUBLES(PFACTION,Soldier_Base_04)
+{
+	dlc = Q(PREFIX);
+    author = AUTHOR;
+	SCOPE_S
+	displayName = "$STR_B_Soldier_A_F0";
+
+	backpack = QUOTE(TRIPLES(BACKPACK,SUBCOMPONENT3,A));
+};
+
+//--- Assistant AT
+class DOUBLES(PFACTION,Soldier_AAT): DOUBLES(PFACTION,Soldier_Base_04)
+{
+	dlc = Q(PREFIX);
+    author = AUTHOR;
+	SCOPE_S
+
+	cost = 130000;
+
+	displayName = "$STR_B_soldier_AAT_F0";
+	role = "Assistant";
+
+	backpack = QUOTE(TRIPLES(BACKPACK,SUBCOMPONENT3,AT));
+};
+
+//--- UAV Operator
+class DOUBLES(PFACTION,Soldier_UAV): DOUBLES(PFACTION,Soldier_Base_04)
+{
+	dlc = QUOTE(PREFIX);
+
+	scope = 2;
+
+	displayName = "$STR_A3_B_SOLDIER_UAV_F0";
+
+	linkedItems[] = 
+	{
+		QUOTE(VEST_FLAKCOLLAR),
+		QUOTE(HELMET),
+		QUOTE(ITEM_MAP),
+		QUOTE(ITEM_COMPASS),
+		QUOTE(ITEM_WATCH),
+		QUOTE(ITEM_RADIO),
+		QUOTE(TERMINAL)
+	};
+	respawnLinkedItems[] = 
+	{
+		QUOTE(VEST_FLAKCOLLAR),
+		QUOTE(HELMET),
+		QUOTE(ITEM_MAP),
+		QUOTE(ITEM_COMPASS),
+		QUOTE(ITEM_WATCH),
+		QUOTE(ITEM_RADIO),
+		QUOTE(TERMINAL)
+	};
+
+	backpack = "O_UAV_01_backpack_F";
+	
+	role = "SpecialOperative";
+	uavHacker = 1;
+};
