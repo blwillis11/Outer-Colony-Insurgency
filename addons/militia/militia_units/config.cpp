@@ -9,10 +9,22 @@ class CfgPatches
             "OCI_INDFOR_Militiaman_SMG",
             "OCI_INDFOR_Militiaman_DMR",
             "OCI_INDFOR_Militiaman_SG",
+            "OCI_INDFOR_Militiaman_Leader",
+            "OCI_INDFOR_Militiaman_Medic",
+            "OCI_INDFOR_Militiaman_MG",
+            "OCI_INDFOR_Militiaman_AT",
+            "OCI_INDFOR_Militiaman_Engineer",
+            "OCI_INDFOR_Militiaman_Scout",
             "OCI_OPFOR_Militiaman_AR",
             "OCI_OPFOR_Militiaman_SMG",
             "OCI_OPFOR_Militiaman_DMR",
-            "OCI_OPFOR_Militiaman_SG"
+            "OCI_OPFOR_Militiaman_SG",
+            "OCI_OPFOR_Militiaman_Leader",
+            "OCI_OPFOR_Militiaman_Medic",
+            "OCI_OPFOR_Militiaman_MG",
+            "OCI_OPFOR_Militiaman_AT",
+            "OCI_OPFOR_Militiaman_Engineer",
+            "OCI_OPFOR_Militiaman_Scout"
         };
         requiredAddons[] =
         {
@@ -23,6 +35,101 @@ class CfgPatches
 class EventHandlers;
 class CfgVehicles
 {
+    // Pre-filled backpacks, shared by both sides
+    class B_FieldPack_khk;
+    class B_AssaultPack_rgr;
+    class OCI_Militia_Backpack_Medic: B_AssaultPack_rgr
+    {
+        scope = 1;
+        class TransportMagazines {};
+        class TransportItems
+        {
+            class _xx_Medikit
+            {
+                name = "Medikit";
+                count = 1;
+            };
+            class _xx_FirstAidKit
+            {
+                name = "FirstAidKit";
+                count = 5;
+            };
+            class _xx_ACE_packingBandage
+            {
+                name = "ACE_packingBandage";
+                count = 10;
+            };
+            class _xx_ACE_elasticBandage
+            {
+                name = "ACE_elasticBandage";
+                count = 10;
+            };
+            class _xx_ACE_splint
+            {
+                name = "ACE_splint";
+                count = 2;
+            };
+            class _xx_ACE_bloodIV_500
+            {
+                name = "ACE_bloodIV_500";
+                count = 2;
+            };
+        };
+        class TransportWeapons {};
+    };
+    class OCI_Militia_Backpack_MG: B_FieldPack_khk
+    {
+        scope = 1;
+        class TransportMagazines
+        {
+            class _xx_OCI_100rnd_762x51_Mag
+            {
+                magazine = "OCI_100rnd_762x51_Mag";
+                count = 2;
+            };
+        };
+        class TransportItems {};
+        class TransportWeapons {};
+    };
+    class OCI_Militia_Backpack_AT: B_FieldPack_khk
+    {
+        scope = 1;
+        class TransportMagazines
+        {
+            class _xx_OCI_1Rnd_50x137_HEAT
+            {
+                magazine = "OCI_1Rnd_50x137_HEAT";
+                count = 2;
+            };
+            class _xx_OCI_1Rnd_50x137_HE
+            {
+                magazine = "OCI_1Rnd_50x137_HE";
+                count = 1;
+            };
+        };
+        class TransportItems {};
+        class TransportWeapons {};
+    };
+    class OCI_Militia_Backpack_Engineer: B_FieldPack_khk
+    {
+        scope = 1;
+        class TransportMagazines {};
+        class TransportItems
+        {
+            class _xx_ToolKit
+            {
+                name = "ToolKit";
+                count = 1;
+            };
+            class _xx_MineDetector
+            {
+                name = "MineDetector";
+                count = 1;
+            };
+        };
+        class TransportWeapons {};
+    };
+
 	class O_Soldier_F;
     class OCI_INDFOR_Militia_UnitBase: O_Soldier_F
     {
@@ -199,6 +306,142 @@ class CfgVehicles
             "U_C_ManJacket_01_pink",.5,
             "U_C_ManJacket_01_gray",.5,
             "U_C_ManJacket_01_sage",.5
+        };
+        class EventHandlers: EventHandlers
+		{
+			postInit="[(_this select 0),1, nil, 1, 1, nil] call OCI_fnc_RandomizeGear";
+		};
+    };
+    class OCI_INDFOR_Militiaman_Leader: OCI_INDFOR_Militiaman_AR
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Militiaman (TL)";
+        icon = "iconManLeader";
+        weapons[] = {"OCI_BR45_TCP_optic_M11VERO","OCI_M6C","Binocular","Throw","Put"};
+        respawnWeapons[] = {"OCI_BR45_TCP_optic_M11VERO","OCI_M6C","Binocular","Throw","Put"};
+        magazines[] = {"OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_12Rnd_127x30_SAP_Mag","OCI_12Rnd_127x30_SAP_Mag","TCP_M21_Smoke","TCP_M21_Smoke"};
+        respawnMagazines[] = {"OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_12Rnd_127x30_SAP_Mag","OCI_12Rnd_127x30_SAP_Mag","TCP_M21_Smoke","TCP_M21_Smoke"};
+        linkedItems[] = {"V_Pocketed_coyote_F","H_Booniehat_oli_headset","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Pocketed_coyote_F","H_Booniehat_oli_headset","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        headgearList[] = {
+            "H_Booniehat_oli_headset",0.5,
+            "H_Booniehat_tan_headset",0.5,
+            "H_Cap_blk_headset",0.5,
+            "H_Bandanna_camo_headset",0.5
+        };
+        class EventHandlers: EventHandlers
+		{
+			postInit="[(_this select 0),1, nil, 1, 1, nil] call OCI_fnc_RandomizeGear";
+		};
+    };
+    class OCI_INDFOR_Militiaman_Medic: OCI_INDFOR_Militiaman_SMG
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Militiaman (Medic)";
+        icon = "iconManMedic";
+        role = "CombatLifeSaver";
+        attendant = 1;
+        backpack = "OCI_Militia_Backpack_Medic";
+        weapons[] = {"OCI_M7_SMG","Throw","Put"};
+        respawnWeapons[] = {"OCI_M7_SMG","Throw","Put"};
+        magazines[] = {"OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","TCP_M21_Smoke","TCP_M21_Smoke"};
+        respawnMagazines[] = {"OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","TCP_M21_Smoke","TCP_M21_Smoke"};
+        linkedItems[] = {"V_LegStrapBag_olive_F","H_Cap_red_headset","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_LegStrapBag_olive_F","H_Cap_red_headset","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        class EventHandlers: EventHandlers
+		{
+			postInit="[(_this select 0),1, nil, 1, 1, nil] call OCI_fnc_RandomizeGear";
+		};
+    };
+    class OCI_INDFOR_Militiaman_MG: OCI_INDFOR_Militiaman_AR
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Militiaman (MG)";
+        icon = "iconManMG";
+        role = "MachineGunner";
+        backpack = "OCI_Militia_Backpack_MG";
+        weapons[] = {"OCI_LMG_M731_TCP_acc_carryHandle_M731_TCP_optic_EVOSD_TCP_bipod_01","Throw","Put"};
+        respawnWeapons[] = {"OCI_LMG_M731_TCP_acc_carryHandle_M731_TCP_optic_EVOSD_TCP_bipod_01","Throw","Put"};
+        magazines[] = {"OCI_100rnd_762x51_Mag","OCI_100rnd_762x51_Mag","TCP_M21_Smoke","TCP_M21_Smoke"};
+        respawnMagazines[] = {"OCI_100rnd_762x51_Mag","OCI_100rnd_762x51_Mag","TCP_M21_Smoke","TCP_M21_Smoke"};
+        linkedItems[] = {"V_BandollierB_rgr","H_Bandanna_sgg_headset","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_BandollierB_rgr","H_Bandanna_sgg_headset","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        class EventHandlers: EventHandlers
+		{
+			postInit="[(_this select 0),1, nil, 1, 1, nil] call OCI_fnc_RandomizeGear";
+		};
+    };
+    class OCI_INDFOR_Militiaman_AT: OCI_INDFOR_Militiaman_SMG
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Militiaman (AT)";
+        icon = "iconManAT";
+        role = "MissileSpecialist";
+        backpack = "OCI_Militia_Backpack_AT";
+        weapons[] = {"OCI_MA37K","OCI_Fang2","Throw","Put"};
+        respawnWeapons[] = {"OCI_MA37K","OCI_Fang2","Throw","Put"};
+        magazines[] = {"OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_1Rnd_50x137_HEAT","TCP_M21_Smoke","TCP_M21_Smoke"};
+        respawnMagazines[] = {"OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_1Rnd_50x137_HEAT","TCP_M21_Smoke","TCP_M21_Smoke"};
+        linkedItems[] = {"V_BandollierB_rgr","H_Cap_grn_headset","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_BandollierB_rgr","H_Cap_grn_headset","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        class EventHandlers: EventHandlers
+		{
+			postInit="[(_this select 0),1, nil, 1, 1, nil] call OCI_fnc_RandomizeGear";
+		};
+    };
+    class OCI_INDFOR_Militiaman_Engineer: OCI_INDFOR_Militiaman_SG
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Militiaman (Engineer)";
+        icon = "iconManEngineer";
+        role = "Sapper";
+        engineer = 1;
+        canDeactivateMines = 1;
+        uniformClass = "U_C_ManJacket_01_gray";
+        backpack = "OCI_Militia_Backpack_Engineer";
+        weapons[] = {"OCI_M45","Throw","Put"};
+        respawnWeapons[] = {"OCI_M45","Throw","Put"};
+        magazines[] = {"OCI_6Rnd_12Gauge_Pellets","OCI_6Rnd_12Gauge_Pellets","OCI_6Rnd_12Gauge_Pellets","TCP_M21_Smoke","TCP_M21_Smoke"};
+        respawnMagazines[] = {"OCI_6Rnd_12Gauge_Pellets","OCI_6Rnd_12Gauge_Pellets","OCI_6Rnd_12Gauge_Pellets","TCP_M21_Smoke","TCP_M21_Smoke"};
+        linkedItems[] = {"V_LegStrapBag_black_F","H_Construction_headset_orange_F","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_LegStrapBag_black_F","H_Construction_headset_orange_F","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        headgearList[] = {
+            "H_Construction_headset_orange_F",0.5,
+            "H_Construction_headset_black_F",0.5,
+            "H_Construction_headset_vrana_F",0.5,
+            "H_Watchcap_blk",0.2
+        };
+        class EventHandlers: EventHandlers
+		{
+			postInit="[(_this select 0),1, nil, 1, 1, nil] call OCI_fnc_RandomizeGear";
+		};
+    };
+    class OCI_INDFOR_Militiaman_Scout: OCI_INDFOR_Militiaman_SG
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Militiaman (Scout)";
+        uniformClass = "U_C_ManJacket_01_sage";
+        weapons[] = {"OCI_M6C","Binocular","Throw","Put"};
+        respawnWeapons[] = {"OCI_M6C","Binocular","Throw","Put"};
+        magazines[] = {"OCI_12Rnd_127x30_SAP_Mag","OCI_12Rnd_127x30_SAP_Mag","OCI_12Rnd_127x30_SAP_Mag","TCP_M21_Smoke","TCP_M21_Smoke"};
+        respawnMagazines[] = {"OCI_12Rnd_127x30_SAP_Mag","OCI_12Rnd_127x30_SAP_Mag","OCI_12Rnd_127x30_SAP_Mag","TCP_M21_Smoke","TCP_M21_Smoke"};
+        linkedItems[] = {"H_Hat_Safari_olive_F","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"H_Hat_Safari_olive_F","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        headgearList[] = {
+            "None",0.5,
+            "H_Hat_Safari_olive_F",0.5,
+            "H_Watchcap_red",0.5,
+            "H_Watchcap_blk",0.5
+        };
+        facewearList[] = {
+            "None",0.5,
+            "OPTRE_Glasses_Cigarette",0.2
         };
         class EventHandlers: EventHandlers
 		{
@@ -387,4 +630,142 @@ class CfgVehicles
 			postInit="[(_this select 0),1, nil, 1, 1, nil] call OCI_fnc_RandomizeGear";
 		};
     };
+    class OCI_OPFOR_Militiaman_Leader: OCI_OPFOR_Militiaman_AR
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Militiaman (TL)";
+        icon = "iconManLeader";
+        weapons[] = {"OCI_BR45_TCP_optic_M11VERO","OCI_M6C","Binocular","Throw","Put"};
+        respawnWeapons[] = {"OCI_BR45_TCP_optic_M11VERO","OCI_M6C","Binocular","Throw","Put"};
+        magazines[] = {"OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_12Rnd_127x30_SAP_Mag","OCI_12Rnd_127x30_SAP_Mag","TCP_M21_Smoke","TCP_M21_Smoke"};
+        respawnMagazines[] = {"OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_12Rnd_127x30_SAP_Mag","OCI_12Rnd_127x30_SAP_Mag","TCP_M21_Smoke","TCP_M21_Smoke"};
+        linkedItems[] = {"V_Pocketed_coyote_F","H_Booniehat_oli_headset","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Pocketed_coyote_F","H_Booniehat_oli_headset","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        headgearList[] = {
+            "H_Booniehat_oli_headset",0.5,
+            "H_Booniehat_tan_headset",0.5,
+            "H_Cap_blk_headset",0.5,
+            "H_Bandanna_camo_headset",0.5
+        };
+        class EventHandlers: EventHandlers
+		{
+			postInit="[(_this select 0),1, nil, 1, 1, nil] call OCI_fnc_RandomizeGear";
+		};
+    };
+    class OCI_OPFOR_Militiaman_Medic: OCI_OPFOR_Militiaman_SMG
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Militiaman (Medic)";
+        icon = "iconManMedic";
+        role = "CombatLifeSaver";
+        attendant = 1;
+        backpack = "OCI_Militia_Backpack_Medic";
+        weapons[] = {"OCI_M7_SMG","Throw","Put"};
+        respawnWeapons[] = {"OCI_M7_SMG","Throw","Put"};
+        magazines[] = {"OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","TCP_M21_Smoke","TCP_M21_Smoke"};
+        respawnMagazines[] = {"OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","TCP_M21_Smoke","TCP_M21_Smoke"};
+        linkedItems[] = {"V_LegStrapBag_olive_F","H_Cap_red_headset","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_LegStrapBag_olive_F","H_Cap_red_headset","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        class EventHandlers: EventHandlers
+		{
+			postInit="[(_this select 0),1, nil, 1, 1, nil] call OCI_fnc_RandomizeGear";
+		};
+    };
+    class OCI_OPFOR_Militiaman_MG: OCI_OPFOR_Militiaman_AR
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Militiaman (MG)";
+        icon = "iconManMG";
+        role = "MachineGunner";
+        backpack = "OCI_Militia_Backpack_MG";
+        weapons[] = {"OCI_LMG_M731_TCP_acc_carryHandle_M731_TCP_optic_EVOSD_TCP_bipod_01","Throw","Put"};
+        respawnWeapons[] = {"OCI_LMG_M731_TCP_acc_carryHandle_M731_TCP_optic_EVOSD_TCP_bipod_01","Throw","Put"};
+        magazines[] = {"OCI_100rnd_762x51_Mag","OCI_100rnd_762x51_Mag","TCP_M21_Smoke","TCP_M21_Smoke"};
+        respawnMagazines[] = {"OCI_100rnd_762x51_Mag","OCI_100rnd_762x51_Mag","TCP_M21_Smoke","TCP_M21_Smoke"};
+        linkedItems[] = {"V_BandollierB_rgr","H_Bandanna_sgg_headset","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_BandollierB_rgr","H_Bandanna_sgg_headset","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        class EventHandlers: EventHandlers
+		{
+			postInit="[(_this select 0),1, nil, 1, 1, nil] call OCI_fnc_RandomizeGear";
+		};
+    };
+    class OCI_OPFOR_Militiaman_AT: OCI_OPFOR_Militiaman_SMG
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Militiaman (AT)";
+        icon = "iconManAT";
+        role = "MissileSpecialist";
+        backpack = "OCI_Militia_Backpack_AT";
+        weapons[] = {"OCI_MA37K","OCI_Fang2","Throw","Put"};
+        respawnWeapons[] = {"OCI_MA37K","OCI_Fang2","Throw","Put"};
+        magazines[] = {"OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_1Rnd_50x137_HEAT","TCP_M21_Smoke","TCP_M21_Smoke"};
+        respawnMagazines[] = {"OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_1Rnd_50x137_HEAT","TCP_M21_Smoke","TCP_M21_Smoke"};
+        linkedItems[] = {"V_BandollierB_rgr","H_Cap_grn_headset","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_BandollierB_rgr","H_Cap_grn_headset","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        class EventHandlers: EventHandlers
+		{
+			postInit="[(_this select 0),1, nil, 1, 1, nil] call OCI_fnc_RandomizeGear";
+		};
+    };
+    class OCI_OPFOR_Militiaman_Engineer: OCI_OPFOR_Militiaman_SG
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Militiaman (Engineer)";
+        icon = "iconManEngineer";
+        role = "Sapper";
+        engineer = 1;
+        canDeactivateMines = 1;
+        uniformClass = "U_C_ManJacket_01_gray";
+        backpack = "OCI_Militia_Backpack_Engineer";
+        weapons[] = {"OCI_M45","Throw","Put"};
+        respawnWeapons[] = {"OCI_M45","Throw","Put"};
+        magazines[] = {"OCI_6Rnd_12Gauge_Pellets","OCI_6Rnd_12Gauge_Pellets","OCI_6Rnd_12Gauge_Pellets","TCP_M21_Smoke","TCP_M21_Smoke"};
+        respawnMagazines[] = {"OCI_6Rnd_12Gauge_Pellets","OCI_6Rnd_12Gauge_Pellets","OCI_6Rnd_12Gauge_Pellets","TCP_M21_Smoke","TCP_M21_Smoke"};
+        linkedItems[] = {"V_LegStrapBag_black_F","H_Construction_headset_orange_F","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_LegStrapBag_black_F","H_Construction_headset_orange_F","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        headgearList[] = {
+            "H_Construction_headset_orange_F",0.5,
+            "H_Construction_headset_black_F",0.5,
+            "H_Construction_headset_vrana_F",0.5,
+            "H_Watchcap_blk",0.2
+        };
+        class EventHandlers: EventHandlers
+		{
+			postInit="[(_this select 0),1, nil, 1, 1, nil] call OCI_fnc_RandomizeGear";
+		};
+    };
+    class OCI_OPFOR_Militiaman_Scout: OCI_OPFOR_Militiaman_SG
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Militiaman (Scout)";
+        uniformClass = "U_C_ManJacket_01_sage";
+        weapons[] = {"OCI_M6C","Binocular","Throw","Put"};
+        respawnWeapons[] = {"OCI_M6C","Binocular","Throw","Put"};
+        magazines[] = {"OCI_12Rnd_127x30_SAP_Mag","OCI_12Rnd_127x30_SAP_Mag","OCI_12Rnd_127x30_SAP_Mag","TCP_M21_Smoke","TCP_M21_Smoke"};
+        respawnMagazines[] = {"OCI_12Rnd_127x30_SAP_Mag","OCI_12Rnd_127x30_SAP_Mag","OCI_12Rnd_127x30_SAP_Mag","TCP_M21_Smoke","TCP_M21_Smoke"};
+        linkedItems[] = {"H_Hat_Safari_olive_F","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"H_Hat_Safari_olive_F","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        headgearList[] = {
+            "None",0.5,
+            "H_Hat_Safari_olive_F",0.5,
+            "H_Watchcap_red",0.5,
+            "H_Watchcap_blk",0.5
+        };
+        facewearList[] = {
+            "None",0.5,
+            "OPTRE_Glasses_Cigarette",0.2
+        };
+        class EventHandlers: EventHandlers
+		{
+			postInit="[(_this select 0),1, nil, 1, 1, nil] call OCI_fnc_RandomizeGear";
+		};
+    };
 };
+
+#include "CfgGroups.hpp"
