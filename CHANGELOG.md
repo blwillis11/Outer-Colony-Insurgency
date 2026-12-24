@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Blackhorse: the MRAP and LSVs are black with M81 camo sides and a white horse head
 - Blackhorse: the M411 and both Falcons are black with M81 camo, the horse head and BPG 13
 - Militia (both sides): the offroads, vans, jeep and quadbike spawn in worn yellow, teal or primer brown, picked at random, with the green sun (independent) or the red OCLF fist (OPFOR); the mortar is primer brown
+- OCLF Army: all 12 ground vehicles spawn in their region's camo (Woodland, Desert, Arctic, Tropic) with OCLF logos and accents in the OCLF blue-green
 
 ### Fixed
 
