@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - OCLF Army: all 12 ground vehicles spawn in their region's camo (Woodland, Desert, Arctic, Tropic) with OCLF logos and accents in the OCLF blue-green
 - OCLF Army and Blackhorse: Crewman and Pilot units
 - ORCS: Rifleman (AT), Ammo Bearer, Assistant AT and UAV Operator, so all ORCS squads load complete
+- Mission: Road to Agia Marina, a short single player ambush on Stratis with Peacekeepers against the OPFOR Militia. In the Scenarios menu, or start it with `hemtt launch ambush`
 - Vehicle groups: motorized and support groups for the Peacekeepers and Militia; motorized, mechanized and air groups for Blackhorse; Warthog patrol, Warthog transport squad and supply convoy for the OCLF
 
 ### Fixed

@@ -1,0 +1,23 @@
+author = "OCI Dev Team";
+onLoadName = "[OCI] Road to Agia Marina";
+onLoadMission = "A Peacekeeper relief convoy has to get past the Militia.";
+overviewText = "Lead a Peacekeeper squad guarding a relief convoy from Camp Rogain to Agia Marina. The Militia is waiting in the hills.";
+enableDebugConsole = 1;
+
+class CfgFunctions
+{
+    class OCIM
+    {
+        tag = "OCIM";
+        class Mission
+        {
+            file = "functions";
+            class briefing {};
+            class convoyHold {};
+            class getOut {};
+            class isFighting {};
+            class placeVehicle {};
+            class report {};
+        };
+    };
+};

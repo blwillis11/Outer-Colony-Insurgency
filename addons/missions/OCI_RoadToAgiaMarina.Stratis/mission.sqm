@@ -1,0 +1,1220 @@
+version=54;
+class EditorData
+{
+	moveGridStep=1;
+	angleGridStep=0.2617994;
+	scaleGridStep=1;
+	autoGroupingDist=10;
+	toggles=1;
+	class ItemIDProvider
+	{
+		nextID=75;
+	};
+	class Camera
+	{
+		pos[]={4904.179,180.320,5812.755};
+		dir[]={-0.7,-0.45,-0.55};
+		up[]={-0.35,0.89,-0.28};
+		aside[]={-0.62,0,0.79};
+	};
+};
+binarizationWanted=0;
+sourceName="OCI_RoadToAgiaMarina";
+addons[]=
+{
+	"A3_Characters_F",
+	"OCI_Peacekeepers",
+	"OCI_Peacekeepers_Vehicles",
+	"OCI_Militia_Units",
+	"OCI_Militia_Vehicles"
+};
+randomSeed=5019744;
+class ScenarioData
+{
+	author="OCI Dev Team";
+};
+class Mission
+{
+	class Intel
+	{
+		briefingName="[OCI] Road to Agia Marina";
+		overviewText="Lead a Peacekeeper squad guarding a relief convoy from Camp Rogain to Agia Marina.";
+		resistanceWest=1;
+		resistanceEast=0;
+		timeOfChanges=1800;
+		startWeather=0.25;
+		startWind=0.1;
+		startWaves=0.1;
+		forecastWeather=0.25;
+		forecastWind=0.1;
+		forecastWaves=0.1;
+		forecastLightnings=0.1;
+		year=2535;
+		month=7;
+		day=6;
+		hour=9;
+		minute=30;
+		startFogDecay=0.014;
+		forecastFogDecay=0.014;
+	};
+	class Entities
+	{
+		items=34;
+		class Item0
+		{
+			dataType="Group";
+			side="Independent";
+			class Entities
+			{
+				items=7;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4857.277,143.564,5801.789};
+						angles[]={0,5.2801,0};
+					};
+					side="Independent";
+					flags=5;
+					class Attributes
+					{
+						rank="SERGEANT";
+						name="oci_player";
+						isPlayer=1;
+					};
+					id=1;
+					type="OCI_Peacekeeper_Squad_Lead";
+				};
+				class Item1
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4859.501,143.693,5801.556};
+						angles[]={0,5.2801,0};
+					};
+					side="Independent";
+					flags=5;
+					class Attributes
+					{
+						rank="CORPORAL";
+					};
+					id=2;
+					type="OCI_Peacekeeper_Team_Lead";
+				};
+				class Item2
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4860.650,143.819,5799.638};
+						angles[]={0,5.2801,0};
+					};
+					side="Independent";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=3;
+					type="OCI_Peacekeeper_Autorifleman";
+				};
+				class Item3
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4862.874,143.949,5799.406};
+						angles[]={0,5.2801,0};
+					};
+					side="Independent";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=4;
+					type="OCI_Peacekeeper_Rifleman_AT";
+				};
+				class Item4
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4864.022,144.074,5797.487};
+						angles[]={0,5.2801,0};
+					};
+					side="Independent";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=5;
+					type="OCI_Peacekeeper_Grenadier";
+				};
+				class Item5
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4866.246,144.200,5797.255};
+						angles[]={0,5.2801,0};
+					};
+					side="Independent";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=6;
+					type="OCI_Peacekeeper_Medic";
+				};
+				class Item6
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4867.395,144.321,5795.336};
+						angles[]={0,5.2801,0};
+					};
+					side="Independent";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=7;
+					type="OCI_Peacekeeper_RTO_Operator";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=0;
+		};
+		class Item1
+		{
+			dataType="Group";
+			side="Independent";
+			class Entities
+			{
+				items=8;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4897.745,146.131,5775.706};
+						angles[]={0,5.3203,0};
+					};
+					side="Independent";
+					flags=5;
+					class Attributes
+					{
+						rank="CORPORAL";
+						name="oci_bravo_lead";
+					};
+					id=9;
+					type="OCI_Peacekeeper_Team_Lead";
+				};
+				class Item1
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4899.843,146.167,5775.220};
+						angles[]={0,5.3203,0};
+					};
+					side="Independent";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=10;
+					type="OCI_Peacekeeper_Engineer";
+				};
+				class Item2
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4901.028,146.200,5773.421};
+						angles[]={0,5.3203,0};
+					};
+					side="Independent";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=11;
+					type="OCI_Peacekeeper_Engineer";
+				};
+				class Item3
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4903.126,146.231,5772.936};
+						angles[]={0,5.3203,0};
+					};
+					side="Independent";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=12;
+					type="OCI_Peacekeeper_Marksman";
+				};
+				class Item4
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4904.311,146.265,5771.137};
+						angles[]={0,5.3203,0};
+					};
+					side="Independent";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=13;
+					type="OCI_Peacekeeper_Autorifleman";
+				};
+				class Item5
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4906.410,146.301,5770.651};
+						angles[]={0,5.3203,0};
+					};
+					side="Independent";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=14;
+					type="OCI_Peacekeeper_Rifleman";
+				};
+				class Item6
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4907.595,146.337,5768.852};
+						angles[]={0,5.3203,0};
+					};
+					side="Independent";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=15;
+					type="OCI_Peacekeeper_Rifleman";
+				};
+				class Item7
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4909.693,146.373,5768.366};
+						angles[]={0,5.3203,0};
+					};
+					side="Independent";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=16;
+					type="OCI_Peacekeeper_Medic";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=8;
+		};
+		class Item2
+		{
+			dataType="Group";
+			side="Independent";
+			class Entities
+			{
+				items=4;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4644.675,142.733,5862.866};
+						angles[]={0,0.2661,0};
+					};
+					side="Independent";
+					flags=5;
+					class Attributes
+					{
+						rank="LIEUTENANT";
+					};
+					id=18;
+					type="OCI_Peacekeeper_Officer";
+				};
+				class Item1
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4655.455,142.700,5877.388};
+						angles[]={0,3.4813,0};
+					};
+					side="Independent";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=19;
+					type="OCI_Peacekeeper_Checkpoint_Guard";
+				};
+				class Item2
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4640.462,142.430,5881.634};
+						angles[]={0,3.4077,0};
+					};
+					side="Independent";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=20;
+					type="OCI_Peacekeeper_Checkpoint_Guard";
+				};
+				class Item3
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4629.496,142.727,5868.039};
+						angles[]={0,0.2668,0};
+					};
+					side="Independent";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=21;
+					type="OCI_Peacekeeper_Checkpoint_Guard";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=17;
+		};
+		class Item3
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={4839.322,144.990,5808.970};
+				angles[]={0,5.2801,0};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				name="oci_convoy_1";
+			};
+			id=22;
+			type="PK_B_UNSC_A_M12A_LAAG_M41";
+		};
+		class Item4
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={4860.400,145.954,5795.527};
+				angles[]={0,5.2801,0};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				name="oci_convoy_2";
+			};
+			id=23;
+			type="PK_B_UNSC_A_M831A";
+		};
+		class Item5
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={4881.478,147.686,5782.084};
+				angles[]={0,5.2801,0};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				name="oci_convoy_3";
+			};
+			id=24;
+			type="PK_m1087_stallion_unsc_resupply";
+		};
+		class Item6
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={4903.782,148.726,5766.875};
+				angles[]={0,5.3203,0};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				name="oci_convoy_4";
+			};
+			id=25;
+			type="PK_m1087_stallion_unsc";
+		};
+		class Item7
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={4649.966,144.555,5856.999};
+				angles[]={0,5.4304,0};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				
+			};
+			id=26;
+			type="PK_m1087_stallion_unsc_medical";
+		};
+		class Item8
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={4644.145,144.218,5883.740};
+				angles[]={0,1.8369,0};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				
+			};
+			id=27;
+			type="PK_B_UNSC_A_M12A";
+		};
+		class Item9
+		{
+			dataType="Group";
+			side="East";
+			class Entities
+			{
+				items=12;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4356.000,148.814,5769.000};
+						angles[]={0,5.8324,0};
+					};
+					side="East";
+					flags=5;
+					class Attributes
+					{
+						rank="SERGEANT";
+						name="oci_ridge_lead";
+					};
+					id=29;
+					type="OCI_OPFOR_Militiaman_Leader";
+				};
+				class Item1
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4371.000,148.498,5766.000};
+						angles[]={0,5.6385,0};
+					};
+					side="East";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=30;
+					type="OCI_OPFOR_Militiaman_MG";
+				};
+				class Item2
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4320.000,154.866,5769.000};
+						angles[]={0,0.2660,0};
+					};
+					side="East";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=31;
+					type="OCI_OPFOR_Militiaman_MG";
+				};
+				class Item3
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4347.000,152.683,5766.000};
+						angles[]={0,6.0126,0};
+					};
+					side="East";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=32;
+					type="OCI_OPFOR_Militiaman_AT";
+				};
+				class Item4
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4395.000,147.488,5775.000};
+						angles[]={0,5.3030,0};
+					};
+					side="East";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=33;
+					type="OCI_OPFOR_Militiaman_AT";
+				};
+				class Item5
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4305.000,152.439,5769.000};
+						angles[]={0,0.5313,0};
+					};
+					side="East";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=34;
+					type="OCI_OPFOR_Militiaman_AR";
+				};
+				class Item6
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4365.000,145.408,5774.000};
+						angles[]={0,5.6383,0};
+					};
+					side="East";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=35;
+					type="OCI_OPFOR_Militiaman_AR";
+				};
+				class Item7
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4338.000,157.523,5757.000};
+						angles[]={0,6.1989,0};
+					};
+					side="East";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=36;
+					type="OCI_OPFOR_Militiaman_DMR";
+				};
+				class Item8
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4413.000,150.136,5775.000};
+						angles[]={0,5.1917,0};
+					};
+					side="East";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=37;
+					type="OCI_OPFOR_Militiaman_SMG";
+				};
+				class Item9
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4356.000,144.354,5779.000};
+						angles[]={0,5.7335,0};
+					};
+					side="East";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=38;
+					type="OCI_OPFOR_Militiaman_SG";
+				};
+				class Item10
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4362.000,150.826,5762.000};
+						angles[]={0,5.7944,0};
+					};
+					side="East";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=39;
+					type="OCI_OPFOR_Militiaman_Medic";
+				};
+				class Item11
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4407.000,150.811,5769.000};
+						angles[]={0,5.2837,0};
+					};
+					side="East";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=40;
+					type="OCI_OPFOR_Militiaman_Scout";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=28;
+		};
+		class Item10
+		{
+			dataType="Group";
+			side="East";
+			class Entities
+			{
+				items=4;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4196.725,123.452,5787.877};
+						angles[]={0,1.3722,0};
+					};
+					side="East";
+					flags=5;
+					class Attributes
+					{
+						rank="CORPORAL";
+						name="oci_roadblock_lead";
+					};
+					id=42;
+					type="OCI_OPFOR_Militiaman_Leader";
+				};
+				class Item1
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4196.251,123.507,5794.946};
+						angles[]={0,1.3548,0};
+					};
+					side="East";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=43;
+					type="OCI_OPFOR_Militiaman_SG";
+				};
+				class Item2
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4194.204,123.513,5783.373};
+						angles[]={0,1.4243,0};
+					};
+					side="East";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=44;
+					type="OCI_OPFOR_Militiaman_AR";
+				};
+				class Item3
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={4185.762,123.332,5795.452};
+						angles[]={0,1.4924,0};
+					};
+					side="East";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=45;
+					type="OCI_OPFOR_Militiaman_Engineer";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=41;
+		};
+		class Item11
+		{
+			dataType="Group";
+			side="East";
+			class Entities
+			{
+				items=6;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3604.567,54.073,5796.689};
+						angles[]={0,1.2421,0};
+					};
+					side="East";
+					flags=5;
+					class Attributes
+					{
+						rank="CORPORAL";
+						name="oci_wave_lead";
+					};
+					id=47;
+					type="OCI_OPFOR_Militiaman_Leader";
+				};
+				class Item1
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3606.137,54.259,5798.281};
+						angles[]={0,1.2421,0};
+					};
+					side="East";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=48;
+					type="OCI_OPFOR_Militiaman_AR";
+				};
+				class Item2
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3608.353,54.384,5797.980};
+						angles[]={0,1.2421,0};
+					};
+					side="East";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=49;
+					type="OCI_OPFOR_Militiaman_MG";
+				};
+				class Item3
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3609.923,54.444,5799.572};
+						angles[]={0,1.2421,0};
+					};
+					side="East";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=50;
+					type="OCI_OPFOR_Militiaman_AT";
+				};
+				class Item4
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3612.139,54.433,5799.271};
+						angles[]={0,1.2421,0};
+					};
+					side="East";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=51;
+					type="OCI_OPFOR_Militiaman_SMG";
+				};
+				class Item5
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={3613.709,54.498,5800.864};
+						angles[]={0,1.2421,0};
+					};
+					side="East";
+					flags=5;
+					class Attributes
+					{
+						
+					};
+					id=52;
+					type="OCI_OPFOR_Militiaman_Medic";
+				};
+			};
+			class Attributes
+			{
+			};
+			id=46;
+		};
+		class Item12
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={4202.559,125.193,5789.607};
+				angles[]={0,5.8860,0};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				
+			};
+			id=53;
+			type="OCI_OPFOR_Militia_Offroad";
+		};
+		class Item13
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={4201.366,125.150,5794.874};
+				angles[]={0,6.2350,0};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				
+			};
+			id=54;
+			type="OCI_OPFOR_Militia_Offroad_02";
+		};
+		class Item14
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={4184.387,125.179,5785.354};
+				angles[]={0,1.5337,0};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				
+			};
+			id=55;
+			type="OCI_OPFOR_Militia_Offroad_Repair";
+		};
+		class Item15
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={4139.065,124.626,5786.407};
+				angles[]={0,1.6234,0};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				
+			};
+			id=56;
+			type="OCI_OPFOR_Militia_Van_Fuel";
+		};
+		class Item16
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={4324.000,162.172,5745.000};
+				angles[]={0,1.0157,0};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				name="oci_mortar";
+			};
+			id=57;
+			type="OCI_OPFOR_Militia_Mortar";
+		};
+		class Item17
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3691.889,68.817,5764.044};
+				angles[]={0,1.6692,0};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				name="oci_wave_1";
+			};
+			id=58;
+			type="OCI_OPFOR_Militia_Quadbike";
+		};
+		class Item18
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3669.780,64.278,5769.779};
+				angles[]={0,1.9138,0};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				name="oci_wave_2";
+			};
+			id=59;
+			type="OCI_OPFOR_Militia_Offroad_Armed";
+		};
+		class Item19
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3647.819,59.517,5781.403};
+				angles[]={0,2.1425,0};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				name="oci_wave_3";
+			};
+			id=60;
+			type="OCI_OPFOR_Militia_Offroad_AT";
+		};
+		class Item20
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={3623.186,56.686,5794.363};
+				angles[]={0,1.8733,0};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+				name="oci_wave_4";
+			};
+			id=61;
+			type="OCI_OPFOR_Militia_Van";
+		};
+		class Item21
+		{
+			dataType="Marker";
+			position[]={4860.400,143.936,5795.527};
+			name="oci_start";
+			text="Camp Rogain";
+			type="mil_start";
+			colorName="ColorGUER";
+			id=62;
+		};
+		class Item22
+		{
+			dataType="Marker";
+			position[]={3105.000,1.794,5930.000};
+			name="oci_town";
+			text="Agia Marina";
+			type="mil_end";
+			colorName="ColorGUER";
+			id=63;
+		};
+		class Item23
+		{
+			dataType="Marker";
+			position[]={4201.985,123.585,5792.143};
+			name="oci_roadblock";
+			text="Reported roadblock";
+			type="mil_warning";
+			colorName="ColorEAST";
+			id=64;
+		};
+		class Item24
+		{
+			dataType="Marker";
+			position[]={4298.720,134.770,5823.132};
+			name="oci_hold_1";
+			type="mil_dot";
+			colorName="ColorBlack";
+			id=65;
+		};
+		class Item25
+		{
+			dataType="Marker";
+			position[]={4323.041,137.718,5817.808};
+			name="oci_hold_2";
+			type="mil_dot";
+			colorName="ColorBlack";
+			id=66;
+		};
+		class Item26
+		{
+			dataType="Marker";
+			position[]={4347.855,138.632,5814.767};
+			name="oci_hold_3";
+			type="mil_dot";
+			colorName="ColorBlack";
+			id=67;
+		};
+		class Item27
+		{
+			dataType="Marker";
+			position[]={4372.670,138.844,5811.725};
+			name="oci_hold_4";
+			type="mil_dot";
+			colorName="ColorBlack";
+			id=68;
+		};
+		class Item28
+		{
+			dataType="Marker";
+			position[]={4397.630,138.175,5813.126};
+			name="oci_hold_5";
+			type="mil_dot";
+			colorName="ColorBlack";
+			id=69;
+		};
+		class Item29
+		{
+			dataType="Marker";
+			position[]={4730.652,144.094,5856.597};
+			name="oci_route_1";
+			type="mil_dot";
+			colorName="ColorBlack";
+			id=70;
+		};
+		class Item30
+		{
+			dataType="Marker";
+			position[]={4595.274,141.728,5886.689};
+			name="oci_route_2";
+			type="mil_dot";
+			colorName="ColorBlack";
+			id=71;
+		};
+		class Item31
+		{
+			dataType="Marker";
+			position[]={4454.981,140.541,5828.516};
+			name="oci_route_3";
+			type="mil_dot";
+			colorName="ColorBlack";
+			id=72;
+		};
+		class Item32
+		{
+			dataType="Marker";
+			position[]={4481.314,141.967,5842.563};
+			name="oci_shells";
+			type="mil_dot";
+			colorName="ColorBlack";
+			id=73;
+		};
+		class Item33
+		{
+			dataType="Marker";
+			position[]={4114.283,119.876,5791.216};
+			name="oci_wave_stop";
+			type="mil_dot";
+			colorName="ColorBlack";
+			id=74;
+		};
+	};
+};
