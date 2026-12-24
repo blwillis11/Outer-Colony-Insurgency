@@ -439,7 +439,7 @@ class CfgVehicles
                     };
                     class n3
                     {
-                        name="10th MEB Pelican";
+                        name="23rd Marines Pelican";
                         value="10th";
                         default=1;
                     };
@@ -540,7 +540,7 @@ class CfgVehicles
                     };
                     class n3
                     {
-                        name="10th MEB";
+                        name="23rd Marines";
                         value="10th MEB";
                         default=1;
                     };

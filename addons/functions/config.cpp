@@ -149,7 +149,7 @@ class OCI_ZeusDisplay_PelicanAirAssault:OPTRE_ZeusDisplay_PelicanAirAssault
 		class OPTRE_Zeus_RscCombo_2103: OPTRE_Zeus_RscCombo
 		{
 			idc=2103;
-			OnLoad="{_i = (_this select 0) lbAdd (_x select 0); _i = (_this select 0) lbSetData [_i, (_x select 1)];} forEach [['OCLF','OCLF'],['ORCS','ORCS'],['10th MEB','10th MEB']]; (_this select 0) lbSetCurSel ((profileNamespace getVariable ['OPTRE_Zeus_PelicanAirAssault',[0,3,5,0,5,0,0,0,0,0,1,1,0,0,0,0] ]) select 3);";
+			OnLoad="{_i = (_this select 0) lbAdd (_x select 0); _i = (_this select 0) lbSetData [_i, (_x select 1)];} forEach [['OCLF','OCLF'],['ORCS','ORCS'],['23rd Marines','10th MEB']]; (_this select 0) lbSetCurSel ((profileNamespace getVariable ['OPTRE_Zeus_PelicanAirAssault',[0,3,5,0,5,0,0,0,0,0,1,1,0,0,0,0] ]) select 3);";
 			x="0.438125 * safezoneW + safezoneX";
 			y="0.467 * safezoneH + safezoneY";
 			w="0.0670312 * safezoneW";
@@ -258,7 +258,7 @@ class OCI_ZeusDisplay_PelicanAirAssault:OPTRE_ZeusDisplay_PelicanAirAssault
 		class OPTRE_Zeus_RscCombo_2109: OPTRE_Zeus_RscCombo
 		{
 			idc=2109;
-			onLoad="{_i = (_this select 0) lbAdd ('Squad 1: ' + _x); _i = (_this select 0) lbSetData [_i, _x]; } forEach [""OCLF"",""ORCS"",""10th MEB""]; (_this select 0) lbSetCurSel ((profileNamespace getVariable ['OPTRE_Zeus_PelicanAirAssault',[0,3,5,0,5,0,0,0,0,0,1,1,0,0,0,0] ]) select 9);";
+			onLoad="{_i = (_this select 0) lbAdd ('Squad 1: ' + (_x select 0)); _i = (_this select 0) lbSetData [_i, (_x select 1)]; } forEach [['OCLF','OCLF'],['ORCS','ORCS'],['23rd Marines','10th MEB']]; (_this select 0) lbSetCurSel ((profileNamespace getVariable ['OPTRE_Zeus_PelicanAirAssault',[0,3,5,0,5,0,0,0,0,0,1,1,0,0,0,0] ]) select 9);";
 			x="0.510312 * safezoneW + safezoneX";
 			y="0.434 * safezoneH + safezoneY";
 			w="0.128906 * safezoneW";
@@ -267,7 +267,7 @@ class OCI_ZeusDisplay_PelicanAirAssault:OPTRE_ZeusDisplay_PelicanAirAssault
 		class OPTRE_Zeus_RscCombo_2110: OPTRE_Zeus_RscCombo
 		{
 			idc=2110;
-			onLoad="{_i = (_this select 0) lbAdd ('Squad 2: ' + _x); _i = (_this select 0) lbSetData [_i, _x]; } forEach [""OCLF"",""ORCS"",""10th MEB""]; (_this select 0) lbSetCurSel ((profileNamespace getVariable ['OPTRE_Zeus_PelicanAirAssault',[0,3,5,0,5,0,0,0,0,0,1,1,0,0,0,0] ]) select 10);";
+			onLoad="{_i = (_this select 0) lbAdd ('Squad 2: ' + (_x select 0)); _i = (_this select 0) lbSetData [_i, (_x select 1)]; } forEach [['OCLF','OCLF'],['ORCS','ORCS'],['23rd Marines','10th MEB']]; (_this select 0) lbSetCurSel ((profileNamespace getVariable ['OPTRE_Zeus_PelicanAirAssault',[0,3,5,0,5,0,0,0,0,0,1,1,0,0,0,0] ]) select 10);";
 			x="0.510312 * safezoneW + safezoneX";
 			y="0.467 * safezoneH + safezoneY";
 			w="0.128906 * safezoneW";

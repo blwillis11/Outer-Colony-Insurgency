@@ -9,10 +9,10 @@ class cfgFactionClasses
     };
     class OCI_10MEB_Fac
     {
-        displayName = "[OCI] 10th Marine Expeditionary Brigade";
+        displayName = "[OCI] 23rd Marine Battalion";
         priority = 0; // Position in list.
         side = 1; // Opfor = 0, Blufor = 1, Indep = 2.
-        icon = ""; //Custom Icon
+        icon = "\z\OCI\addons\main\data\factions\23rd_marines_icon_ca.paa"; //Custom Icon
     };
     class OCI_Peacekeepers_Fac
     {
@@ -63,7 +63,7 @@ class CfgEditorCategories
 	};
     class OCI_10MEB_EdCat // Category class, you point to it in editorCategory property
 	{
-		displayName = "[OCI] 10th Marine Expeditionary Brigade";
+		displayName = "[OCI] 23rd Marine Battalion";
 		scopeCurator=2;
 		scopeeditor=2;
 	};

@@ -43,3 +43,5 @@ class UniformItem;
 #include "CfgWeapons.hpp"
 #include "CfgVehicles.hpp"
 #include "CfgGroups.hpp"
+#include "CfgUnitInsignia.hpp"
+#include "CfgEventHandlers.hpp"
