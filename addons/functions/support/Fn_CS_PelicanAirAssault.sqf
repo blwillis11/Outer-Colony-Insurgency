@@ -118,6 +118,7 @@ _AssaultTroopsArray = [_this, 1, ["OCI_M12A_Innie", "OCLF", []]] call BIS_fnc_pa
 _vehicleMagLiftedClassname = [_AssaultTroopsArray, 0, ""] call BIS_fnc_param;// _podArrayString select 0;
 _squadsFactions =  [_AssaultTroopsArray, 1, "OCLF"] call BIS_fnc_param;// _podArrayString select 1;
 _waypointsMapMarkers = [_AssaultTroopsArray, 2, []] call BIS_fnc_param; // _podArrayString select 2;
+_squadTwoFaction = [_AssaultTroopsArray, 3, 0] call BIS_fnc_param;
 /*if (_groupOneNumberOf > 6) then {
 		_groupOneNumberOf = 6;
 	};
@@ -199,17 +200,31 @@ _groupSpeciality =  [_AssaultTroopsArray, 2, "AT"] call BIS_fnc_param// _groupSp
 	
 	
 // spawn group and vehicle in / attachTo Pelican 
-	_squad = if (typeName _squadsFactions == "ARRAY") then {
-		_squadsFactions
-	} else {
-		(switch _squadsFactions do {
-			case "OCLF": {
-				["OCLF_TeamLead", "OCLF_Medic", "OCLF_Rifleman_BR", "OCLF_Rifleman", "OCLF_Autorifleman"]
-			};
+	private _fnc_squadUnits = {
+		params ["_faction"];
+		if (_faction isEqualType []) exitWith {
+			_faction
+		};
+		switch _faction do {
 			case "ORCS": {
-				["OCLF_ORCS_TeamLead", "OCLF_ORCS_Medic", "OCLF_ORCS_Rifleman_BR", "OCLF_ORCS_Rifleman", "OCLF_ORCS_Autorifleman"]
+				["OCI_O_OCLF_A_O_Soldier_TL", "OCI_O_OCLF_A_O_Soldier_Medic", "OCI_O_OCLF_A_O_Soldier", "OCI_O_OCLF_A_O_Soldier_GL", "OCI_O_OCLF_A_O_Soldier_AR"]
 			};
-		})
+			// "10th MEB" is the value that older missions saved for the 23rd Marines
+			case "Marines";
+			case "10th MEB": {
+				["OCI_Marine_Team_Lead", "OCI_Marine_Medic", "OCI_Marine_Rifleman", "OCI_Marine_Grenadier", "OCI_Marine_Autorifleman"]
+			};
+			default {
+				["OCI_O_OCLF_A_W_Soldier_TL", "OCI_O_OCLF_A_W_Soldier_Medic", "OCI_O_OCLF_A_W_Soldier", "OCI_O_OCLF_A_W_Soldier_GL", "OCI_O_OCLF_A_W_Soldier_AR"]
+			};
+		}
+	};
+	_squad = [_squadsFactions] call _fnc_squadUnits;
+	// Zeus picks a faction for each squad. The Eden module sends a number here, so both squads match.
+	_squad2 = if (_squadTwoFaction isEqualType "") then {
+		[_squadTwoFaction] call _fnc_squadUnits
+	} else {
+		_squad
 	};
 	
 	_isVehicleDrop = (_vehicleMagLiftedClassname != ""); 
@@ -256,7 +271,7 @@ _exitLeftWP setWaypointSpeed "FULL";
 	_exitLeftWP1 setWaypointBehaviour "AWARE";
 _exitLeftWP1 setWaypointTimeout [0, 0, 0];*/
 
-_group2 = [[0, 0, 0], _side, _squad] call BIS_fnc_spawnGroup;
+_group2 = [[0, 0, 0], _side, _squad2] call BIS_fnc_spawnGroup;
 {
 	_x assignAsCargo _pelican;
 	_x moveInCargo _pelican;
@@ -282,7 +297,7 @@ _exitRightWP1 setWaypointTimeout [0, 0, 0];*/
 {
 	private ["_MarkerPos"];
 	_MarkerPos = getMarkerPos _x;
-	if (str _MarkerPos != "[0, 0, 0]") then {
+	if (_MarkerPos isNotEqualTo [0, 0, 0]) then {
 		_x1 = _group1 addWaypoint [([_MarkerPos, 50, 90 ] call OPTRE_fnc_MathsTriangulatePos), 0];
 		_x1 setWaypointBehaviour "COMBAT";
 		_x1 setWaypointCombatMode "RED";
