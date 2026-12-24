@@ -33,7 +33,8 @@ mission = "OCITesting.flat_green_terrain"
 # Peacekeepers vs Militia ambush: hemtt launch ambush
 [hemtt.launch.ambush]
 extends = "default"
-mission = "addons/missions/OCI_RoadToAgiaMarina.Stratis"
+# Backslashes: with forward slashes Arma opens an empty map
+mission = 'addons\missions\OCI_RoadToAgiaMarina.Stratis'
 
 [version]
 path = "addons/main/script_version.hpp"
