@@ -495,7 +495,7 @@ class CfgVehicles
                     class n3
                     {
                         name="Side: Independent";
-                        value="INDEPENDENT ";
+                        value="INDEPENDENT";
                     };
                     class n4
                     {

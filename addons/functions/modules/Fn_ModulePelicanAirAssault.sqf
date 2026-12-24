@@ -41,7 +41,8 @@ _exitDir = _logic getVariable "exitDir";
 _distance = _logic getVariable "distance";
 _flyInHeight = _logic getVariable "flyInHeight";
 
-_side = switch (_logic getVariable "side") do {
+// trim: older missions saved "INDEPENDENT " with a trailing space
+_side = switch (trim (_logic getVariable "side")) do {
 	case "WEST": {
 		west
 	};
