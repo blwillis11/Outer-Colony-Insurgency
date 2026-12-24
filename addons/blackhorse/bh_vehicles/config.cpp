@@ -34,6 +34,12 @@ class CfgVehicles {
         scope=2;
         side=2;
         crew = "oci_o_bh_pmg_s_soldier";
+        hiddenSelectionsTextures[] = {
+            "\z\OCI\addons\blackhorse\data\vehicles\MRAP_01_base_CO.paa",
+            "\z\OCI\addons\blackhorse\data\vehicles\MRAP_01_adds_CO.paa",
+            ""
+        };
+        textureList[] = {};
     };
 
     class B_LSV_01_armed_G_noMMG;
@@ -47,10 +53,10 @@ class CfgVehicles {
         side=2;
         crew = "oci_o_bh_pmg_s_soldier";
         hiddenSelectionsTextures[] = {
-            "\A3\Soft_F_Exp\LSV_01\Data\NATO_LSV_01_dazzle_CO.paa",
-            "\A3\Soft_F_Exp\LSV_01\Data\NATO_LSV_02_olive_CO.paa",
-            "\A3\Soft_F_Exp\LSV_01\Data\NATO_LSV_03_olive_CO.paa",
-            "\A3\Soft_F_Exp\LSV_01\Data\NATO_LSV_Adds_olive_CO.paa",
+            "\z\OCI\addons\blackhorse\data\vehicles\LSV_01_CO.paa",
+            "\A3\Soft_F_Exp\LSV_01\Data\NATO_LSV_02_black_CO.paa",
+            "\A3\Soft_F_Exp\LSV_01\Data\NATO_LSV_03_black_CO.paa",
+            "\A3\Soft_F_Exp\LSV_01\Data\NATO_LSV_Adds_black_CO.paa",
             "\A3\Weapons_F_Beta\Launchers\Titan\data\launcher_INDP_co.paa",
             "\A3\Weapons_F_Beta\Launchers\Titan\data\tubem_INDP_co.paa"
         };
@@ -71,10 +77,10 @@ class CfgVehicles {
         side=2;
         crew = "oci_o_bh_pmg_s_soldier";
         hiddenSelectionsTextures[] = {
-            "\A3\Soft_F_Exp\LSV_01\Data\NATO_LSV_01_dazzle_CO.paa",
-            "\A3\Soft_F_Exp\LSV_01\Data\NATO_LSV_02_olive_CO.paa",
-            "\A3\Soft_F_Exp\LSV_01\Data\NATO_LSV_03_olive_CO.paa",
-            "\A3\Soft_F_Exp\LSV_01\Data\NATO_LSV_Adds_olive_CO.paa",
+            "\z\OCI\addons\blackhorse\data\vehicles\LSV_01_CO.paa",
+            "\A3\Soft_F_Exp\LSV_01\Data\NATO_LSV_02_black_CO.paa",
+            "\A3\Soft_F_Exp\LSV_01\Data\NATO_LSV_03_black_CO.paa",
+            "\A3\Soft_F_Exp\LSV_01\Data\NATO_LSV_Adds_black_CO.paa",
             "\A3\Weapons_F_Beta\Launchers\Titan\data\launcher_INDP_co.paa",
             "\A3\Weapons_F_Beta\Launchers\Titan\data\tubem_INDP_co.paa"
         };
