@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Peacekeepers: the three M1087 Stallions are white with a blue stripe; the medical one has a red stripe and a white cover
 - Blackhorse: the MRAP and LSVs are black with M81 camo sides and a white horse head
 - Blackhorse: the M411 and both Falcons are black with M81 camo, the horse head and BPG 13
+- Militia (both sides): the offroads, vans, jeep and quadbike spawn in worn yellow, teal or primer brown, picked at random, with the green sun (independent) or the red OCLF fist (OPFOR); the mortar is primer brown
 
 ### Fixed
 
