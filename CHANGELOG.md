@@ -20,6 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - OCLF Army and Blackhorse: Crewman and Pilot units
 - ORCS: Rifleman (AT), Ammo Bearer, Assistant AT and UAV Operator, so all ORCS squads load complete
 - Vehicle groups: motorized and support groups for the Peacekeepers and Militia; motorized, mechanized and air groups for Blackhorse; Warthog patrol, Warthog transport squad and supply convoy for the OCLF
+- Ready-made bases for Eden and Zeus (Compositions > Empty > [OCI] Outer Colony Insurgency): Peacekeeper Checkpoint, Militia Camp (independent and OPFOR) and OCLF Outpost (Woodland, Desert, Arctic, Tropic)
+- Flagpoles for the Peacekeepers and the OPFOR Militia
 
 ### Fixed
 

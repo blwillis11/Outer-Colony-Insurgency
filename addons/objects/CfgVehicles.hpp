@@ -60,4 +60,28 @@ class CfgVehicles
 			init = "(_this select 0) setFlagTexture 'z\OCI\addons\objects\data\flags\OCIDmgFlag_co.paa'";
 		};
 	};
+
+	class Land_OCI_FlagPole_Militia_OPFOR : Land_OCI_FlagPole_02_OCI
+	{
+		displayName = "Flag (Militia, OPFOR)";
+		class EventHandlers
+		{
+			init = "(_this select 0) setFlagTexture 'z\OCI\addons\oclf\data\OCLFFlag.paa'";
+		};
+	};
+
+	class Land_OCI_FlagPole_PK : Land_OCI_FlagPole_01_OCI
+	{
+		displayName = "Flag (Peacekeepers)";
+		hiddenSelections[] = {
+			"camo"
+		};
+		hiddenSelectionsTextures[] = {
+			"\tcp\props\Military\Equipment\PortableMast_01\data\camo\white\PortableMast_01_CO.paa"
+		};
+		class EventHandlers
+		{
+			init = "(_this select 0) setFlagTexture 'z\OCI\addons\objects\data\flags\PeacekeeperFlag_co.paa'";
+		};
+	};
 };
