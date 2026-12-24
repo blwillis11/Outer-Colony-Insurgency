@@ -31,6 +31,6 @@ class CfgVehicles
         scopeCurator=2;
         scope=2;
         side=0;
-        crew = "OCI_O_OCLF_A_W_Soldier";
+        crew = "OCI_O_OCLF_A_W_Soldier_Pilot";
     };
 };

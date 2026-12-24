@@ -32,7 +32,7 @@ class CfgVehicles
         scopeCurator=2;
         scope=2;
         side=0;
-        crew = "OCI_O_OCLF_A_W_Soldier";
+        crew = "OCI_O_OCLF_A_W_Soldier_Crew";
         hiddenSelectionsTextures[] = {
             "\z\OCI\addons\vehicles\Tracked\Alpaca\data\MBT_01_body_olive_CO.paa",
             "\z\OCI\addons\vehicles\Tracked\Alpaca\data\MBT_01_scorcher_olive_co.paa",

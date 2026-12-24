@@ -18,7 +18,8 @@ class CfgPatches
         };
         requiredAddons[] =
         {
-            "OCI_Blackhorse"
+            "OCI_Blackhorse",
+            "OPTRE_Vehicles_Air_Falcon"
         };
     };
 };
@@ -99,7 +100,7 @@ class CfgVehicles {
         scopeCurator=2;
         scope=2;
         side=2;
-        crew = "oci_o_bh_pmg_s_soldier";
+        crew = "oci_o_bh_pmg_s_soldier_crew";
         hiddenSelectionsTextures[] = {
             "\z\OCI\addons\blackhorse\data\vehicles\M411_Body_CO.paa",
             "\z\OCI\addons\blackhorse\data\vehicles\M411_Misc_CO.paa",
@@ -120,7 +121,7 @@ class CfgVehicles {
         scopeCurator=2;
         scope=2;
         side=2;
-        crew = "oci_o_bh_pmg_s_soldier";
+        crew = "oci_o_bh_pmg_s_soldier_pilot";
         hiddenSelectionsTextures[] = {
             "\z\OCI\addons\blackhorse\data\vehicles\Falcon_Main_CO.paa",
             "\z\OCI\addons\blackhorse\data\vehicles\Falcon_Attachments_CO.paa",
@@ -132,7 +133,31 @@ class CfgVehicles {
         textureList[] = {};
     };
 
-    class OPTRE_UNSC_MH_144S_Falcon;
+    // Full parent chain, so the door gunners can be changed below
+    class Helicopter_Base_F;
+    class Helicopter_Base_H: Helicopter_Base_F
+    {
+        class Turrets;
+    };
+    class Heli_Light_01_base_F: Helicopter_Base_H {};
+    class OPTRE_falcon_base: Heli_Light_01_base_F
+    {
+        class Turrets: Turrets
+        {
+            class LeftDoorGun;
+            class RightDoorGun;
+            class CargoTurret_01;
+            class CargoTurret_02;
+            class CargoTurret_03;
+            class CargoTurret_04;
+            class CargoTurret_05;
+            class CargoTurret_06;
+            class CargoTurret_07;
+        };
+    };
+    class OPTRE_UNSC_falcon_S: OPTRE_falcon_base {};
+    class OPTRE_UNSC_falcon_armed_S: OPTRE_UNSC_falcon_S {};
+    class OPTRE_UNSC_MH_144S_Falcon: OPTRE_UNSC_falcon_armed_S {};
     class OCI_Blackhorse_MH_144S : OPTRE_UNSC_MH_144S_Falcon
     {
         displayName="[OCI] Blackhorse MH-144S Falcon";
@@ -141,7 +166,7 @@ class CfgVehicles {
         scopeCurator=2;
         scope=2;
         side=2;
-        crew = "oci_o_bh_pmg_s_soldier";
+        crew = "oci_o_bh_pmg_s_soldier_pilot";
         hiddenSelectionsTextures[] = {
             "\z\OCI\addons\blackhorse\data\vehicles\Falcon_Main_CO.paa",
             "\z\OCI\addons\blackhorse\data\vehicles\Falcon_Attachments_CO.paa",
@@ -151,5 +176,23 @@ class CfgVehicles {
             "\z\OCI\addons\blackhorse\data\vehicles\Falcon_Decal_CA.paa"
         };
         textureList[] = {};
+        class Turrets: Turrets
+        {
+            class LeftDoorGun: LeftDoorGun
+            {
+                gunnerType = "oci_o_bh_pmg_s_soldier_crew";
+            };
+            class RightDoorGun: RightDoorGun
+            {
+                gunnerType = "oci_o_bh_pmg_s_soldier_crew";
+            };
+            class CargoTurret_01: CargoTurret_01 {};
+            class CargoTurret_02: CargoTurret_02 {};
+            class CargoTurret_03: CargoTurret_03 {};
+            class CargoTurret_04: CargoTurret_04 {};
+            class CargoTurret_05: CargoTurret_05 {};
+            class CargoTurret_06: CargoTurret_06 {};
+            class CargoTurret_07: CargoTurret_07 {};
+        };
     };
 };

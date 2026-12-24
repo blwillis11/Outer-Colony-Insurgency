@@ -79,7 +79,7 @@ class DOUBLES(FACTION,Bearcat_AA_Innie): OCI_Bearcat_AA_Innie
 {
 	scope = 2;
     faction = QUOTE(FACTION);
-	crew = QUOTE(DOUBLES(FACTION,Soldier));
+	crew = QUOTE(DOUBLES(FACTION,Soldier_Crew));
 	typicalCargo[] = {QUOTE(DOUBLES(FACTION,Soldier))};
 	hiddenSelectionsTextures[] = {
 		QUOTE(OCLF_VEH_DIR\Bearcat_CO.paa)
@@ -91,7 +91,7 @@ class DOUBLES(FACTION,Bearcat_Unarmed_Innie): OCI_Bearcat_Unarmed_Innie
 {
 	scope = 2;
     faction = QUOTE(FACTION);
-	crew = QUOTE(DOUBLES(FACTION,Soldier));
+	crew = QUOTE(DOUBLES(FACTION,Soldier_Crew));
 	typicalCargo[] = {QUOTE(DOUBLES(FACTION,Soldier))};
 	hiddenSelectionsTextures[] = {
 		QUOTE(OCLF_VEH_DIR\Bearcat_CO.paa)
@@ -103,7 +103,7 @@ class DOUBLES(FACTION,Bearcat_Autocannon_Innie): OCI_Bearcat_Autocannon_Innie
 {
 	scope = 2;
     faction = QUOTE(FACTION);
-	crew = QUOTE(DOUBLES(FACTION,Soldier));
+	crew = QUOTE(DOUBLES(FACTION,Soldier_Crew));
 	typicalCargo[] = {QUOTE(DOUBLES(FACTION,Soldier))};
 	hiddenSelectionsTextures[] = {
 		QUOTE(OCLF_VEH_DIR\Bearcat_CO.paa)
@@ -115,7 +115,7 @@ class DOUBLES(FACTION,Bearcat_Cannon_Innie): OCI_Bearcat_Cannon_Innie
 {
 	scope = 2;
     faction = QUOTE(FACTION);
-	crew = QUOTE(DOUBLES(FACTION,Soldier));
+	crew = QUOTE(DOUBLES(FACTION,Soldier_Crew));
 	typicalCargo[] = {QUOTE(DOUBLES(FACTION,Soldier))};
 	hiddenSelectionsTextures[] = {
 		QUOTE(OCLF_VEH_DIR\Bearcat_CO.paa)
@@ -127,7 +127,7 @@ class DOUBLES(FACTION,MAP118_SPH_Alpaca): OCI_MAP118_SPH_Alpaca
 {
 	scope = 2;
     faction = QUOTE(FACTION);
-	crew = QUOTE(DOUBLES(FACTION,Soldier));
+	crew = QUOTE(DOUBLES(FACTION,Soldier_Crew));
 	typicalCargo[] = {QUOTE(DOUBLES(FACTION,Soldier))};
 	hiddenSelectionsTextures[] = {
 		QUOTE(OCLF_VEH_DIR\MBT_01_body_CO.paa),
@@ -142,7 +142,7 @@ class DOUBLES(FACTION,M705_Porcupine): OCI_M705_Porcupine
 {
 	scope = 2;
     faction = QUOTE(FACTION);
-	crew = QUOTE(DOUBLES(FACTION,Soldier));
+	crew = QUOTE(DOUBLES(FACTION,Soldier_Crew));
 	typicalCargo[] = {QUOTE(DOUBLES(FACTION,Soldier))};
 	hiddenSelectionsTextures[] = {
 		"\z\OCI\addons\oclf\data\vehicles\Viper_Decal_CA.paa",
@@ -171,7 +171,7 @@ class DOUBLES(FACTION,M700_Innie): OCI_M700_Innie
 {
 	scope = 2;
     faction = QUOTE(FACTION);
-	crew = QUOTE(DOUBLES(FACTION,Soldier));
+	crew = QUOTE(DOUBLES(FACTION,Soldier_Crew));
 	typicalCargo[] = {QUOTE(DOUBLES(FACTION,Soldier))};
 	hiddenSelectionsTextures[] = {
 		"\z\OCI\addons\oclf\data\vehicles\Viper_Decal_CA.paa",
@@ -236,8 +236,8 @@ class DOUBLES(FACTION,Archer_Missile_System_Innie): OCI_Archer_Missile_System_In
 {
 	scope = 2;
     faction = QUOTE(FACTION);
-	crew = QUOTE(DOUBLES(FACTION,Soldier));
-	typicalCargo[] = {QUOTE(DOUBLES(FACTION,Soldier))};
+	crew = "O_UAV_AI";
+	typicalCargo[] = {"O_UAV_AI"};
 };
 class OCI_AU_44_Mortar_Innie;
 class DOUBLES(FACTION,AU_44_Mortar_Innie): OCI_AU_44_Mortar_Innie
@@ -252,24 +252,24 @@ class DOUBLES(FACTION,C9_MLRS_Innie): OCI_C9_MLRS_Innie
 {
 	scope = 2;
     faction = QUOTE(FACTION);
-	crew = QUOTE(DOUBLES(FACTION,Soldier));
-	typicalCargo[] = {QUOTE(DOUBLES(FACTION,Soldier))};
+	crew = "O_UAV_AI";
+	typicalCargo[] = {"O_UAV_AI"};
 };
 class OCI_C9_SAM_Innie;
 class DOUBLES(FACTION,C9_SAM_Innie): OCI_C9_SAM_Innie
 {
 	scope = 2;
     faction = QUOTE(FACTION);
-	crew = QUOTE(DOUBLES(FACTION,Soldier));
-	typicalCargo[] = {QUOTE(DOUBLES(FACTION,Soldier))};
+	crew = "O_UAV_AI";
+	typicalCargo[] = {"O_UAV_AI"};
 };
 class OCI_C9_Low_SAM_Innie;
 class DOUBLES(FACTION,C9_Low_SAM_Innie): OCI_C9_Low_SAM_Innie
 {
 	scope = 2;
     faction = QUOTE(FACTION);
-	crew = QUOTE(DOUBLES(FACTION,Soldier));
-	typicalCargo[] = {QUOTE(DOUBLES(FACTION,Soldier))};
+	crew = "O_UAV_AI";
+	typicalCargo[] = {"O_UAV_AI"};
 };
 class OCI_FG75_Innie;
 class DOUBLES(FACTION,FG75_Innie): OCI_FG75_Innie
@@ -356,14 +356,14 @@ class DOUBLES(FACTION,E_ELF_L_236_Radar_Bunker_Innie): OCI_E_ELF_L_236_Radar_Bun
 {
 	scope = 2;
     faction = QUOTE(FACTION);
-	crew = QUOTE(DOUBLES(FACTION,Soldier));
-	typicalCargo[] = {QUOTE(DOUBLES(FACTION,Soldier))};
+	crew = "O_UAV_AI";
+	typicalCargo[] = {"O_UAV_AI"};
 };
 class OCI_E_ELF_L_236_Radar_Innie;
 class DOUBLES(FACTION,E_ELF_L_236_Radar_Innie): OCI_E_ELF_L_236_Radar_Innie
 {
 	scope = 2;
     faction = QUOTE(FACTION);
-	crew = QUOTE(DOUBLES(FACTION,Soldier));
-	typicalCargo[] = {QUOTE(DOUBLES(FACTION,Soldier))};
+	crew = "O_UAV_AI";
+	typicalCargo[] = {"O_UAV_AI"};
 };

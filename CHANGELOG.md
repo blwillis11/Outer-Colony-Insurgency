@@ -17,9 +17,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Blackhorse: the M411 and both Falcons are black with M81 camo, the horse head and BPG 13
 - Militia (both sides): the offroads, vans, jeep and quadbike spawn in worn yellow, teal or primer brown, picked at random, with the green sun (independent) or the red OCLF fist (OPFOR); the mortar is primer brown
 - OCLF Army: all 12 ground vehicles spawn in their region's camo (Woodland, Desert, Arctic, Tropic) with OCLF logos and accents in the OCLF blue-green
+- OCLF Army and Blackhorse: Crewman and Pilot units
+- Vehicle groups: motorized and support groups for the Peacekeepers and Militia; motorized, mechanized and air groups for Blackhorse; Warthog patrol, Warthog transport squad and supply convoy for the OCLF
 
 ### Fixed
 
+- Vehicle crews: crewmen in armor, pilots in aircraft, medics in the Peacekeeper medical truck, engineers in the Militia repair offroad
+- Falcon door gunners are now Blackhorse or OCLF crewmen instead of UNSC or URF ones
+- OCLF unmanned launchers and radars are run by AI again instead of riflemen
+- Peacekeeper vehicles are listed in `units[]`, so Zeus can place them
+- OCLF groups: recon and EOD groups named units that don't exist, drone teams used NATO drones, and the Warthog AT, AA and MG teams had more people than seats
 - Blackhorse groups now load and use units that exist
 - Blackhorse armed LSV is now based on `B_LSV_01_armed_F`; the class it used is not in the game
 - Blackhorse units no longer inherit an undefined vest and uniforms

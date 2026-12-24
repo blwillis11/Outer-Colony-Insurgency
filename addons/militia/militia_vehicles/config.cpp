@@ -47,7 +47,7 @@ class cfgVehicles
         scopeCurator=2;
         scope=2;
         side=2;
-        crew = "OCI_INDFOR_Militiaman_AR";
+        crew = "OCI_INDFOR_Militiaman_Engineer";
         hiddenSelectionsTextures[] =
         {
             "\z\OCI\addons\militia\data\vehicles\Offroad_01_Yellow_INDFOR_CO.paa",
@@ -255,7 +255,7 @@ class cfgVehicles
         scopeCurator=2;
         scope=2;
         side=2;
-        crew = "OCI_INDFOR_Militiaman_AR";
+        crew = "OCI_INDFOR_Militiaman_SMG";
         hiddenSelectionsTextures[] =
         {
             "\z\OCI\addons\militia\data\vehicles\Van_01_Yellow_INDFOR_CO.paa",
@@ -311,7 +311,7 @@ class cfgVehicles
         scopeCurator=2;
         scope=2;
         side=2;
-        crew = "OCI_INDFOR_Militiaman_AR";
+        crew = "OCI_INDFOR_Militiaman_SMG";
         hiddenSelectionsTextures[] =
         {
             "\z\OCI\addons\militia\data\vehicles\Van_01_Yellow_INDFOR_CO.paa",
@@ -363,7 +363,7 @@ class cfgVehicles
         scopeCurator=2;
         scope=2;
         side=2;
-        crew = "OCI_INDFOR_Militiaman_AR";
+        crew = "OCI_INDFOR_Militiaman_Scout";
         hiddenSelectionsTextures[] =
         {
             "\z\OCI\addons\militia\data\vehicles\Quadbike_01_Yellow_INDFOR_CO.paa",
@@ -475,7 +475,7 @@ class cfgVehicles
     {
         faction = "OCI_Militia_OPFOR_Fac";
         side=0;
-        crew = "OCI_OPFOR_Militiaman_AR";
+        crew = "OCI_OPFOR_Militiaman_Engineer";
         hiddenSelectionsTextures[] =
         {
             "\z\OCI\addons\militia\data\vehicles\Offroad_01_Yellow_OPFOR_CO.paa",
@@ -655,7 +655,7 @@ class cfgVehicles
     {
         faction = "OCI_Militia_OPFOR_Fac";
         side=0;
-        crew = "OCI_OPFOR_Militiaman_AR";
+        crew = "OCI_OPFOR_Militiaman_SMG";
         hiddenSelectionsTextures[] =
         {
             "\z\OCI\addons\militia\data\vehicles\Van_01_Yellow_OPFOR_CO.paa",
@@ -704,7 +704,7 @@ class cfgVehicles
     {
         faction = "OCI_Militia_OPFOR_Fac";
         side=0;
-        crew = "OCI_OPFOR_Militiaman_AR";
+        crew = "OCI_OPFOR_Militiaman_SMG";
         hiddenSelectionsTextures[] =
         {
             "\z\OCI\addons\militia\data\vehicles\Van_01_Yellow_OPFOR_CO.paa",
@@ -749,7 +749,7 @@ class cfgVehicles
     {
         faction = "OCI_Militia_OPFOR_Fac";
         side=0;
-        crew = "OCI_OPFOR_Militiaman_AR";
+        crew = "OCI_OPFOR_Militiaman_Scout";
         hiddenSelectionsTextures[] =
         {
             "\z\OCI\addons\militia\data\vehicles\Quadbike_01_Yellow_OPFOR_CO.paa",

@@ -374,6 +374,312 @@ class CfgGroups
                     };
                 };
             };
+
+            class Blackhorse_Motorized
+            {
+                name = "Blackhorse Motorized";
+
+                class OCI_Blackhorse_Motorized_Patrol
+                {
+                    name = "[OCI] Blackhorse Motorized Patrol";
+                    side = 2;
+                    faction = "OCI_Blackhorse";
+                    icon = "\A3\ui_f\data\map\markers\nato\n_motor_inf.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 2;
+                        vehicle = "OCI_Blackhorse_MRAP_01";
+                    };
+                    class Unit1
+                    {
+                        position[] = {8,0,0};
+                        rank = "SERGEANT";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier_TL";
+                    };
+                    class Unit2
+                    {
+                        position[] = {11,0,0};
+                        rank = "CORPORAL";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier_AR";
+                    };
+                    class Unit3
+                    {
+                        position[] = {8,-4,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier_Medic";
+                    };
+                };
+
+                class OCI_Blackhorse_LSV_Recon_Team
+                {
+                    name = "[OCI] Blackhorse LSV Recon Team";
+                    side = 2;
+                    faction = "OCI_Blackhorse";
+                    icon = "\A3\ui_f\data\map\markers\nato\n_motor_inf.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 2;
+                        vehicle = "OCI_Blackhorse_LSV_01_armed";
+                    };
+                    class Unit1
+                    {
+                        position[] = {0,-15,0};
+                        rank = "CORPORAL";
+                        side = 2;
+                        vehicle = "OCI_Blackhorse_LSV_01_unarmed";
+                    };
+                    class Unit2
+                    {
+                        position[] = {8,0,0};
+                        rank = "SERGEANT";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier_SL";
+                    };
+                    class Unit3
+                    {
+                        position[] = {11,0,0};
+                        rank = "CORPORAL";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier_RTO";
+                    };
+                    class Unit4
+                    {
+                        position[] = {8,-4,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier_Sniper";
+                    };
+                    class Unit5
+                    {
+                        position[] = {11,-4,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier_Spotter";
+                    };
+                    class Unit6
+                    {
+                        position[] = {8,-8,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier_Exp";
+                    };
+                };
+
+                class OCI_Blackhorse_Motorized_Convoy
+                {
+                    name = "[OCI] Blackhorse Motorized Convoy";
+                    side = 2;
+                    faction = "OCI_Blackhorse";
+                    icon = "\A3\ui_f\data\map\markers\nato\n_motor_inf.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 2;
+                        vehicle = "OCI_Blackhorse_LSV_01_armed";
+                    };
+                    class Unit1
+                    {
+                        position[] = {0,-15,0};
+                        rank = "CORPORAL";
+                        side = 2;
+                        vehicle = "OCI_Blackhorse_MRAP_01";
+                    };
+                    class Unit2
+                    {
+                        position[] = {0,-30,0};
+                        rank = "CORPORAL";
+                        side = 2;
+                        vehicle = "OCI_Blackhorse_MRAP_01";
+                    };
+                    class Unit3
+                    {
+                        position[] = {8,0,0};
+                        rank = "SERGEANT";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier_TL";
+                    };
+                    class Unit4
+                    {
+                        position[] = {11,0,0};
+                        rank = "CORPORAL";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier_AR";
+                    };
+                    class Unit5
+                    {
+                        position[] = {8,-4,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier_GL";
+                    };
+                    class Unit6
+                    {
+                        position[] = {11,-4,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier_M";
+                    };
+                    class Unit7
+                    {
+                        position[] = {8,-8,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier_Medic";
+                    };
+                    class Unit8
+                    {
+                        position[] = {11,-8,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier_AT";
+                    };
+                };
+            };
+
+            class Blackhorse_Mechanized
+            {
+                name = "Blackhorse Mechanized";
+
+                class OCI_Blackhorse_Mechanized_Squad
+                {
+                    name = "[OCI] Blackhorse Mechanized Squad";
+                    side = 2;
+                    faction = "OCI_Blackhorse";
+                    icon = "\A3\ui_f\data\map\markers\nato\n_mech_inf.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 2;
+                        vehicle = "OCI_Blackhorse_M411";
+                    };
+                    class Unit1
+                    {
+                        position[] = {8,0,0};
+                        rank = "SERGEANT";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier_SL";
+                    };
+                    class Unit2
+                    {
+                        position[] = {11,0,0};
+                        rank = "CORPORAL";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier_TL";
+                    };
+                    class Unit3
+                    {
+                        position[] = {8,-4,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier_AR";
+                    };
+                    class Unit4
+                    {
+                        position[] = {11,-4,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier_GL";
+                    };
+                    class Unit5
+                    {
+                        position[] = {8,-8,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier_AT";
+                    };
+                    class Unit6
+                    {
+                        position[] = {11,-8,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier_M";
+                    };
+                    class Unit7
+                    {
+                        position[] = {8,-12,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier_Medic";
+                    };
+                    class Unit8
+                    {
+                        position[] = {11,-12,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier_Engineer";
+                    };
+                };
+            };
+
+            class Blackhorse_Air
+            {
+                name = "Blackhorse Air";
+
+                class OCI_Blackhorse_Falcon_Flight
+                {
+                    name = "[OCI] Blackhorse Falcon Flight";
+                    side = 2;
+                    faction = "OCI_Blackhorse";
+                    icon = "\A3\ui_f\data\map\markers\nato\n_air.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 2;
+                        vehicle = "OCI_Blackhorse_MH_144";
+                    };
+                    class Unit1
+                    {
+                        position[] = {30,-30,0};
+                        rank = "CORPORAL";
+                        side = 2;
+                        vehicle = "OCI_Blackhorse_MH_144S";
+                    };
+                };
+
+                class OCI_Blackhorse_Falcon_Gunships
+                {
+                    name = "[OCI] Blackhorse Falcon Gunships";
+                    side = 2;
+                    faction = "OCI_Blackhorse";
+                    icon = "\A3\ui_f\data\map\markers\nato\n_air.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 2;
+                        vehicle = "OCI_Blackhorse_MH_144S";
+                    };
+                    class Unit1
+                    {
+                        position[] = {30,-30,0};
+                        rank = "CORPORAL";
+                        side = 2;
+                        vehicle = "OCI_Blackhorse_MH_144S";
+                    };
+                };
+            };
         };
     };
 };

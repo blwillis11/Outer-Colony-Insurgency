@@ -6,6 +6,12 @@ class CfgPatches
         name = "UNSC Peacekeepers - Vehicles";
         units[]=
         {
+            "PK_B_UNSC_A_M12A",
+            "PK_B_UNSC_A_M831A",
+            "PK_B_UNSC_A_M12A_LAAG_M41",
+            "PK_m1087_stallion_unsc_resupply",
+            "PK_m1087_stallion_unsc",
+            "PK_m1087_stallion_unsc_medical"
         };
         weapons[]=
         {
@@ -29,7 +35,8 @@ class cfgVehicles
         scope = 2;
         scopeCurator = 2;
         side = 2;
-        crew = "OCI_Peacekeeper_Rifleman";
+        crew = "OCI_Peacekeeper_Crewman";
+        typicalCargo[] = {"OCI_Peacekeeper_Rifleman"};
         hiddenSelectionsTextures[] =
         {
             "\z\OCI\addons\peacekeepers\data\vehicles\warthog\M12A_Ext_CO.paa",
@@ -52,7 +59,8 @@ class cfgVehicles
         scope = 2;
         scopeCurator = 2;
         side = 2;
-        crew = "OCI_Peacekeeper_Rifleman";
+        crew = "OCI_Peacekeeper_Crewman";
+        typicalCargo[] = {"OCI_Peacekeeper_Rifleman"};
         hiddenSelectionsTextures[] =
         {
             "\z\OCI\addons\peacekeepers\data\vehicles\warthog\M12A_Ext_CO.paa",
@@ -76,7 +84,8 @@ class cfgVehicles
         scope = 2;
         scopeCurator = 2;
         side = 2;
-        crew = "OCI_Peacekeeper_Rifleman";
+        crew = "OCI_Peacekeeper_Crewman";
+        typicalCargo[] = {"OCI_Peacekeeper_Rifleman"};
         hiddenSelectionsTextures[] =
         {
             "\z\OCI\addons\peacekeepers\data\vehicles\warthog\M12A_Ext_CO.paa",
@@ -101,7 +110,8 @@ class cfgVehicles
         scope = 2;
         scopeCurator = 2;
         side = 2;
-        crew = "OCI_Peacekeeper_Rifleman";
+        crew = "OCI_Peacekeeper_Crewman";
+        typicalCargo[] = {"OCI_Peacekeeper_Rifleman"};
         hiddenSelectionsTextures[] =
         {
             "\z\OCI\addons\peacekeepers\data\vehicles\stallion\Truck_ext01_CO.paa",
@@ -122,7 +132,8 @@ class cfgVehicles
         scope = 2;
         scopeCurator = 2;
         side = 2;
-        crew = "OCI_Peacekeeper_Rifleman";
+        crew = "OCI_Peacekeeper_Crewman";
+        typicalCargo[] = {"OCI_Peacekeeper_Rifleman"};
         hiddenSelectionsTextures[] =
         {
             "\z\OCI\addons\peacekeepers\data\vehicles\stallion\Truck_ext01_CO.paa",
@@ -142,7 +153,8 @@ class cfgVehicles
         scope = 2;
         scopeCurator = 2;
         side = 2;
-        crew = "OCI_Peacekeeper_Rifleman";
+        crew = "OCI_Peacekeeper_Medic";
+        typicalCargo[] = {"OCI_Peacekeeper_Medic"};
         hiddenSelectionsTextures[] =
         {
             "\z\OCI\addons\peacekeepers\data\vehicles\stallion\Truck_ext01_medical_CO.paa",

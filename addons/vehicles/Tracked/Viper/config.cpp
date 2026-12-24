@@ -33,7 +33,7 @@ class CfgVehicles
         scope=2;
         side=0;
         armor=450;
-        crew = "OCI_O_OCLF_A_W_Soldier";
+        crew = "OCI_O_OCLF_A_W_Soldier_Crew";
         class ace_cargo {
             class cargo {
                 class ACE_Tracks { // Doesn't have to have the same name as the item you're adding
