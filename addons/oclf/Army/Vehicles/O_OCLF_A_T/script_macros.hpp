@@ -6,4 +6,4 @@
 #define OCLF_VEH_DIR \z\OCI\addons\oclf\data\vehicles\tropic
 #define OCLF_VEH_RIM olive
 #define OCLF_VEH_DECAL M12A_DecalSheet_Light_CA
-#define OCLF_VEH_NET camonet_NATO_Green_CO
+#define OCLF_VEH_NET A3\Armor_F\Data\camonet_NATO_Green_CO

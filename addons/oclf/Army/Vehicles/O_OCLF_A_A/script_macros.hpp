@@ -6,4 +6,4 @@
 #define OCLF_VEH_DIR \z\OCI\addons\oclf\data\vehicles\arctic
 #define OCLF_VEH_RIM arctic
 #define OCLF_VEH_DECAL M12A_DecalSheet_Dark_CA
-#define OCLF_VEH_NET camonet_NATO_Green_CO
+#define OCLF_VEH_NET \z\OCI\addons\oclf\data\vehicles\arctic\CamoNet_CO

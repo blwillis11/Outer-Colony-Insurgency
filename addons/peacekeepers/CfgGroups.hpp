@@ -697,6 +697,51 @@ class CfgGroups
                         vehicle = "OCI_Peacekeeper_Rifleman";
                     };
                 };
+
+                class OCI_Peacekeeper_Air_Team
+                {
+                    name = "[OCI] Peacekeeper Air Team";
+                    side = 2;
+                    faction = "OCI_Peacekeepers_Fac";
+                    icon = "\A3\ui_f\data\map\markers\nato\n_air.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 2;
+                        vehicle = "PK_OPTRE_MH_144_Falcon";
+                    };
+                    class Unit1
+                    {
+                        position[] = {12,0,0};
+                        rank = "SERGEANT";
+                        side = 2;
+                        vehicle = "OCI_Peacekeeper_Team_Lead";
+                    };
+                    class Unit2
+                    {
+                        position[] = {15,0,0};
+                        rank = "CORPORAL";
+                        side = 2;
+                        vehicle = "OCI_Peacekeeper_Medic";
+                    };
+                    class Unit3
+                    {
+                        position[] = {12,-4,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_Peacekeeper_Rifleman";
+                    };
+                    class Unit4
+                    {
+                        position[] = {15,-4,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_Peacekeeper_Rifleman";
+                    };
+                };
             };
         };
     };

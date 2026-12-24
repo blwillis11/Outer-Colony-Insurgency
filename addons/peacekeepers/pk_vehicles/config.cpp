@@ -11,14 +11,16 @@ class CfgPatches
             "PK_B_UNSC_A_M12A_LAAG_M41",
             "PK_m1087_stallion_unsc_resupply",
             "PK_m1087_stallion_unsc",
-            "PK_m1087_stallion_unsc_medical"
+            "PK_m1087_stallion_unsc_medical",
+            "PK_OPTRE_MH_144_Falcon"
         };
         weapons[]=
         {
         };
         requiredAddons[] =
         {
-            "OCI_Peacekeepers"
+            "OCI_Peacekeepers",
+            "OPTRE_Vehicles_Air_Falcon"
         };
     };
 };
@@ -161,6 +163,30 @@ class cfgVehicles
             "\z\OCI\addons\peacekeepers\data\vehicles\stallion\Truck_ext02_CO.paa",
             "\z\OCI\addons\peacekeepers\data\vehicles\stallion\Truck_cargo_medical_CO.paa",
             "\z\OCI\addons\peacekeepers\data\vehicles\stallion\Truck_cover_CO.paa"
+        };
+        textureList[] = {};
+    };
+
+    class OPTRE_UNSC_MH_144_Falcon;
+    class PK_OPTRE_MH_144_Falcon: OPTRE_UNSC_MH_144_Falcon
+    {
+        displayName="[OCI] MH-144 Falcon Transport";
+        faction = "OCI_Peacekeepers_Fac";
+        editorCategory = "OCI_Peacekeepers_EdCat";
+        editorSubcategory = "EdSubcat_Helicopters";
+        scope = 2;
+        scopeCurator = 2;
+        side = 2;
+        crew = "OCI_Peacekeeper_Pilot";
+        typicalCargo[] = {"OCI_Peacekeeper_Rifleman"};
+        hiddenSelectionsTextures[] =
+        {
+            "\z\OCI\addons\peacekeepers\data\vehicles\falcon\Falcon_Main_CO.paa",
+            "\z\OCI\addons\peacekeepers\data\vehicles\falcon\Falcon_Attachments_CO.paa",
+            "\OPTRE_Vehicles_Air\Falcon\data\falcon_interior_co.paa",
+            "\OPTRE_Vehicles_Air\Falcon\data\falcon_glass_ca.paa",
+            "\OPTRE_Vehicles_Air\Falcon\data\falcon_glass_ca.paa",
+            "\z\OCI\addons\peacekeepers\data\vehicles\falcon\Falcon_Decal_CA.paa"
         };
         textureList[] = {};
     };

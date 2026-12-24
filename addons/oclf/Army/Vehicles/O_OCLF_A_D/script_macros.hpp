@@ -6,4 +6,4 @@
 #define OCLF_VEH_DIR \z\OCI\addons\oclf\data\vehicles\desert
 #define OCLF_VEH_RIM tan
 #define OCLF_VEH_DECAL M12A_DecalSheet_Dark_CA
-#define OCLF_VEH_NET camonet_NATO_Desert_CO
+#define OCLF_VEH_NET A3\Armor_F\Data\camonet_NATO_Desert_CO

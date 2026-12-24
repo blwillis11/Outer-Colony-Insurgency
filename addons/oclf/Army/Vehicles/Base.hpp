@@ -133,7 +133,7 @@ class DOUBLES(FACTION,MAP118_SPH_Alpaca): OCI_MAP118_SPH_Alpaca
 		QUOTE(OCLF_VEH_DIR\MBT_01_body_CO.paa),
 		QUOTE(OCLF_VEH_DIR\MBT_01_scorcher_CO.paa),
 		QUOTE(OCLF_VEH_DIR\Turret_CO.paa),
-		QUOTE(A3\Armor_F\Data\OCLF_VEH_NET.paa)
+		QUOTE(OCLF_VEH_NET.paa)
 	};
 	textureList[] = {};
 };

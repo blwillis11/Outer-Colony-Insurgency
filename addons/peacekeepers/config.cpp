@@ -17,7 +17,8 @@ class CfgPatches {
             "OCI_Peacekeeper_Marksman",
             "OCI_Peacekeeper_Engineer",
             "OCI_Peacekeeper_Checkpoint_Guard",
-            "OCI_Peacekeeper_Crewman"
+            "OCI_Peacekeeper_Crewman",
+            "OCI_Peacekeeper_Pilot"
         }; 
         weapons[] = {
            

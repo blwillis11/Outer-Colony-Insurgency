@@ -373,4 +373,11 @@ class CfgVehicles {
         items[] = {"FirstAidKit"};
         respawnItems[] = {"FirstAidKit"};
     };
+    class OCI_Peacekeeper_Pilot: OCI_Peacekeeper_Crewman
+    {
+        displayName = "[OCI] Peacekeeper Pilot";
+
+        linkedItems[] = {"TCP_V_M43A_Pads_1_White","H_PilotHelmetHeli_B","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"TCP_V_M43A_Pads_1_White","H_PilotHelmetHeli_B","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+    };
 };
