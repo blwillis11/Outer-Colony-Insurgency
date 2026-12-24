@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Peacekeepers: Squad Lead, Autorifleman, Rifleman (AT), Grenadier, Marksman, Engineer, Checkpoint Guard and Crewman, plus six new groups
 - Militia (both sides): Leader, Medic, MG, AT, Engineer and Scout, plus the first militia groups
 - Blackhorse: Engineer and Radio Operator
+- Peacekeepers: the M12A, M831A and M41 Warthogs have their own white paint with a blue stripe and vehicle numbers
 
 ### Fixed
 

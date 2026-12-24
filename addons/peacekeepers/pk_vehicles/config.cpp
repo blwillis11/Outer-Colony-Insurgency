@@ -30,7 +30,16 @@ class cfgVehicles
         scopeCurator = 2;
         side = 2;
         crew = "OCI_Peacekeeper_Rifleman";
-        textureList[] = {"white",1};
+        hiddenSelectionsTextures[] =
+        {
+            "\z\OCI\addons\peacekeepers\data\vehicles\warthog\M12A_Ext_CO.paa",
+            "\TCP\Soft\M12A\data\camo\default\M12A_Int_CO.paa",
+            "\TCP\Soft\M12A\data\camo\default\M12A_Tub_CO.paa",
+            "\TCP\Soft\M12A\data\camo\default\M12A_Susp_CO.paa",
+            "\z\OCI\addons\peacekeepers\data\vehicles\warthog\M12A_Rim_CO.paa",
+            "\z\OCI\addons\peacekeepers\data\vehicles\warthog\M12A_DecalSheet_12_CA.paa"
+        };
+        textureList[] = {};
     };
 
     class TCP_B_UNSC_A_M831A;
@@ -44,7 +53,17 @@ class cfgVehicles
         scopeCurator = 2;
         side = 2;
         crew = "OCI_Peacekeeper_Rifleman";
-        textureList[] = {"white",1};
+        hiddenSelectionsTextures[] =
+        {
+            "\z\OCI\addons\peacekeepers\data\vehicles\warthog\M12A_Ext_CO.paa",
+            "\TCP\Soft\M12A\data\camo\default\M12A_Int_CO.paa",
+            "\TCP\Soft\M12A\data\camo\default\M12A_Tub_CO.paa",
+            "\TCP\Soft\M12A\data\camo\default\M12A_Susp_CO.paa",
+            "\z\OCI\addons\peacekeepers\data\vehicles\warthog\M12A_Rim_CO.paa",
+            "\z\OCI\addons\peacekeepers\data\vehicles\warthog\M12A_DecalSheet_21_CA.paa",
+            "\z\OCI\addons\peacekeepers\data\vehicles\warthog\M12A_M831_CO.paa"
+        };
+        textureList[] = {};
     };
 
     class TCP_B_UNSC_A_M12A_LAAG_M41;
@@ -58,7 +77,18 @@ class cfgVehicles
         scopeCurator = 2;
         side = 2;
         crew = "OCI_Peacekeeper_Rifleman";
-        textureList[] = {"white",1};
+        hiddenSelectionsTextures[] =
+        {
+            "\z\OCI\addons\peacekeepers\data\vehicles\warthog\M12A_Ext_CO.paa",
+            "\TCP\Soft\M12A\data\camo\default\M12A_Int_CO.paa",
+            "\TCP\Soft\M12A\data\camo\default\M12A_Tub_CO.paa",
+            "\TCP\Soft\M12A\data\camo\default\M12A_Susp_CO.paa",
+            "\z\OCI\addons\peacekeepers\data\vehicles\warthog\M12A_Rim_CO.paa",
+            "\z\OCI\addons\peacekeepers\data\vehicles\warthog\M12A_DecalSheet_34_CA.paa",
+            "\z\OCI\addons\peacekeepers\data\vehicles\warthog\M41_LAAG_01_CO.paa",
+            "\z\OCI\addons\peacekeepers\data\vehicles\warthog\M41_LAAG_DecalSheet_CA.paa"
+        };
+        textureList[] = {};
     };
 
     class OPTRE_m1087_stallion_unsc_resupply;
