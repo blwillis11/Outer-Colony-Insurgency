@@ -1,5 +1,22 @@
 class CfgVehicles {
 
+    // Spare belts for the autorifleman, who can't carry more than two in the vest
+    class TCP_B_M43_Medium_Rucksack_Roll_White;
+    class OCI_Peacekeeper_Backpack_AR: TCP_B_M43_Medium_Rucksack_Roll_White
+    {
+        scope = 1;
+        class TransportMagazines
+        {
+            class _xx_OCI_100rnd_762x51_Mag
+            {
+                magazine = "OCI_100rnd_762x51_Mag";
+                count = 2;
+            };
+        };
+        class TransportItems {};
+        class TransportWeapons {};
+    };
+
     class I_Soldier_F;
     class OCI_PKBase: I_Soldier_F
     {
@@ -191,7 +208,7 @@ class CfgVehicles {
         engineer = 0;
         canDeactivateMines = 0;
 
-        backpack = "TCP_B_Rifleman_1_M43_Medium_Rucksack_Roll_White";
+        backpack = "OCI_Peacekeeper_Backpack_AR";
 
         weapons[] = {"OCI_LMG_M731","OPTRE_M6G_SF","Throw","Put"};
         respawnWeapons[] = {"OCI_LMG_M731","OPTRE_M6G_SF","Throw","Put"};
@@ -199,8 +216,8 @@ class CfgVehicles {
         linkedItems[] = {"TCP_V_M43A_BaseSec_3_White","PK_H_Helmet_CH43A_Standard","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
         respawnLinkedItems[] = {"TCP_V_M43A_BaseSec_3_White","PK_H_Helmet_CH43A_Standard","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
 
-        magazines[] = {"OCI_100rnd_762x51_Mag","OCI_100rnd_762x51_Mag","OCI_100rnd_762x51_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_M2_Smoke"};
-        respawnMagazines[] = {"OCI_100rnd_762x51_Mag","OCI_100rnd_762x51_Mag","OCI_100rnd_762x51_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_M2_Smoke"};
+        magazines[] = {"OCI_100rnd_762x51_Mag","OCI_100rnd_762x51_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_M2_Smoke"};
+        respawnMagazines[] = {"OCI_100rnd_762x51_Mag","OCI_100rnd_762x51_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_M2_Smoke"};
 
         items[] = {"ACE_EarPlugs","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_packingBandage","ACE_packingBandage","OPTRE_Biofoam","OPTRE_Biofoam","OPTRE_Biofoam"};
         respawnItems[] = {"ACE_EarPlugs","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_packingBandage","ACE_packingBandage","OPTRE_Biofoam","OPTRE_Biofoam","OPTRE_Biofoam"};
