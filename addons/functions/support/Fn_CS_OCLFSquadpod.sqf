@@ -10,7 +10,7 @@ if (!(_pos isEqualTo [0, 0, 0])) then {
 	// Ensure this runs on the server. if called on a client, forward the call to the server.
 	if (!isServer) then {
 		diag_log format ["CS_OCLSSquadpod: called on client, forwarding to server with pos=%1", _pos];
-		[_pos, _wayPoints, _endWaypoint, _side] remoteExecCall ["OCI_fnc_CS_OCLSSquadPod", 2, false];
+		[_pos, _wayPoints, _endWaypoint, _side] remoteExec ["OCI_fnc_CS_OCLFSquadPod", 2];
 	} else {
 		diag_log format ["CS_OCLSSquadpod: starting on server with pos=%1 waypoints=%2 endWP=%3 side=%4", _pos, _wayPoints, _endWaypoint, _side];
 
@@ -68,11 +68,11 @@ if (!(_pos isEqualTo [0, 0, 0])) then {
 		[_positionATL, {
 			params ["_posLocal"];
 			if (!(hasInterface) or (isDedicated)) exitWith {};
-			if !isArray _posLocal exitWith {};
+			if !(_posLocal isEqualType []) exitWith {};
 			private _psPos = _posLocal;
 			_psPos set [2, 2];
 			private _ps1 = "#particlesource" createVehicleLocal _psPos;
-			_ps1 setParticleParams ["\\A3\\Data_F\\ParticleEffects\\Pstone\\Pstone", "", "SpaceObject", 1, 10, [0, 0, 0], [0, 0, 10], 1, 20, 1, 0.2, [0.1, 1], [[1, 1, 1, 1]], [0, 1], 1, 0, "", "", _ps1];
+			_ps1 setParticleParams ["\A3\Data_F\ParticleEffects\Pstone\Pstone.p3d", "", "SpaceObject", 1, 10, [0, 0, 0], [0, 0, 10], 1, 20, 1, 0.2, [0.1, 1], [[1, 1, 1, 1]], [0, 1], 1, 0, "", "", _ps1];
 			_ps1 setParticleRandom [0, [5, 5, 0], [5, 5, 5], 0, 1.5, [0, 0, 0, 0], 0, 0];
 			_ps1 setParticleCircle [5, [0, 5, 5]];
 			_ps1 setDropInterval 0.01;
@@ -147,12 +147,11 @@ if (!(_pos isEqualTo [0, 0, 0])) then {
 
 		// spawn the elite group on the machine running this script (should be server)
 		diag_log format ["CS_OCLSSquadpod: spawning group with list=%1 side=%2 spawn=%3", _listout, _side, _spawn];
-		private _EliteUnit = nil;
 
-		// try to spawn the group directly. BIS_fnc_spawnGroup will return nil on failure.
-		_EliteUnit = [_spawn, _side, _listout] call BIS_fnc_spawnGroup;
-		if (_EliteUnit == nil) then {
-			diag_log format ["CS_OCLSSquadpod: BIS_fnc_spawnGroup returned nil for list=%1", _listout];
+		// BIS_fnc_spawnGroup returns grpNull on failure.
+		private _EliteUnit = [_spawn, _side, _listout] call BIS_fnc_spawnGroup;
+		if (isNull _EliteUnit) then {
+			diag_log format ["CS_OCLSSquadpod: BIS_fnc_spawnGroup returned null for list=%1", _listout];
 		} else {
 			diag_log format ["CS_OCLSSquadpod: spawned group=%1 units=%2", _EliteUnit, (count units _EliteUnit)];
 			_EliteUnit deleteGroupWhenEmpty true;
@@ -166,14 +165,8 @@ if (!(_pos isEqualTo [0, 0, 0])) then {
 			};
 
 			// Register units as curator-editable for all curators
-			private _units = units _EliteUnit;
 			{
-				private _unit = _x;
-				[_unit, [[_unit], false]] remoteExec ["addcuratorEditableObjects", 0];
-			} forEach _units;
-			{
-				private _unit = _x;
-				[_unit, [[_unit], false]] remoteExec ["addcuratorEditableObjects", 0];
+				_x addCuratorEditableObjects [units _EliteUnit, true];
 			} forEach allCurators;
 
 			// move leader to a random nearby position
@@ -191,29 +184,31 @@ if (!(_pos isEqualTo [0, 0, 0])) then {
 		}, [_projectile], 60] call CBA_fnc_waitAndExecute;
 
 		// give the group a waypoint at the requested marker position (if group exists)
-		if (_EliteUnit == nil) exitWith {};
+		if (isNull _EliteUnit) exitWith {};
 		private _wayPoint = _EliteUnit addWaypoint [_pos, 0];
 
-		_wayPoints apply {
-			private _wayPointPos = getMarkerPos _x;
-			if (str _wayPointPos != "[0, 0, 0]") then {
-				private _wayPointX = _EliteUnit addWaypoint [_wayPointPos, 0];
-			};
+		// ignore blank or misspelled marker names, which would send the group to the corner of the map
+		private _markers = _wayPoints select {
+			getMarkerPos _x isNotEqualTo [0, 0, 0]
 		};
+		{
+			_EliteUnit addWaypoint [getMarkerPos _x, 0];
+		} forEach _markers;
 
-		if (count _wayPoints > 0 AND _endWaypoint != "") then {
+		if (count _markers > 0 AND _endWaypoint != "") then {
+			private _lastPos = getMarkerPos (_markers select (count _markers - 1));
 			switch (_endWaypoint) do {
 				case "cycle": {
-					private _wayPointX = _EliteUnit addWaypoint [(getMarkerPos (_wayPoints select -1)), 0];
+					private _wayPointX = _EliteUnit addWaypoint [_lastPos, 0];
 					_wayPointX setWaypointType "CYCLE";
 				};
 				case "garrison": {
-					private _wayPointX = _EliteUnit addWaypoint [(getMarkerPos (_wayPoints select -1)), 0];
+					private _wayPointX = _EliteUnit addWaypoint [_lastPos, 0];
 					_wayPointX setWaypointType "MOVE";
 					_wayPointX setWaypointStatements ["true", "0 = [(group this), (getPos this), 75, 2, false] call CBA_fnc_taskDefend"];
 				};
 				case "patrol": {
-					private _wayPointX = _EliteUnit addWaypoint [(getMarkerPos (_wayPoints select -1)), 0];
+					private _wayPointX = _EliteUnit addWaypoint [_lastPos, 0];
 					_wayPointX setWaypointType "MOVE";
 					_wayPointX setWaypointStatements ["true", "[(group this), (getPos this), 300, 7, 'MOVE', 'AWARE', 'YELLOW', 'LIMITED', 'STAG COLUMN', 'this spawn CBA_fnc_searchNearby', [3, 6, 9]] call CBA_fnc_taskPatrol;
 					"];

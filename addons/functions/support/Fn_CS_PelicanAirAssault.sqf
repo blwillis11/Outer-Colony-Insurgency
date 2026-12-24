@@ -131,7 +131,7 @@ _groupSpeciality =  [_AssaultTroopsArray, 2, "AT"] call BIS_fnc_param// _groupSp
 	_side = [_this, 6, west] call BIS_fnc_param;
 	_exitDir = [_this, 7, (_dir - 180)] call BIS_fnc_param;
 	_code = compile ([_this, 8, ""] call BIS_fnc_param);
-	_endWaypoint = compile ([_this, 9, "patrol"] call BIS_fnc_param);
+	_endWaypoint = trim ([_this, 9, "patrol"] call BIS_fnc_param);
 	
 	_VehWPPosArray = [];
 	
@@ -310,6 +310,14 @@ _exitRightWP1 setWaypointTimeout [0, 0, 0];*/
 	};
 } forEach _waypointsMapMarkers;
 
+// The final task happens at the last waypoint, so it needs at least one marker that exists.
+_finalMarkers = _waypointsMapMarkers select {
+	getMarkerPos _x isNotEqualTo [0, 0, 0]
+};
+if (_finalMarkers isEqualTo []) then {
+	_endWaypoint = "";
+};
+
 switch (_endWaypoint) do {
 	case "cycle": {
 		{
@@ -319,14 +327,14 @@ switch (_endWaypoint) do {
 	};
 	case "garrison": {
 		{
-			_wpX = _x addWaypoint [(getMarkerPos (_wayPoints select -1)), 0];
+			_wpX = _x addWaypoint [(getMarkerPos (_finalMarkers select (count _finalMarkers - 1))), 0];
 			_wpX setWaypointType "MOVE";
 			_wpX setWaypointStatements ["true", "0 = [(group this), (getPos this), 100, 2, true] call CBA_fnc_taskDefend"];
 		} forEach [_group1, _group2];
 	};
 	case "patrol": {
 		{
-			_wpX = _x addWaypoint [(getMarkerPos (_wayPoints select -1)), 0];
+			_wpX = _x addWaypoint [(getMarkerPos (_finalMarkers select (count _finalMarkers - 1))), 0];
 			_wpX setWaypointType "MOVE";
 			_wpX setWaypointStatements ["true", "[(group this), (getPos this), 300, 7, 'MOVE', 'AWARE', 'YELLOW', 'LIMITED', 'STAG COLUMN', 'this spawn CBA_fnc_searchNearby', [3, 6, 9]] call CBA_fnc_taskPatrol;
 			"];

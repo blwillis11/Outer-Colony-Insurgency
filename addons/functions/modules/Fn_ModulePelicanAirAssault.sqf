@@ -61,6 +61,7 @@ _box2 = _logic getVariable "box2";
 _posMarkerArrays = (_logic getVariable ["box3", ""]) call OPTRE_fnc_StringToArrayOfString;
 
 _code = _logic getVariable "code";
+_finalWaypoint = _logic getVariable ["finalWaypoint", ""];
 _veh = _logic getVariable "vehicle";
 
 [
@@ -72,7 +73,8 @@ _veh = _logic getVariable "vehicle";
 	_flyInHeight,
 	_side,
 	_exitDir,
-	_code
+	_code,
+	_finalWaypoint
 ] call OCI_fnc_CS_PelicanAirAssault;
 
 if (!isNull _logic) then {

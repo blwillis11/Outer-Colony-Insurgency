@@ -481,3 +481,96 @@ class OCI_ZeusDisplay_ORCSDrop: OPTRE_ZeusDisplay_ODSTDrop
 		};
 	};
 };
+
+class RscEdit;
+class OCI_ZeusDisplay_OCLFSquadDrop: OPTRE_ZeusDisplay_ODSTDrop
+{
+	idd=27000;
+	onLoad="";
+	class Objects
+	{
+	};
+	class controls
+	{
+		class RscText_1002: OPTRE_ZEUS_RscText
+		{
+			idc=1002;
+			text="[OCI] OCLF Squad Drop Module";
+			x="0.355623 * safezoneW + safezoneX";
+			y="0.291 * safezoneH + safezoneY";
+			w="0.154687 * safezoneW";
+			h="0.033 * safezoneH";
+			colorBackground[]={1,0,0,1};
+		};
+		class RscFrame_1800: OPTRE_ZEUS_RscPicture
+		{
+			idc=1800;
+			x="0.355625 * safezoneW + safezoneX";
+			y="0.324 * safezoneH + safezoneY";
+			w="0.154687 * safezoneW";
+			h="0.143 * safezoneH";
+			colorText[]={1,1,1,0.89999998};
+			colorBackground[]={1,1,1,0.89999998};
+		};
+		class OPTRE_ZEUS_SructuredText_1003: OPTRE_ZEUS_SructuredText
+		{
+			idc=1003;
+			text="Waypoint markers (M1,M2):";
+			x="0.365937 * safezoneW + safezoneX";
+			y="0.335 * safezoneH + safezoneY";
+			w="0.134063 * safezoneW";
+			h="0.022 * safezoneH";
+		};
+		class RscEdit_1400: RscEdit
+		{
+			idc=1400;
+			text="";
+			tooltip="Names of map markers, with commas and no spaces. Leave empty for none.";
+			x="0.365937 * safezoneW + safezoneX";
+			y="0.359 * safezoneH + safezoneY";
+			w="0.134063 * safezoneW";
+			h="0.022 * safezoneH";
+			colorBackground[]={0,0,0,0.89999998};
+		};
+		class OPTRE_ZEUS_SructuredText_1004: OPTRE_ZEUS_SructuredText
+		{
+			idc=1004;
+			text="At the last waypoint:";
+			x="0.365937 * safezoneW + safezoneX";
+			y="0.396 * safezoneH + safezoneY";
+			w="0.134063 * safezoneW";
+			h="0.022 * safezoneH";
+		};
+		class RscListbox_1500: OPTRE_Zeus_RscCombo
+		{
+			idc=1500;
+			x="0.365937 * safezoneW + safezoneX";
+			y="0.42 * safezoneH + safezoneY";
+			w="0.134063 * safezoneW";
+			h="0.022 * safezoneH";
+			onLoad="{_i = (_this select 0) lbAdd (_x select 0); (_this select 0) lbSetData [_i, (_x select 1)];} forEach [['Stop, Do Nothing',''],['Cycle Back To First Waypoint','cycle'],['Garrison Nearby','garrison'],['Patrol Around','patrol']]; (_this select 0) lbSetCurSel 0;";
+		};
+		class RscButtonMenuOK_2600: OPTRE_ZEUS_RscButton
+		{
+			idc=2600;
+			text="Close";
+			x="0.402031 * safezoneW + safezoneX";
+			y="0.467 * safezoneH + safezoneY";
+			w="0.0515625 * safezoneW";
+			h="0.033 * safezoneH";
+			colorBackground[]={1,0,0,1};
+			onButtonClick="closeDialog 0;";
+		};
+		class RscButtonMenuOK_2601: OPTRE_ZEUS_RscButton
+		{
+			idc=2601;
+			text="Drop!";
+			x="0.45875 * safezoneW + safezoneX";
+			y="0.467 * safezoneH + safezoneY";
+			w="0.0515625 * safezoneW";
+			h="0.033 * safezoneH";
+			colorBackground[]={1,0,0,1};
+			onButtonClick="_logic = (missionnamespace getvariable ['BIS_fnc_initCuratorAttributes_target',objnull]); _logic setVariable ['waypoints', (ctrlText 1400), true]; _logic setVariable ['finalWaypoint', (lbData [1500, (lbCurSel 1500)]), true]; closeDialog 0;";
+		};
+	};
+};

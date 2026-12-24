@@ -591,7 +591,7 @@ class CfgVehicles
                     class n3
                     {
                         name="Patrol Around Final Waypoint";
-                        value="patrol ";
+                        value="patrol";
                     };
                 };
             };
