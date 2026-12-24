@@ -11,6 +11,8 @@
 
 _this params ["_unit", "_uniform", "_vest", "_headgear", "_facewear", "_backpack"];
 
+// This runs on every machine, so only the one that owns the unit picks the gear. Otherwise clients would re-roll each other's choice.
+if (!local _unit) exitWith {};
 if (is3DEN || _unit getVariable ["saved3DENInventory", false]) exitWith {};
 
 private _unitType = typeOf _unit;
@@ -38,6 +40,7 @@ if !(isNil "_headgear") then
 {
 	_headgearList = getArray (configFile >> "CfgVehicles" >> _unitType >> "headgearList");
 	_headgearToUse = _headgearList call BIS_fnc_selectRandomWeighted;
+	if (_headgearToUse isEqualTo "None") then { _headgearToUse = ""; };
 	_loadout set [6, _headgearToUse];
 };
 
@@ -46,6 +49,7 @@ if !(isNil "_facewear") then
 {
 	_facewearList = getArray (configFile >> "CfgVehicles" >> _unitType >> "facewearList");
 	_facewearToUse = _facewearList call BIS_fnc_selectRandomWeighted;
+	if (_facewearToUse isEqualTo "None") then { _facewearToUse = ""; };
 	_loadout set [7, _facewearToUse];
 };
 
