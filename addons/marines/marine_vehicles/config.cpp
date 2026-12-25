@@ -68,6 +68,8 @@ class CfgVehicles
         respawnLinkedItems[] = {"OCI_CEArmour","H_PilotHelmetHeli_B","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
     };
 
+    // The vehicles keep their original paint. The empty textureList stops the random
+    // paint picker, which could otherwise give a Falcon the Insurgent or pink look.
     class TCP_B_UNSC_A_M12A;
     class OCI_Marine_M12A: TCP_B_UNSC_A_M12A
     {
@@ -80,15 +82,6 @@ class CfgVehicles
         side = 1;
         crew = "OCI_Marine_Crewman";
         typicalCargo[] = {"OCI_Marine_Rifleman"};
-        hiddenSelectionsTextures[] =
-        {
-            "\z\OCI\addons\marines\data\vehicles\M12A_Ext_CO.paa",
-            "\TCP\Soft\M12A\data\camo\default\M12A_Int_CO.paa",
-            "\TCP\Soft\M12A\data\camo\default\M12A_Tub_CO.paa",
-            "\TCP\Soft\M12A\data\camo\default\M12A_Susp_CO.paa",
-            "\z\OCI\addons\marines\data\vehicles\M12A_Rim_CO.paa",
-            "\z\OCI\addons\marines\data\vehicles\M12A_DecalSheet_CA.paa"
-        };
         textureList[] = {};
     };
 
@@ -104,16 +97,6 @@ class CfgVehicles
         side = 1;
         crew = "OCI_Marine_Crewman";
         typicalCargo[] = {"OCI_Marine_Rifleman"};
-        hiddenSelectionsTextures[] =
-        {
-            "\z\OCI\addons\marines\data\vehicles\M12A_Ext_CO.paa",
-            "\TCP\Soft\M12A\data\camo\default\M12A_Int_CO.paa",
-            "\TCP\Soft\M12A\data\camo\default\M12A_Tub_CO.paa",
-            "\TCP\Soft\M12A\data\camo\default\M12A_Susp_CO.paa",
-            "\z\OCI\addons\marines\data\vehicles\M12A_Rim_CO.paa",
-            "\z\OCI\addons\marines\data\vehicles\M12A_DecalSheet_CA.paa",
-            "\z\OCI\addons\marines\data\vehicles\M12A_M831_CO.paa"
-        };
         textureList[] = {};
     };
 
@@ -129,17 +112,6 @@ class CfgVehicles
         side = 1;
         crew = "OCI_Marine_Crewman";
         typicalCargo[] = {"OCI_Marine_Rifleman"};
-        hiddenSelectionsTextures[] =
-        {
-            "\z\OCI\addons\marines\data\vehicles\M12A_Ext_CO.paa",
-            "\TCP\Soft\M12A\data\camo\default\M12A_Int_CO.paa",
-            "\TCP\Soft\M12A\data\camo\default\M12A_Tub_CO.paa",
-            "\TCP\Soft\M12A\data\camo\default\M12A_Susp_CO.paa",
-            "\z\OCI\addons\marines\data\vehicles\M12A_Rim_CO.paa",
-            "\z\OCI\addons\marines\data\vehicles\M12A_DecalSheet_CA.paa",
-            "\z\OCI\addons\marines\data\vehicles\M41_LAAG_01_CO.paa",
-            "\TCP\Static\M41_LAAG\data\camo\white\M41_LAAG_DecalSheet_CA.paa"
-        };
         textureList[] = {};
     };
 
@@ -155,12 +127,6 @@ class CfgVehicles
         side = 1;
         crew = "OCI_Marine_Crewman";
         typicalCargo[] = {"OCI_Marine_Rifleman"};
-        hiddenSelectionsTextures[] =
-        {
-            "\z\OCI\addons\marines\data\vehicles\Truck_ext01_CO.paa",
-            "\z\OCI\addons\marines\data\vehicles\Truck_ext02_CO.paa",
-            "\z\OCI\addons\marines\data\vehicles\Truck_cargo_CO.paa"
-        };
         textureList[] = {};
     };
 
@@ -176,13 +142,6 @@ class CfgVehicles
         side = 1;
         crew = "OCI_Marine_Crewman";
         typicalCargo[] = {"OCI_Marine_Rifleman"};
-        hiddenSelectionsTextures[] =
-        {
-            "\z\OCI\addons\marines\data\vehicles\Truck_ext01_CO.paa",
-            "\z\OCI\addons\marines\data\vehicles\Truck_ext02_CO.paa",
-            "\z\OCI\addons\marines\data\vehicles\Truck_cargo_CO.paa",
-            "\A3\Structures_F\Data\Metal\Containers\Containers_colors_05_co.paa"
-        };
         textureList[] = {};
     };
 
@@ -198,13 +157,6 @@ class CfgVehicles
         side = 1;
         crew = "OCI_Marine_Medic";
         typicalCargo[] = {"OCI_Marine_Medic"};
-        hiddenSelectionsTextures[] =
-        {
-            "\z\OCI\addons\marines\data\vehicles\Truck_ext01_CO.paa",
-            "\z\OCI\addons\marines\data\vehicles\Truck_ext02_CO.paa",
-            "\z\OCI\addons\marines\data\vehicles\Truck_cargo_CO.paa",
-            "\z\OCI\addons\marines\data\vehicles\Truck_cover_CO.paa"
-        };
         textureList[] = {};
     };
 
@@ -220,15 +172,6 @@ class CfgVehicles
         side = 1;
         crew = "OCI_Marine_Crewman";
         typicalCargo[] = {"OCI_Marine_Rifleman"};
-        hiddenSelectionsTextures[] =
-        {
-            "\z\OCI\addons\marines\data\vehicles\M411_Body_CO.paa",
-            "\z\OCI\addons\marines\data\vehicles\M411_Misc_CO.paa",
-            "\z\OCI\addons\marines\data\vehicles\M411_WheelsCannon_CO.paa",
-            "\OPTRE_Vehicles\Bison\data\Bison_Seats_CO.paa",
-            "\OPTRE_Vehicles\Bison\data\Bison_Interior_CO.paa",
-            "\OPTRE_Vehicles\Bison\data\Bison_MFCDScreens_CO.paa"
-        };
         textureList[] = {};
     };
 
@@ -244,15 +187,6 @@ class CfgVehicles
         side = 1;
         crew = "OCI_Marine_Pilot";
         typicalCargo[] = {"OCI_Marine_Rifleman"};
-        hiddenSelectionsTextures[] =
-        {
-            "\z\OCI\addons\marines\data\vehicles\Falcon_Main_CO.paa",
-            "\z\OCI\addons\marines\data\vehicles\Falcon_Attachments_CO.paa",
-            "\OPTRE_Vehicles_Air\Falcon\data\falcon_interior_co.paa",
-            "\OPTRE_Vehicles_Air\Falcon\data\falcon_glass_ca.paa",
-            "\OPTRE_Vehicles_Air\Falcon\data\falcon_glass_ca.paa",
-            "\z\OCI\addons\marines\data\vehicles\Falcon_Decal_CA.paa"
-        };
         textureList[] = {};
     };
 
@@ -292,15 +226,6 @@ class CfgVehicles
         side = 1;
         crew = "OCI_Marine_Pilot";
         typicalCargo[] = {"OCI_Marine_Rifleman"};
-        hiddenSelectionsTextures[] =
-        {
-            "\z\OCI\addons\marines\data\vehicles\Falcon_Main_CO.paa",
-            "\z\OCI\addons\marines\data\vehicles\Falcon_Attachments_CO.paa",
-            "\OPTRE_Vehicles_Air\Falcon\data\falcon_interior_co.paa",
-            "\OPTRE_Vehicles_Air\Falcon\data\falcon_glass_ca.paa",
-            "\OPTRE_Vehicles_Air\Falcon\data\falcon_glass_ca.paa",
-            "\z\OCI\addons\marines\data\vehicles\Falcon_Decal_CA.paa"
-        };
         textureList[] = {};
         class Turrets: Turrets
         {
