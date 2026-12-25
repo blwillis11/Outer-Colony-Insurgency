@@ -48,6 +48,13 @@ class OCI_12Gauge_Smoke: OPTRE_12Gauge_Smoke
     fuseDistance = 0;
 };
 
+// .45 ACP, between the submachine gun rounds (6) and 7.62 (9)
+class B_45ACP_Ball;
+class OCI_B_45ACP_Ball: B_45ACP_Ball
+{
+    hit = 7;
+};
+
 // 5.23x23mm
 class TCP_B_5x23_Ball;
 class OCI_5x23_Caseless:TCP_B_5x23_Ball

@@ -129,10 +129,11 @@ class OCI_HVAP1: OCI_MA37K
     author= AUTHOR;
     displayName="[OCI] HVAP-1";
     baseWeapon="OCI_HVAP1";
-    descriptionShort="A High Velocity Assault Platform chambered in 7.62x51mm.";
+    descriptionShort="A High Velocity Assault Platform chambered in .45 ACP.";
     model = "\z\OCI\addons\weapons\data\AR\HVAP1.p3d";
-    magazines[] = {"OCI_32Rnd_762x51_Mag"};
-    magazineWell[]={"OCI_32Rnd_762x51_MagWell","OCI_15Rnd_762x51_MagWell"};
+    magazines[] = {"OCI_36Rnd_45ACP_Mag"};
+    magazineWell[]={"OCI_36Rnd_45ACP_MagWell"};
+    initSpeed = -1; // use the magazine's bullet speed
     scope = 1;
     scopeArsenal = 1;
     ace_Overheating_mrbs=200000;

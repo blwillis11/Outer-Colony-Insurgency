@@ -8,12 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Changed
 
+- HVAP-1: fires .45 ACP from a new 36-round magazine
 - HVAP-1: 12,000 triangles up close instead of 21,000, with five simpler versions for distance
 - HVAP-1: real shading map, new shadow and collision shapes, and an unused 2 MB texture removed
 
 ### Fixed
 
-- HVAP-1: shots and casings leave from the right places, the charging handle has a full slide path, and the rifle loads with the 32-round magazine
+- HVAP-1: shots and casings leave from the right places, the charging handle has a full slide path, and it no longer asks for a magazine that does not exist
 
 ## [1.3.0] - 2026-12-25
 ### Added
