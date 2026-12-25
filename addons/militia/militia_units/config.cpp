@@ -1208,3 +1208,5 @@ class CfgVehicles
         };
     };
 };
+
+#include "CfgGroups.hpp"
