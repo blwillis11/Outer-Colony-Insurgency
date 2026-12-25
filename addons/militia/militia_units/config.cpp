@@ -32,7 +32,63 @@ class CfgPatches
             "OCI_OPFOR_Militiaman_BombMaker",
             "OCI_OPFOR_Militiaman_Sniper",
             "OCI_OPFOR_Militiaman_Spotter",
-            "OCI_OPFOR_Militiaman_CellLeader"
+            "OCI_OPFOR_Militiaman_CellLeader",
+            "OCI_INDFOR_Militiaman_AR_Winter",
+            "OCI_INDFOR_Militiaman_SMG_Winter",
+            "OCI_INDFOR_Militiaman_DMR_Winter",
+            "OCI_INDFOR_Militiaman_SG_Winter",
+            "OCI_INDFOR_Militiaman_Leader_Winter",
+            "OCI_INDFOR_Militiaman_Medic_Winter",
+            "OCI_INDFOR_Militiaman_MG_Winter",
+            "OCI_INDFOR_Militiaman_AT_Winter",
+            "OCI_INDFOR_Militiaman_Engineer_Winter",
+            "OCI_INDFOR_Militiaman_Scout_Winter",
+            "OCI_INDFOR_Militiaman_BombMaker_Winter",
+            "OCI_INDFOR_Militiaman_Sniper_Winter",
+            "OCI_INDFOR_Militiaman_Spotter_Winter",
+            "OCI_INDFOR_Militiaman_CellLeader_Winter",
+            "OCI_INDFOR_Militiaman_AR_Desert",
+            "OCI_INDFOR_Militiaman_SMG_Desert",
+            "OCI_INDFOR_Militiaman_DMR_Desert",
+            "OCI_INDFOR_Militiaman_SG_Desert",
+            "OCI_INDFOR_Militiaman_Leader_Desert",
+            "OCI_INDFOR_Militiaman_Medic_Desert",
+            "OCI_INDFOR_Militiaman_MG_Desert",
+            "OCI_INDFOR_Militiaman_AT_Desert",
+            "OCI_INDFOR_Militiaman_Engineer_Desert",
+            "OCI_INDFOR_Militiaman_Scout_Desert",
+            "OCI_INDFOR_Militiaman_BombMaker_Desert",
+            "OCI_INDFOR_Militiaman_Sniper_Desert",
+            "OCI_INDFOR_Militiaman_Spotter_Desert",
+            "OCI_INDFOR_Militiaman_CellLeader_Desert",
+            "OCI_OPFOR_Militiaman_AR_Winter",
+            "OCI_OPFOR_Militiaman_SMG_Winter",
+            "OCI_OPFOR_Militiaman_DMR_Winter",
+            "OCI_OPFOR_Militiaman_SG_Winter",
+            "OCI_OPFOR_Militiaman_Leader_Winter",
+            "OCI_OPFOR_Militiaman_Medic_Winter",
+            "OCI_OPFOR_Militiaman_MG_Winter",
+            "OCI_OPFOR_Militiaman_AT_Winter",
+            "OCI_OPFOR_Militiaman_Engineer_Winter",
+            "OCI_OPFOR_Militiaman_Scout_Winter",
+            "OCI_OPFOR_Militiaman_BombMaker_Winter",
+            "OCI_OPFOR_Militiaman_Sniper_Winter",
+            "OCI_OPFOR_Militiaman_Spotter_Winter",
+            "OCI_OPFOR_Militiaman_CellLeader_Winter",
+            "OCI_OPFOR_Militiaman_AR_Desert",
+            "OCI_OPFOR_Militiaman_SMG_Desert",
+            "OCI_OPFOR_Militiaman_DMR_Desert",
+            "OCI_OPFOR_Militiaman_SG_Desert",
+            "OCI_OPFOR_Militiaman_Leader_Desert",
+            "OCI_OPFOR_Militiaman_Medic_Desert",
+            "OCI_OPFOR_Militiaman_MG_Desert",
+            "OCI_OPFOR_Militiaman_AT_Desert",
+            "OCI_OPFOR_Militiaman_Engineer_Desert",
+            "OCI_OPFOR_Militiaman_Scout_Desert",
+            "OCI_OPFOR_Militiaman_BombMaker_Desert",
+            "OCI_OPFOR_Militiaman_Sniper_Desert",
+            "OCI_OPFOR_Militiaman_Spotter_Desert",
+            "OCI_OPFOR_Militiaman_CellLeader_Desert"
         };
         requiredAddons[] =
         {
@@ -46,6 +102,8 @@ class CfgVehicles
     // Pre-filled backpacks, shared by both sides
     class B_FieldPack_khk;
     class B_AssaultPack_rgr;
+    class TCP_B_M43_Medium_Rucksack_White;
+    class B_AssaultPack_khk;
     class OCI_Militia_Backpack_Medic: B_AssaultPack_rgr
     {
         scope = 1;
@@ -682,6 +740,155 @@ class CfgVehicles
             postInit = "[(_this select 0),1,1,1,1,nil] call OCI_fnc_RandomizeGear";
         };
     };
+    class OCI_Militia_Backpack_Medic_Winter: TCP_B_M43_Medium_Rucksack_White
+    {
+        scope = 1;
+        class TransportMagazines {};
+        class TransportItems
+        {
+            class _xx_Medikit
+            {
+                name = "Medikit";
+                count = 1;
+            };
+            class _xx_FirstAidKit
+            {
+                name = "FirstAidKit";
+                count = 5;
+            };
+            class _xx_ACE_packingBandage
+            {
+                name = "ACE_packingBandage";
+                count = 10;
+            };
+            class _xx_ACE_elasticBandage
+            {
+                name = "ACE_elasticBandage";
+                count = 10;
+            };
+            class _xx_ACE_splint
+            {
+                name = "ACE_splint";
+                count = 2;
+            };
+            class _xx_ACE_bloodIV_500
+            {
+                name = "ACE_bloodIV_500";
+                count = 2;
+            };
+        };
+        class TransportWeapons {};
+    };
+    class OCI_Militia_Backpack_Medic_Desert: B_AssaultPack_khk
+    {
+        scope = 1;
+        class TransportMagazines {};
+        class TransportItems
+        {
+            class _xx_Medikit
+            {
+                name = "Medikit";
+                count = 1;
+            };
+            class _xx_FirstAidKit
+            {
+                name = "FirstAidKit";
+                count = 5;
+            };
+            class _xx_ACE_packingBandage
+            {
+                name = "ACE_packingBandage";
+                count = 10;
+            };
+            class _xx_ACE_elasticBandage
+            {
+                name = "ACE_elasticBandage";
+                count = 10;
+            };
+            class _xx_ACE_splint
+            {
+                name = "ACE_splint";
+                count = 2;
+            };
+            class _xx_ACE_bloodIV_500
+            {
+                name = "ACE_bloodIV_500";
+                count = 2;
+            };
+        };
+        class TransportWeapons {};
+    };
+    class OCI_Militia_Backpack_MG_Winter: TCP_B_M43_Medium_Rucksack_White
+    {
+        scope = 1;
+        class TransportMagazines
+        {
+            class _xx_OCI_100rnd_762x51_Mag
+            {
+                magazine = "OCI_100rnd_762x51_Mag";
+                count = 3;
+            };
+        };
+        class TransportItems {};
+        class TransportWeapons {};
+    };
+    class OCI_Militia_Backpack_AT_Winter: TCP_B_M43_Medium_Rucksack_White
+    {
+        scope = 1;
+        class TransportMagazines
+        {
+            class _xx_OCI_1Rnd_50x137_HEAT
+            {
+                magazine = "OCI_1Rnd_50x137_HEAT";
+                count = 2;
+            };
+            class _xx_OCI_1Rnd_50x137_HE
+            {
+                magazine = "OCI_1Rnd_50x137_HE";
+                count = 1;
+            };
+        };
+        class TransportItems {};
+        class TransportWeapons {};
+    };
+    class OCI_Militia_Backpack_BombMaker_Winter: TCP_B_M43_Medium_Rucksack_White
+    {
+        scope = 1;
+        class TransportMagazines
+        {
+            class _xx_IEDUrbanSmall_Remote_Mag
+            {
+                magazine = "IEDUrbanSmall_Remote_Mag";
+                count = 2;
+            };
+            class _xx_IEDLandSmall_Remote_Mag
+            {
+                magazine = "IEDLandSmall_Remote_Mag";
+                count = 1;
+            };
+        };
+        class TransportItems {};
+        class TransportWeapons {};
+    };
+    class OCI_Militia_Backpack_Engineer_Winter: TCP_B_M43_Medium_Rucksack_White
+    {
+        scope = 1;
+        class TransportMagazines {};
+        class TransportItems
+        {
+            class _xx_ToolKit
+            {
+                name = "ToolKit";
+                count = 1;
+            };
+            class _xx_MineDetector
+            {
+                name = "MineDetector";
+                count = 1;
+            };
+        };
+        class TransportWeapons {};
+    };
 	class I_Soldier_F;
     class OCI_OPFOR_Militia_UnitBase: I_Soldier_F
     {
@@ -1207,6 +1414,667 @@ class CfgVehicles
             postInit = "[(_this select 0),1,1,1,1,nil] call OCI_fnc_RandomizeGear";
         };
     };
-};
 
+    // Climate versions: same roles and weapons, clothing and packs that suit the snow or the desert
+    class OCI_INDFOR_Militiaman_AR_Winter: OCI_INDFOR_Militiaman_AR
+    {
+        displayName = "[OCI] Militiaman (AR, Winter)";
+        editorSubcategory = "OCI_Militia_Winter_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
+        linkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Snow_Uniform", 0.4, "OPTRE_Ins_URF_Combat_Snow_Flat_Uniform", 0.3, "OPTRE_Ins_URF_Combat_Tundra_Uniform", 0.3};
+        vestList[] = {"V_Chestrig_blk", 0.5, "V_TacVest_blk", 0.5};
+        headgearList[] = {"H_Watchcap_blk", 0.35, "H_Watchcap_sgg", 0.25, "OPTRE_Ins_URF_Helmet1_White", 0.2, "OPTRE_Ins_URF_Helmet2_White", 0.2};
+        facewearList[] = {"G_Balaclava_blk", 0.5, "G_Balaclava_lowprofile", 0.3, "G_Bandanna_blk", 0.2};
+    };
+    class OCI_INDFOR_Militiaman_SMG_Winter: OCI_INDFOR_Militiaman_SMG
+    {
+        displayName = "[OCI] Militiaman (SMG, Winter)";
+        editorSubcategory = "OCI_Militia_Winter_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
+        linkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Snow_Uniform", 0.4, "OPTRE_Ins_URF_Combat_Snow_Flat_Uniform", 0.3, "OPTRE_Ins_URF_Combat_Tundra_Uniform", 0.3};
+        vestList[] = {"V_Chestrig_blk", 0.5, "V_TacVest_blk", 0.5};
+        headgearList[] = {"H_Watchcap_blk", 0.35, "H_Watchcap_sgg", 0.25, "OPTRE_Ins_URF_Helmet1_White", 0.2, "OPTRE_Ins_URF_Helmet2_White", 0.2};
+        facewearList[] = {"G_Balaclava_blk", 0.5, "G_Balaclava_lowprofile", 0.3, "G_Bandanna_blk", 0.2};
+    };
+    class OCI_INDFOR_Militiaman_DMR_Winter: OCI_INDFOR_Militiaman_DMR
+    {
+        displayName = "[OCI] Militiaman (DMR, Winter)";
+        editorSubcategory = "OCI_Militia_Winter_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
+        linkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Snow_Uniform", 0.4, "OPTRE_Ins_URF_Combat_Snow_Flat_Uniform", 0.3, "OPTRE_Ins_URF_Combat_Tundra_Uniform", 0.3};
+        vestList[] = {"V_Chestrig_blk", 0.5, "V_TacVest_blk", 0.5};
+        headgearList[] = {"H_Watchcap_blk", 0.35, "H_Watchcap_sgg", 0.25, "OPTRE_Ins_URF_Helmet1_White", 0.2, "OPTRE_Ins_URF_Helmet2_White", 0.2};
+        facewearList[] = {"G_Balaclava_blk", 0.5, "G_Balaclava_lowprofile", 0.3, "G_Bandanna_blk", 0.2};
+    };
+    class OCI_INDFOR_Militiaman_SG_Winter: OCI_INDFOR_Militiaman_SG
+    {
+        displayName = "[OCI] Militiaman (SG, Winter)";
+        editorSubcategory = "OCI_Militia_Winter_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
+        linkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Snow_Uniform", 0.4, "OPTRE_Ins_URF_Combat_Snow_Flat_Uniform", 0.3, "OPTRE_Ins_URF_Combat_Tundra_Uniform", 0.3};
+        vestList[] = {"V_Chestrig_blk", 0.5, "V_TacVest_blk", 0.5};
+        headgearList[] = {"H_Watchcap_blk", 0.35, "H_Watchcap_sgg", 0.25, "OPTRE_Ins_URF_Helmet1_White", 0.2, "OPTRE_Ins_URF_Helmet2_White", 0.2};
+        facewearList[] = {"G_Balaclava_blk", 0.5, "G_Balaclava_lowprofile", 0.3, "G_Bandanna_blk", 0.2};
+    };
+    class OCI_INDFOR_Militiaman_Leader_Winter: OCI_INDFOR_Militiaman_Leader
+    {
+        displayName = "[OCI] Militiaman (TL, Winter)";
+        editorSubcategory = "OCI_Militia_Winter_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
+        linkedItems[] = {"OPTRE_Ins_URF_Snow_Armor1","OPTRE_Ins_URF_Helmet1_White","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"OPTRE_Ins_URF_Snow_Armor1","OPTRE_Ins_URF_Helmet1_White","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Snow_Uniform", 0.4, "OPTRE_Ins_URF_Combat_Snow_Flat_Uniform", 0.3, "OPTRE_Ins_URF_Combat_Tundra_Uniform", 0.3};
+        vestList[] = {"OPTRE_Ins_URF_Snow_Armor1", 0.5, "OPTRE_Ins_URF_Snow_Armor1_Flat", 0.5};
+        headgearList[] = {"OPTRE_Ins_URF_Helmet1_White", 0.5, "OPTRE_Ins_URF_Helmet2_White", 0.5};
+        facewearList[] = {"G_Balaclava_blk", 0.5, "G_Balaclava_lowprofile", 0.3, "G_Bandanna_blk", 0.2};
+    };
+    class OCI_INDFOR_Militiaman_Medic_Winter: OCI_INDFOR_Militiaman_Medic
+    {
+        displayName = "[OCI] Militiaman (Medic, Winter)";
+        editorSubcategory = "OCI_Militia_Winter_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
+        linkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        backpack = "OCI_Militia_Backpack_Medic_Winter";
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Snow_Uniform", 0.4, "OPTRE_Ins_URF_Combat_Snow_Flat_Uniform", 0.3, "OPTRE_Ins_URF_Combat_Tundra_Uniform", 0.3};
+        vestList[] = {"V_Chestrig_blk", 0.5, "V_TacVest_blk", 0.5};
+        headgearList[] = {"H_Watchcap_blk", 0.35, "H_Watchcap_sgg", 0.25, "OPTRE_Ins_URF_Helmet1_White", 0.2, "OPTRE_Ins_URF_Helmet2_White", 0.2};
+        facewearList[] = {"G_Balaclava_blk", 0.5, "G_Balaclava_lowprofile", 0.3, "G_Bandanna_blk", 0.2};
+    };
+    class OCI_INDFOR_Militiaman_MG_Winter: OCI_INDFOR_Militiaman_MG
+    {
+        displayName = "[OCI] Militiaman (MG, Winter)";
+        editorSubcategory = "OCI_Militia_Winter_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
+        linkedItems[] = {"OPTRE_Ins_URF_Snow_Armor1","OPTRE_Ins_URF_Helmet1_White","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"OPTRE_Ins_URF_Snow_Armor1","OPTRE_Ins_URF_Helmet1_White","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        backpack = "OCI_Militia_Backpack_MG_Winter";
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Snow_Uniform", 0.4, "OPTRE_Ins_URF_Combat_Snow_Flat_Uniform", 0.3, "OPTRE_Ins_URF_Combat_Tundra_Uniform", 0.3};
+        vestList[] = {"OPTRE_Ins_URF_Snow_Armor1", 0.5, "OPTRE_Ins_URF_Snow_Armor1_Flat", 0.5};
+        headgearList[] = {"OPTRE_Ins_URF_Helmet1_White", 0.5, "OPTRE_Ins_URF_Helmet2_White", 0.5};
+        facewearList[] = {"G_Balaclava_blk", 0.5, "G_Balaclava_lowprofile", 0.3, "G_Bandanna_blk", 0.2};
+    };
+    class OCI_INDFOR_Militiaman_AT_Winter: OCI_INDFOR_Militiaman_AT
+    {
+        displayName = "[OCI] Militiaman (AT, Winter)";
+        editorSubcategory = "OCI_Militia_Winter_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
+        linkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        backpack = "OCI_Militia_Backpack_AT_Winter";
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Snow_Uniform", 0.4, "OPTRE_Ins_URF_Combat_Snow_Flat_Uniform", 0.3, "OPTRE_Ins_URF_Combat_Tundra_Uniform", 0.3};
+        vestList[] = {"V_Chestrig_blk", 0.5, "V_TacVest_blk", 0.5};
+        headgearList[] = {"H_Watchcap_blk", 0.35, "H_Watchcap_sgg", 0.25, "OPTRE_Ins_URF_Helmet1_White", 0.2, "OPTRE_Ins_URF_Helmet2_White", 0.2};
+        facewearList[] = {"G_Balaclava_blk", 0.5, "G_Balaclava_lowprofile", 0.3, "G_Bandanna_blk", 0.2};
+    };
+    class OCI_INDFOR_Militiaman_Engineer_Winter: OCI_INDFOR_Militiaman_Engineer
+    {
+        displayName = "[OCI] Militiaman (Engineer, Winter)";
+        editorSubcategory = "OCI_Militia_Winter_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
+        linkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        backpack = "OCI_Militia_Backpack_Engineer_Winter";
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Snow_Uniform", 0.4, "OPTRE_Ins_URF_Combat_Snow_Flat_Uniform", 0.3, "OPTRE_Ins_URF_Combat_Tundra_Uniform", 0.3};
+        vestList[] = {"V_Chestrig_blk", 0.5, "V_TacVest_blk", 0.5};
+        headgearList[] = {"H_Watchcap_blk", 0.35, "H_Watchcap_sgg", 0.25, "OPTRE_Ins_URF_Helmet1_White", 0.2, "OPTRE_Ins_URF_Helmet2_White", 0.2};
+        facewearList[] = {"G_Balaclava_blk", 0.5, "G_Balaclava_lowprofile", 0.3, "G_Bandanna_blk", 0.2};
+    };
+    class OCI_INDFOR_Militiaman_Scout_Winter: OCI_INDFOR_Militiaman_Scout
+    {
+        displayName = "[OCI] Militiaman (Scout, Winter)";
+        editorSubcategory = "OCI_Militia_Winter_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
+        linkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Snow_Uniform", 0.4, "OPTRE_Ins_URF_Combat_Snow_Flat_Uniform", 0.3, "OPTRE_Ins_URF_Combat_Tundra_Uniform", 0.3};
+        vestList[] = {"V_Chestrig_blk", 0.5, "V_TacVest_blk", 0.5};
+        headgearList[] = {"H_Watchcap_blk", 0.35, "H_Watchcap_sgg", 0.25, "OPTRE_Ins_URF_Helmet1_White", 0.2, "OPTRE_Ins_URF_Helmet2_White", 0.2};
+        facewearList[] = {"G_Balaclava_blk", 0.5, "G_Balaclava_lowprofile", 0.3, "G_Bandanna_blk", 0.2};
+    };
+    class OCI_INDFOR_Militiaman_BombMaker_Winter: OCI_INDFOR_Militiaman_BombMaker
+    {
+        displayName = "[OCI] Militiaman (Bomb Maker, Winter)";
+        editorSubcategory = "OCI_Militia_Winter_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
+        linkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        backpack = "OCI_Militia_Backpack_BombMaker_Winter";
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Snow_Uniform", 0.4, "OPTRE_Ins_URF_Combat_Snow_Flat_Uniform", 0.3, "OPTRE_Ins_URF_Combat_Tundra_Uniform", 0.3};
+        vestList[] = {"V_Chestrig_blk", 0.5, "V_TacVest_blk", 0.5};
+        headgearList[] = {"H_Watchcap_blk", 0.35, "H_Watchcap_sgg", 0.25, "OPTRE_Ins_URF_Helmet1_White", 0.2, "OPTRE_Ins_URF_Helmet2_White", 0.2};
+        facewearList[] = {"G_Balaclava_blk", 0.5, "G_Balaclava_lowprofile", 0.3, "G_Bandanna_blk", 0.2};
+    };
+    class OCI_INDFOR_Militiaman_Sniper_Winter: OCI_INDFOR_Militiaman_Sniper
+    {
+        displayName = "[OCI] Militiaman (Sniper, Winter)";
+        editorSubcategory = "OCI_Militia_Winter_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
+        linkedItems[] = {"V_Chestrig_blk","OPTRE_Ins_URF_Helmet4_White","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_blk","OPTRE_Ins_URF_Helmet4_White","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+    };
+    class OCI_INDFOR_Militiaman_Spotter_Winter: OCI_INDFOR_Militiaman_Spotter
+    {
+        displayName = "[OCI] Militiaman (Spotter, Winter)";
+        editorSubcategory = "OCI_Militia_Winter_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
+        linkedItems[] = {"V_Chestrig_blk","OPTRE_Ins_URF_Helmet4_White","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_blk","OPTRE_Ins_URF_Helmet4_White","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+    };
+    class OCI_INDFOR_Militiaman_CellLeader_Winter: OCI_INDFOR_Militiaman_CellLeader
+    {
+        displayName = "[OCI] Militiaman (Masked Cell Leader, Winter)";
+        editorSubcategory = "OCI_Militia_Winter_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
+        linkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Snow_Uniform", 0.4, "OPTRE_Ins_URF_Combat_Snow_Flat_Uniform", 0.3, "OPTRE_Ins_URF_Combat_Tundra_Uniform", 0.3};
+        vestList[] = {"V_Chestrig_blk", 0.5, "V_TacVest_blk", 0.5};
+        headgearList[] = {"H_Watchcap_blk", 0.35, "H_Watchcap_sgg", 0.25, "OPTRE_Ins_URF_Helmet1_White", 0.2, "OPTRE_Ins_URF_Helmet2_White", 0.2};
+        facewearList[] = {"G_Balaclava_blk", 0.6, "G_Balaclava_lowprofile", 0.4};
+    };
+    class OCI_INDFOR_Militiaman_AR_Desert: OCI_INDFOR_Militiaman_AR
+    {
+        displayName = "[OCI] Militiaman (AR, Desert)";
+        editorSubcategory = "OCI_Militia_Desert_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
+        linkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Desert_Uniform", 0.35, "OPTRE_Ins_URF_Combat_Desert_Flat_Uniform", 0.35, "OPTRE_Ins_ER_uniform_GAtan", 0.3};
+        vestList[] = {"V_Chestrig_khk", 0.4, "V_HarnessO_brn", 0.3, "V_TacVest_khk", 0.3};
+        headgearList[] = {"H_ShemagOpen_tan", 0.3, "H_ShemagOpen_khk", 0.2, "H_Booniehat_tan", 0.2, "H_Bandanna_khk", 0.15, "H_Cap_tan", 0.15};
+        facewearList[] = {"G_Bandanna_tan", 0.35, "G_Bandanna_khk", 0.25, "G_Combat", 0.2, "G_Shades_Black", 0.1, "None", 0.1};
+    };
+    class OCI_INDFOR_Militiaman_SMG_Desert: OCI_INDFOR_Militiaman_SMG
+    {
+        displayName = "[OCI] Militiaman (SMG, Desert)";
+        editorSubcategory = "OCI_Militia_Desert_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
+        linkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Desert_Uniform", 0.35, "OPTRE_Ins_URF_Combat_Desert_Flat_Uniform", 0.35, "OPTRE_Ins_ER_uniform_GAtan", 0.3};
+        vestList[] = {"V_Chestrig_khk", 0.4, "V_HarnessO_brn", 0.3, "V_TacVest_khk", 0.3};
+        headgearList[] = {"H_ShemagOpen_tan", 0.3, "H_ShemagOpen_khk", 0.2, "H_Booniehat_tan", 0.2, "H_Bandanna_khk", 0.15, "H_Cap_tan", 0.15};
+        facewearList[] = {"G_Bandanna_tan", 0.35, "G_Bandanna_khk", 0.25, "G_Combat", 0.2, "G_Shades_Black", 0.1, "None", 0.1};
+    };
+    class OCI_INDFOR_Militiaman_DMR_Desert: OCI_INDFOR_Militiaman_DMR
+    {
+        displayName = "[OCI] Militiaman (DMR, Desert)";
+        editorSubcategory = "OCI_Militia_Desert_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
+        linkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Desert_Uniform", 0.35, "OPTRE_Ins_URF_Combat_Desert_Flat_Uniform", 0.35, "OPTRE_Ins_ER_uniform_GAtan", 0.3};
+        vestList[] = {"V_Chestrig_khk", 0.4, "V_HarnessO_brn", 0.3, "V_TacVest_khk", 0.3};
+        headgearList[] = {"H_ShemagOpen_tan", 0.3, "H_ShemagOpen_khk", 0.2, "H_Booniehat_tan", 0.2, "H_Bandanna_khk", 0.15, "H_Cap_tan", 0.15};
+        facewearList[] = {"G_Bandanna_tan", 0.35, "G_Bandanna_khk", 0.25, "G_Combat", 0.2, "G_Shades_Black", 0.1, "None", 0.1};
+    };
+    class OCI_INDFOR_Militiaman_SG_Desert: OCI_INDFOR_Militiaman_SG
+    {
+        displayName = "[OCI] Militiaman (SG, Desert)";
+        editorSubcategory = "OCI_Militia_Desert_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
+        linkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Desert_Uniform", 0.35, "OPTRE_Ins_URF_Combat_Desert_Flat_Uniform", 0.35, "OPTRE_Ins_ER_uniform_GAtan", 0.3};
+        vestList[] = {"V_Chestrig_khk", 0.4, "V_HarnessO_brn", 0.3, "V_TacVest_khk", 0.3};
+        headgearList[] = {"H_ShemagOpen_tan", 0.3, "H_ShemagOpen_khk", 0.2, "H_Booniehat_tan", 0.2, "H_Bandanna_khk", 0.15, "H_Cap_tan", 0.15};
+        facewearList[] = {"G_Bandanna_tan", 0.35, "G_Bandanna_khk", 0.25, "G_Combat", 0.2, "G_Shades_Black", 0.1, "None", 0.1};
+    };
+    class OCI_INDFOR_Militiaman_Leader_Desert: OCI_INDFOR_Militiaman_Leader
+    {
+        displayName = "[OCI] Militiaman (TL, Desert)";
+        editorSubcategory = "OCI_Militia_Desert_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
+        linkedItems[] = {"OPTRE_Ins_URF_Desert_Armor1","OPTRE_Ins_URF_Helmet1_Brown","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"OPTRE_Ins_URF_Desert_Armor1","OPTRE_Ins_URF_Helmet1_Brown","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Desert_Uniform", 0.35, "OPTRE_Ins_URF_Combat_Desert_Flat_Uniform", 0.35, "OPTRE_Ins_ER_uniform_GAtan", 0.3};
+        vestList[] = {"OPTRE_Ins_URF_Desert_Armor1", 0.5, "OPTRE_Ins_URF_Desert_Armor1_Flat", 0.5};
+        headgearList[] = {"OPTRE_Ins_URF_Helmet1_Brown", 0.5, "OPTRE_Ins_URF_Helmet2_Brown", 0.5};
+        facewearList[] = {"G_Bandanna_tan", 0.35, "G_Bandanna_khk", 0.25, "G_Combat", 0.2, "G_Shades_Black", 0.1, "None", 0.1};
+    };
+    class OCI_INDFOR_Militiaman_Medic_Desert: OCI_INDFOR_Militiaman_Medic
+    {
+        displayName = "[OCI] Militiaman (Medic, Desert)";
+        editorSubcategory = "OCI_Militia_Desert_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
+        linkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        backpack = "OCI_Militia_Backpack_Medic_Desert";
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Desert_Uniform", 0.35, "OPTRE_Ins_URF_Combat_Desert_Flat_Uniform", 0.35, "OPTRE_Ins_ER_uniform_GAtan", 0.3};
+        vestList[] = {"V_Chestrig_khk", 0.4, "V_HarnessO_brn", 0.3, "V_TacVest_khk", 0.3};
+        headgearList[] = {"H_ShemagOpen_tan", 0.3, "H_ShemagOpen_khk", 0.2, "H_Booniehat_tan", 0.2, "H_Bandanna_khk", 0.15, "H_Cap_tan", 0.15};
+        facewearList[] = {"G_Bandanna_tan", 0.35, "G_Bandanna_khk", 0.25, "G_Combat", 0.2, "G_Shades_Black", 0.1, "None", 0.1};
+    };
+    class OCI_INDFOR_Militiaman_MG_Desert: OCI_INDFOR_Militiaman_MG
+    {
+        displayName = "[OCI] Militiaman (MG, Desert)";
+        editorSubcategory = "OCI_Militia_Desert_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
+        linkedItems[] = {"OPTRE_Ins_URF_Desert_Armor1","OPTRE_Ins_URF_Helmet1_Brown","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"OPTRE_Ins_URF_Desert_Armor1","OPTRE_Ins_URF_Helmet1_Brown","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        backpack = "OCI_Militia_Backpack_MG";
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Desert_Uniform", 0.35, "OPTRE_Ins_URF_Combat_Desert_Flat_Uniform", 0.35, "OPTRE_Ins_ER_uniform_GAtan", 0.3};
+        vestList[] = {"OPTRE_Ins_URF_Desert_Armor1", 0.5, "OPTRE_Ins_URF_Desert_Armor1_Flat", 0.5};
+        headgearList[] = {"OPTRE_Ins_URF_Helmet1_Brown", 0.5, "OPTRE_Ins_URF_Helmet2_Brown", 0.5};
+        facewearList[] = {"G_Bandanna_tan", 0.35, "G_Bandanna_khk", 0.25, "G_Combat", 0.2, "G_Shades_Black", 0.1, "None", 0.1};
+    };
+    class OCI_INDFOR_Militiaman_AT_Desert: OCI_INDFOR_Militiaman_AT
+    {
+        displayName = "[OCI] Militiaman (AT, Desert)";
+        editorSubcategory = "OCI_Militia_Desert_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
+        linkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        backpack = "OCI_Militia_Backpack_AT";
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Desert_Uniform", 0.35, "OPTRE_Ins_URF_Combat_Desert_Flat_Uniform", 0.35, "OPTRE_Ins_ER_uniform_GAtan", 0.3};
+        vestList[] = {"V_Chestrig_khk", 0.4, "V_HarnessO_brn", 0.3, "V_TacVest_khk", 0.3};
+        headgearList[] = {"H_ShemagOpen_tan", 0.3, "H_ShemagOpen_khk", 0.2, "H_Booniehat_tan", 0.2, "H_Bandanna_khk", 0.15, "H_Cap_tan", 0.15};
+        facewearList[] = {"G_Bandanna_tan", 0.35, "G_Bandanna_khk", 0.25, "G_Combat", 0.2, "G_Shades_Black", 0.1, "None", 0.1};
+    };
+    class OCI_INDFOR_Militiaman_Engineer_Desert: OCI_INDFOR_Militiaman_Engineer
+    {
+        displayName = "[OCI] Militiaman (Engineer, Desert)";
+        editorSubcategory = "OCI_Militia_Desert_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
+        linkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        backpack = "OCI_Militia_Backpack_Engineer";
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Desert_Uniform", 0.35, "OPTRE_Ins_URF_Combat_Desert_Flat_Uniform", 0.35, "OPTRE_Ins_ER_uniform_GAtan", 0.3};
+        vestList[] = {"V_Chestrig_khk", 0.4, "V_HarnessO_brn", 0.3, "V_TacVest_khk", 0.3};
+        headgearList[] = {"H_ShemagOpen_tan", 0.3, "H_ShemagOpen_khk", 0.2, "H_Booniehat_tan", 0.2, "H_Bandanna_khk", 0.15, "H_Cap_tan", 0.15};
+        facewearList[] = {"G_Bandanna_tan", 0.35, "G_Bandanna_khk", 0.25, "G_Combat", 0.2, "G_Shades_Black", 0.1, "None", 0.1};
+    };
+    class OCI_INDFOR_Militiaman_Scout_Desert: OCI_INDFOR_Militiaman_Scout
+    {
+        displayName = "[OCI] Militiaman (Scout, Desert)";
+        editorSubcategory = "OCI_Militia_Desert_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
+        linkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Desert_Uniform", 0.35, "OPTRE_Ins_URF_Combat_Desert_Flat_Uniform", 0.35, "OPTRE_Ins_ER_uniform_GAtan", 0.3};
+        vestList[] = {"V_Chestrig_khk", 0.4, "V_HarnessO_brn", 0.3, "V_TacVest_khk", 0.3};
+        headgearList[] = {"H_ShemagOpen_tan", 0.3, "H_ShemagOpen_khk", 0.2, "H_Booniehat_tan", 0.2, "H_Bandanna_khk", 0.15, "H_Cap_tan", 0.15};
+        facewearList[] = {"G_Bandanna_tan", 0.35, "G_Bandanna_khk", 0.25, "G_Combat", 0.2, "G_Shades_Black", 0.1, "None", 0.1};
+    };
+    class OCI_INDFOR_Militiaman_BombMaker_Desert: OCI_INDFOR_Militiaman_BombMaker
+    {
+        displayName = "[OCI] Militiaman (Bomb Maker, Desert)";
+        editorSubcategory = "OCI_Militia_Desert_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
+        linkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        backpack = "OCI_Militia_Backpack_BombMaker";
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Desert_Uniform", 0.35, "OPTRE_Ins_URF_Combat_Desert_Flat_Uniform", 0.35, "OPTRE_Ins_ER_uniform_GAtan", 0.3};
+        vestList[] = {"V_Chestrig_khk", 0.4, "V_HarnessO_brn", 0.3, "V_TacVest_khk", 0.3};
+        headgearList[] = {"H_ShemagOpen_tan", 0.3, "H_ShemagOpen_khk", 0.2, "H_Booniehat_tan", 0.2, "H_Bandanna_khk", 0.15, "H_Cap_tan", 0.15};
+        facewearList[] = {"G_Bandanna_tan", 0.35, "G_Bandanna_khk", 0.25, "G_Combat", 0.2, "G_Shades_Black", 0.1, "None", 0.1};
+    };
+    class OCI_INDFOR_Militiaman_Sniper_Desert: OCI_INDFOR_Militiaman_Sniper
+    {
+        displayName = "[OCI] Militiaman (Sniper, Desert)";
+        editorSubcategory = "OCI_Militia_Desert_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
+        linkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+    };
+    class OCI_INDFOR_Militiaman_Spotter_Desert: OCI_INDFOR_Militiaman_Spotter
+    {
+        displayName = "[OCI] Militiaman (Spotter, Desert)";
+        editorSubcategory = "OCI_Militia_Desert_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
+        linkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+    };
+    class OCI_INDFOR_Militiaman_CellLeader_Desert: OCI_INDFOR_Militiaman_CellLeader
+    {
+        displayName = "[OCI] Militiaman (Masked Cell Leader, Desert)";
+        editorSubcategory = "OCI_Militia_Desert_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
+        linkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Desert_Uniform", 0.35, "OPTRE_Ins_URF_Combat_Desert_Flat_Uniform", 0.35, "OPTRE_Ins_ER_uniform_GAtan", 0.3};
+        vestList[] = {"V_Chestrig_khk", 0.4, "V_HarnessO_brn", 0.3, "V_TacVest_khk", 0.3};
+        headgearList[] = {"H_ShemagOpen_tan", 0.3, "H_ShemagOpen_khk", 0.2, "H_Booniehat_tan", 0.2, "H_Bandanna_khk", 0.15, "H_Cap_tan", 0.15};
+        facewearList[] = {"G_Bandanna_tan", 0.5, "G_Balaclava_lowprofile", 0.5};
+    };
+    class OCI_OPFOR_Militiaman_AR_Winter: OCI_OPFOR_Militiaman_AR
+    {
+        displayName = "[OCI] Militiaman (AR, Winter)";
+        editorSubcategory = "OCI_Militia_Winter_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
+        linkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Snow_Uniform", 0.4, "OPTRE_Ins_URF_Combat_Snow_Flat_Uniform", 0.3, "OPTRE_Ins_URF_Combat_Tundra_Uniform", 0.3};
+        vestList[] = {"V_Chestrig_blk", 0.5, "V_TacVest_blk", 0.5};
+        headgearList[] = {"H_Watchcap_blk", 0.35, "H_Watchcap_sgg", 0.25, "OPTRE_Ins_URF_Helmet1_White", 0.2, "OPTRE_Ins_URF_Helmet2_White", 0.2};
+        facewearList[] = {"G_Balaclava_blk", 0.5, "G_Balaclava_lowprofile", 0.3, "G_Bandanna_blk", 0.2};
+    };
+    class OCI_OPFOR_Militiaman_SMG_Winter: OCI_OPFOR_Militiaman_SMG
+    {
+        displayName = "[OCI] Militiaman (SMG, Winter)";
+        editorSubcategory = "OCI_Militia_Winter_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
+        linkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Snow_Uniform", 0.4, "OPTRE_Ins_URF_Combat_Snow_Flat_Uniform", 0.3, "OPTRE_Ins_URF_Combat_Tundra_Uniform", 0.3};
+        vestList[] = {"V_Chestrig_blk", 0.5, "V_TacVest_blk", 0.5};
+        headgearList[] = {"H_Watchcap_blk", 0.35, "H_Watchcap_sgg", 0.25, "OPTRE_Ins_URF_Helmet1_White", 0.2, "OPTRE_Ins_URF_Helmet2_White", 0.2};
+        facewearList[] = {"G_Balaclava_blk", 0.5, "G_Balaclava_lowprofile", 0.3, "G_Bandanna_blk", 0.2};
+    };
+    class OCI_OPFOR_Militiaman_DMR_Winter: OCI_OPFOR_Militiaman_DMR
+    {
+        displayName = "[OCI] Militiaman (DMR, Winter)";
+        editorSubcategory = "OCI_Militia_Winter_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
+        linkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Snow_Uniform", 0.4, "OPTRE_Ins_URF_Combat_Snow_Flat_Uniform", 0.3, "OPTRE_Ins_URF_Combat_Tundra_Uniform", 0.3};
+        vestList[] = {"V_Chestrig_blk", 0.5, "V_TacVest_blk", 0.5};
+        headgearList[] = {"H_Watchcap_blk", 0.35, "H_Watchcap_sgg", 0.25, "OPTRE_Ins_URF_Helmet1_White", 0.2, "OPTRE_Ins_URF_Helmet2_White", 0.2};
+        facewearList[] = {"G_Balaclava_blk", 0.5, "G_Balaclava_lowprofile", 0.3, "G_Bandanna_blk", 0.2};
+    };
+    class OCI_OPFOR_Militiaman_SG_Winter: OCI_OPFOR_Militiaman_SG
+    {
+        displayName = "[OCI] Militiaman (SG, Winter)";
+        editorSubcategory = "OCI_Militia_Winter_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
+        linkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Snow_Uniform", 0.4, "OPTRE_Ins_URF_Combat_Snow_Flat_Uniform", 0.3, "OPTRE_Ins_URF_Combat_Tundra_Uniform", 0.3};
+        vestList[] = {"V_Chestrig_blk", 0.5, "V_TacVest_blk", 0.5};
+        headgearList[] = {"H_Watchcap_blk", 0.35, "H_Watchcap_sgg", 0.25, "OPTRE_Ins_URF_Helmet1_White", 0.2, "OPTRE_Ins_URF_Helmet2_White", 0.2};
+        facewearList[] = {"G_Balaclava_blk", 0.5, "G_Balaclava_lowprofile", 0.3, "G_Bandanna_blk", 0.2};
+    };
+    class OCI_OPFOR_Militiaman_Leader_Winter: OCI_OPFOR_Militiaman_Leader
+    {
+        displayName = "[OCI] Militiaman (TL, Winter)";
+        editorSubcategory = "OCI_Militia_Winter_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
+        linkedItems[] = {"OPTRE_Ins_URF_Snow_Armor1","OPTRE_Ins_URF_Helmet1_White","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"OPTRE_Ins_URF_Snow_Armor1","OPTRE_Ins_URF_Helmet1_White","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Snow_Uniform", 0.4, "OPTRE_Ins_URF_Combat_Snow_Flat_Uniform", 0.3, "OPTRE_Ins_URF_Combat_Tundra_Uniform", 0.3};
+        vestList[] = {"OPTRE_Ins_URF_Snow_Armor1", 0.5, "OPTRE_Ins_URF_Snow_Armor1_Flat", 0.5};
+        headgearList[] = {"OPTRE_Ins_URF_Helmet1_White", 0.5, "OPTRE_Ins_URF_Helmet2_White", 0.5};
+        facewearList[] = {"G_Balaclava_blk", 0.5, "G_Balaclava_lowprofile", 0.3, "G_Bandanna_blk", 0.2};
+    };
+    class OCI_OPFOR_Militiaman_Medic_Winter: OCI_OPFOR_Militiaman_Medic
+    {
+        displayName = "[OCI] Militiaman (Medic, Winter)";
+        editorSubcategory = "OCI_Militia_Winter_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
+        linkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        backpack = "OCI_Militia_Backpack_Medic_Winter";
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Snow_Uniform", 0.4, "OPTRE_Ins_URF_Combat_Snow_Flat_Uniform", 0.3, "OPTRE_Ins_URF_Combat_Tundra_Uniform", 0.3};
+        vestList[] = {"V_Chestrig_blk", 0.5, "V_TacVest_blk", 0.5};
+        headgearList[] = {"H_Watchcap_blk", 0.35, "H_Watchcap_sgg", 0.25, "OPTRE_Ins_URF_Helmet1_White", 0.2, "OPTRE_Ins_URF_Helmet2_White", 0.2};
+        facewearList[] = {"G_Balaclava_blk", 0.5, "G_Balaclava_lowprofile", 0.3, "G_Bandanna_blk", 0.2};
+    };
+    class OCI_OPFOR_Militiaman_MG_Winter: OCI_OPFOR_Militiaman_MG
+    {
+        displayName = "[OCI] Militiaman (MG, Winter)";
+        editorSubcategory = "OCI_Militia_Winter_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
+        linkedItems[] = {"OPTRE_Ins_URF_Snow_Armor1","OPTRE_Ins_URF_Helmet1_White","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"OPTRE_Ins_URF_Snow_Armor1","OPTRE_Ins_URF_Helmet1_White","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        backpack = "OCI_Militia_Backpack_MG_Winter";
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Snow_Uniform", 0.4, "OPTRE_Ins_URF_Combat_Snow_Flat_Uniform", 0.3, "OPTRE_Ins_URF_Combat_Tundra_Uniform", 0.3};
+        vestList[] = {"OPTRE_Ins_URF_Snow_Armor1", 0.5, "OPTRE_Ins_URF_Snow_Armor1_Flat", 0.5};
+        headgearList[] = {"OPTRE_Ins_URF_Helmet1_White", 0.5, "OPTRE_Ins_URF_Helmet2_White", 0.5};
+        facewearList[] = {"G_Balaclava_blk", 0.5, "G_Balaclava_lowprofile", 0.3, "G_Bandanna_blk", 0.2};
+    };
+    class OCI_OPFOR_Militiaman_AT_Winter: OCI_OPFOR_Militiaman_AT
+    {
+        displayName = "[OCI] Militiaman (AT, Winter)";
+        editorSubcategory = "OCI_Militia_Winter_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
+        linkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        backpack = "OCI_Militia_Backpack_AT_Winter";
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Snow_Uniform", 0.4, "OPTRE_Ins_URF_Combat_Snow_Flat_Uniform", 0.3, "OPTRE_Ins_URF_Combat_Tundra_Uniform", 0.3};
+        vestList[] = {"V_Chestrig_blk", 0.5, "V_TacVest_blk", 0.5};
+        headgearList[] = {"H_Watchcap_blk", 0.35, "H_Watchcap_sgg", 0.25, "OPTRE_Ins_URF_Helmet1_White", 0.2, "OPTRE_Ins_URF_Helmet2_White", 0.2};
+        facewearList[] = {"G_Balaclava_blk", 0.5, "G_Balaclava_lowprofile", 0.3, "G_Bandanna_blk", 0.2};
+    };
+    class OCI_OPFOR_Militiaman_Engineer_Winter: OCI_OPFOR_Militiaman_Engineer
+    {
+        displayName = "[OCI] Militiaman (Engineer, Winter)";
+        editorSubcategory = "OCI_Militia_Winter_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
+        linkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        backpack = "OCI_Militia_Backpack_Engineer_Winter";
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Snow_Uniform", 0.4, "OPTRE_Ins_URF_Combat_Snow_Flat_Uniform", 0.3, "OPTRE_Ins_URF_Combat_Tundra_Uniform", 0.3};
+        vestList[] = {"V_Chestrig_blk", 0.5, "V_TacVest_blk", 0.5};
+        headgearList[] = {"H_Watchcap_blk", 0.35, "H_Watchcap_sgg", 0.25, "OPTRE_Ins_URF_Helmet1_White", 0.2, "OPTRE_Ins_URF_Helmet2_White", 0.2};
+        facewearList[] = {"G_Balaclava_blk", 0.5, "G_Balaclava_lowprofile", 0.3, "G_Bandanna_blk", 0.2};
+    };
+    class OCI_OPFOR_Militiaman_Scout_Winter: OCI_OPFOR_Militiaman_Scout
+    {
+        displayName = "[OCI] Militiaman (Scout, Winter)";
+        editorSubcategory = "OCI_Militia_Winter_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
+        linkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Snow_Uniform", 0.4, "OPTRE_Ins_URF_Combat_Snow_Flat_Uniform", 0.3, "OPTRE_Ins_URF_Combat_Tundra_Uniform", 0.3};
+        vestList[] = {"V_Chestrig_blk", 0.5, "V_TacVest_blk", 0.5};
+        headgearList[] = {"H_Watchcap_blk", 0.35, "H_Watchcap_sgg", 0.25, "OPTRE_Ins_URF_Helmet1_White", 0.2, "OPTRE_Ins_URF_Helmet2_White", 0.2};
+        facewearList[] = {"G_Balaclava_blk", 0.5, "G_Balaclava_lowprofile", 0.3, "G_Bandanna_blk", 0.2};
+    };
+    class OCI_OPFOR_Militiaman_BombMaker_Winter: OCI_OPFOR_Militiaman_BombMaker
+    {
+        displayName = "[OCI] Militiaman (Bomb Maker, Winter)";
+        editorSubcategory = "OCI_Militia_Winter_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
+        linkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        backpack = "OCI_Militia_Backpack_BombMaker_Winter";
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Snow_Uniform", 0.4, "OPTRE_Ins_URF_Combat_Snow_Flat_Uniform", 0.3, "OPTRE_Ins_URF_Combat_Tundra_Uniform", 0.3};
+        vestList[] = {"V_Chestrig_blk", 0.5, "V_TacVest_blk", 0.5};
+        headgearList[] = {"H_Watchcap_blk", 0.35, "H_Watchcap_sgg", 0.25, "OPTRE_Ins_URF_Helmet1_White", 0.2, "OPTRE_Ins_URF_Helmet2_White", 0.2};
+        facewearList[] = {"G_Balaclava_blk", 0.5, "G_Balaclava_lowprofile", 0.3, "G_Bandanna_blk", 0.2};
+    };
+    class OCI_OPFOR_Militiaman_Sniper_Winter: OCI_OPFOR_Militiaman_Sniper
+    {
+        displayName = "[OCI] Militiaman (Sniper, Winter)";
+        editorSubcategory = "OCI_Militia_Winter_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
+        linkedItems[] = {"V_Chestrig_blk","OPTRE_Ins_URF_Helmet4_White","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_blk","OPTRE_Ins_URF_Helmet4_White","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+    };
+    class OCI_OPFOR_Militiaman_Spotter_Winter: OCI_OPFOR_Militiaman_Spotter
+    {
+        displayName = "[OCI] Militiaman (Spotter, Winter)";
+        editorSubcategory = "OCI_Militia_Winter_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
+        linkedItems[] = {"V_Chestrig_blk","OPTRE_Ins_URF_Helmet4_White","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_blk","OPTRE_Ins_URF_Helmet4_White","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+    };
+    class OCI_OPFOR_Militiaman_CellLeader_Winter: OCI_OPFOR_Militiaman_CellLeader
+    {
+        displayName = "[OCI] Militiaman (Masked Cell Leader, Winter)";
+        editorSubcategory = "OCI_Militia_Winter_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
+        linkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Snow_Uniform", 0.4, "OPTRE_Ins_URF_Combat_Snow_Flat_Uniform", 0.3, "OPTRE_Ins_URF_Combat_Tundra_Uniform", 0.3};
+        vestList[] = {"V_Chestrig_blk", 0.5, "V_TacVest_blk", 0.5};
+        headgearList[] = {"H_Watchcap_blk", 0.35, "H_Watchcap_sgg", 0.25, "OPTRE_Ins_URF_Helmet1_White", 0.2, "OPTRE_Ins_URF_Helmet2_White", 0.2};
+        facewearList[] = {"G_Balaclava_blk", 0.6, "G_Balaclava_lowprofile", 0.4};
+    };
+    class OCI_OPFOR_Militiaman_AR_Desert: OCI_OPFOR_Militiaman_AR
+    {
+        displayName = "[OCI] Militiaman (AR, Desert)";
+        editorSubcategory = "OCI_Militia_Desert_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
+        linkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Desert_Uniform", 0.35, "OPTRE_Ins_URF_Combat_Desert_Flat_Uniform", 0.35, "OPTRE_Ins_ER_uniform_GAtan", 0.3};
+        vestList[] = {"V_Chestrig_khk", 0.4, "V_HarnessO_brn", 0.3, "V_TacVest_khk", 0.3};
+        headgearList[] = {"H_ShemagOpen_tan", 0.3, "H_ShemagOpen_khk", 0.2, "H_Booniehat_tan", 0.2, "H_Bandanna_khk", 0.15, "H_Cap_tan", 0.15};
+        facewearList[] = {"G_Bandanna_tan", 0.35, "G_Bandanna_khk", 0.25, "G_Combat", 0.2, "G_Shades_Black", 0.1, "None", 0.1};
+    };
+    class OCI_OPFOR_Militiaman_SMG_Desert: OCI_OPFOR_Militiaman_SMG
+    {
+        displayName = "[OCI] Militiaman (SMG, Desert)";
+        editorSubcategory = "OCI_Militia_Desert_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
+        linkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Desert_Uniform", 0.35, "OPTRE_Ins_URF_Combat_Desert_Flat_Uniform", 0.35, "OPTRE_Ins_ER_uniform_GAtan", 0.3};
+        vestList[] = {"V_Chestrig_khk", 0.4, "V_HarnessO_brn", 0.3, "V_TacVest_khk", 0.3};
+        headgearList[] = {"H_ShemagOpen_tan", 0.3, "H_ShemagOpen_khk", 0.2, "H_Booniehat_tan", 0.2, "H_Bandanna_khk", 0.15, "H_Cap_tan", 0.15};
+        facewearList[] = {"G_Bandanna_tan", 0.35, "G_Bandanna_khk", 0.25, "G_Combat", 0.2, "G_Shades_Black", 0.1, "None", 0.1};
+    };
+    class OCI_OPFOR_Militiaman_DMR_Desert: OCI_OPFOR_Militiaman_DMR
+    {
+        displayName = "[OCI] Militiaman (DMR, Desert)";
+        editorSubcategory = "OCI_Militia_Desert_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
+        linkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Desert_Uniform", 0.35, "OPTRE_Ins_URF_Combat_Desert_Flat_Uniform", 0.35, "OPTRE_Ins_ER_uniform_GAtan", 0.3};
+        vestList[] = {"V_Chestrig_khk", 0.4, "V_HarnessO_brn", 0.3, "V_TacVest_khk", 0.3};
+        headgearList[] = {"H_ShemagOpen_tan", 0.3, "H_ShemagOpen_khk", 0.2, "H_Booniehat_tan", 0.2, "H_Bandanna_khk", 0.15, "H_Cap_tan", 0.15};
+        facewearList[] = {"G_Bandanna_tan", 0.35, "G_Bandanna_khk", 0.25, "G_Combat", 0.2, "G_Shades_Black", 0.1, "None", 0.1};
+    };
+    class OCI_OPFOR_Militiaman_SG_Desert: OCI_OPFOR_Militiaman_SG
+    {
+        displayName = "[OCI] Militiaman (SG, Desert)";
+        editorSubcategory = "OCI_Militia_Desert_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
+        linkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Desert_Uniform", 0.35, "OPTRE_Ins_URF_Combat_Desert_Flat_Uniform", 0.35, "OPTRE_Ins_ER_uniform_GAtan", 0.3};
+        vestList[] = {"V_Chestrig_khk", 0.4, "V_HarnessO_brn", 0.3, "V_TacVest_khk", 0.3};
+        headgearList[] = {"H_ShemagOpen_tan", 0.3, "H_ShemagOpen_khk", 0.2, "H_Booniehat_tan", 0.2, "H_Bandanna_khk", 0.15, "H_Cap_tan", 0.15};
+        facewearList[] = {"G_Bandanna_tan", 0.35, "G_Bandanna_khk", 0.25, "G_Combat", 0.2, "G_Shades_Black", 0.1, "None", 0.1};
+    };
+    class OCI_OPFOR_Militiaman_Leader_Desert: OCI_OPFOR_Militiaman_Leader
+    {
+        displayName = "[OCI] Militiaman (TL, Desert)";
+        editorSubcategory = "OCI_Militia_Desert_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
+        linkedItems[] = {"OPTRE_Ins_URF_Desert_Armor1","OPTRE_Ins_URF_Helmet1_Brown","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"OPTRE_Ins_URF_Desert_Armor1","OPTRE_Ins_URF_Helmet1_Brown","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Desert_Uniform", 0.35, "OPTRE_Ins_URF_Combat_Desert_Flat_Uniform", 0.35, "OPTRE_Ins_ER_uniform_GAtan", 0.3};
+        vestList[] = {"OPTRE_Ins_URF_Desert_Armor1", 0.5, "OPTRE_Ins_URF_Desert_Armor1_Flat", 0.5};
+        headgearList[] = {"OPTRE_Ins_URF_Helmet1_Brown", 0.5, "OPTRE_Ins_URF_Helmet2_Brown", 0.5};
+        facewearList[] = {"G_Bandanna_tan", 0.35, "G_Bandanna_khk", 0.25, "G_Combat", 0.2, "G_Shades_Black", 0.1, "None", 0.1};
+    };
+    class OCI_OPFOR_Militiaman_Medic_Desert: OCI_OPFOR_Militiaman_Medic
+    {
+        displayName = "[OCI] Militiaman (Medic, Desert)";
+        editorSubcategory = "OCI_Militia_Desert_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
+        linkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        backpack = "OCI_Militia_Backpack_Medic_Desert";
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Desert_Uniform", 0.35, "OPTRE_Ins_URF_Combat_Desert_Flat_Uniform", 0.35, "OPTRE_Ins_ER_uniform_GAtan", 0.3};
+        vestList[] = {"V_Chestrig_khk", 0.4, "V_HarnessO_brn", 0.3, "V_TacVest_khk", 0.3};
+        headgearList[] = {"H_ShemagOpen_tan", 0.3, "H_ShemagOpen_khk", 0.2, "H_Booniehat_tan", 0.2, "H_Bandanna_khk", 0.15, "H_Cap_tan", 0.15};
+        facewearList[] = {"G_Bandanna_tan", 0.35, "G_Bandanna_khk", 0.25, "G_Combat", 0.2, "G_Shades_Black", 0.1, "None", 0.1};
+    };
+    class OCI_OPFOR_Militiaman_MG_Desert: OCI_OPFOR_Militiaman_MG
+    {
+        displayName = "[OCI] Militiaman (MG, Desert)";
+        editorSubcategory = "OCI_Militia_Desert_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
+        linkedItems[] = {"OPTRE_Ins_URF_Desert_Armor1","OPTRE_Ins_URF_Helmet1_Brown","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"OPTRE_Ins_URF_Desert_Armor1","OPTRE_Ins_URF_Helmet1_Brown","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        backpack = "OCI_Militia_Backpack_MG";
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Desert_Uniform", 0.35, "OPTRE_Ins_URF_Combat_Desert_Flat_Uniform", 0.35, "OPTRE_Ins_ER_uniform_GAtan", 0.3};
+        vestList[] = {"OPTRE_Ins_URF_Desert_Armor1", 0.5, "OPTRE_Ins_URF_Desert_Armor1_Flat", 0.5};
+        headgearList[] = {"OPTRE_Ins_URF_Helmet1_Brown", 0.5, "OPTRE_Ins_URF_Helmet2_Brown", 0.5};
+        facewearList[] = {"G_Bandanna_tan", 0.35, "G_Bandanna_khk", 0.25, "G_Combat", 0.2, "G_Shades_Black", 0.1, "None", 0.1};
+    };
+    class OCI_OPFOR_Militiaman_AT_Desert: OCI_OPFOR_Militiaman_AT
+    {
+        displayName = "[OCI] Militiaman (AT, Desert)";
+        editorSubcategory = "OCI_Militia_Desert_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
+        linkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        backpack = "OCI_Militia_Backpack_AT";
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Desert_Uniform", 0.35, "OPTRE_Ins_URF_Combat_Desert_Flat_Uniform", 0.35, "OPTRE_Ins_ER_uniform_GAtan", 0.3};
+        vestList[] = {"V_Chestrig_khk", 0.4, "V_HarnessO_brn", 0.3, "V_TacVest_khk", 0.3};
+        headgearList[] = {"H_ShemagOpen_tan", 0.3, "H_ShemagOpen_khk", 0.2, "H_Booniehat_tan", 0.2, "H_Bandanna_khk", 0.15, "H_Cap_tan", 0.15};
+        facewearList[] = {"G_Bandanna_tan", 0.35, "G_Bandanna_khk", 0.25, "G_Combat", 0.2, "G_Shades_Black", 0.1, "None", 0.1};
+    };
+    class OCI_OPFOR_Militiaman_Engineer_Desert: OCI_OPFOR_Militiaman_Engineer
+    {
+        displayName = "[OCI] Militiaman (Engineer, Desert)";
+        editorSubcategory = "OCI_Militia_Desert_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
+        linkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        backpack = "OCI_Militia_Backpack_Engineer";
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Desert_Uniform", 0.35, "OPTRE_Ins_URF_Combat_Desert_Flat_Uniform", 0.35, "OPTRE_Ins_ER_uniform_GAtan", 0.3};
+        vestList[] = {"V_Chestrig_khk", 0.4, "V_HarnessO_brn", 0.3, "V_TacVest_khk", 0.3};
+        headgearList[] = {"H_ShemagOpen_tan", 0.3, "H_ShemagOpen_khk", 0.2, "H_Booniehat_tan", 0.2, "H_Bandanna_khk", 0.15, "H_Cap_tan", 0.15};
+        facewearList[] = {"G_Bandanna_tan", 0.35, "G_Bandanna_khk", 0.25, "G_Combat", 0.2, "G_Shades_Black", 0.1, "None", 0.1};
+    };
+    class OCI_OPFOR_Militiaman_Scout_Desert: OCI_OPFOR_Militiaman_Scout
+    {
+        displayName = "[OCI] Militiaman (Scout, Desert)";
+        editorSubcategory = "OCI_Militia_Desert_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
+        linkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Desert_Uniform", 0.35, "OPTRE_Ins_URF_Combat_Desert_Flat_Uniform", 0.35, "OPTRE_Ins_ER_uniform_GAtan", 0.3};
+        vestList[] = {"V_Chestrig_khk", 0.4, "V_HarnessO_brn", 0.3, "V_TacVest_khk", 0.3};
+        headgearList[] = {"H_ShemagOpen_tan", 0.3, "H_ShemagOpen_khk", 0.2, "H_Booniehat_tan", 0.2, "H_Bandanna_khk", 0.15, "H_Cap_tan", 0.15};
+        facewearList[] = {"G_Bandanna_tan", 0.35, "G_Bandanna_khk", 0.25, "G_Combat", 0.2, "G_Shades_Black", 0.1, "None", 0.1};
+    };
+    class OCI_OPFOR_Militiaman_BombMaker_Desert: OCI_OPFOR_Militiaman_BombMaker
+    {
+        displayName = "[OCI] Militiaman (Bomb Maker, Desert)";
+        editorSubcategory = "OCI_Militia_Desert_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
+        linkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        backpack = "OCI_Militia_Backpack_BombMaker";
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Desert_Uniform", 0.35, "OPTRE_Ins_URF_Combat_Desert_Flat_Uniform", 0.35, "OPTRE_Ins_ER_uniform_GAtan", 0.3};
+        vestList[] = {"V_Chestrig_khk", 0.4, "V_HarnessO_brn", 0.3, "V_TacVest_khk", 0.3};
+        headgearList[] = {"H_ShemagOpen_tan", 0.3, "H_ShemagOpen_khk", 0.2, "H_Booniehat_tan", 0.2, "H_Bandanna_khk", 0.15, "H_Cap_tan", 0.15};
+        facewearList[] = {"G_Bandanna_tan", 0.35, "G_Bandanna_khk", 0.25, "G_Combat", 0.2, "G_Shades_Black", 0.1, "None", 0.1};
+    };
+    class OCI_OPFOR_Militiaman_Sniper_Desert: OCI_OPFOR_Militiaman_Sniper
+    {
+        displayName = "[OCI] Militiaman (Sniper, Desert)";
+        editorSubcategory = "OCI_Militia_Desert_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
+        linkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+    };
+    class OCI_OPFOR_Militiaman_Spotter_Desert: OCI_OPFOR_Militiaman_Spotter
+    {
+        displayName = "[OCI] Militiaman (Spotter, Desert)";
+        editorSubcategory = "OCI_Militia_Desert_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
+        linkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+    };
+    class OCI_OPFOR_Militiaman_CellLeader_Desert: OCI_OPFOR_Militiaman_CellLeader
+    {
+        displayName = "[OCI] Militiaman (Masked Cell Leader, Desert)";
+        editorSubcategory = "OCI_Militia_Desert_EdSubCat";
+        uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
+        linkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_khk","H_ShemagOpen_tan","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        uniformList[] = {"OPTRE_Ins_URF_Combat_Desert_Uniform", 0.35, "OPTRE_Ins_URF_Combat_Desert_Flat_Uniform", 0.35, "OPTRE_Ins_ER_uniform_GAtan", 0.3};
+        vestList[] = {"V_Chestrig_khk", 0.4, "V_HarnessO_brn", 0.3, "V_TacVest_khk", 0.3};
+        headgearList[] = {"H_ShemagOpen_tan", 0.3, "H_ShemagOpen_khk", 0.2, "H_Booniehat_tan", 0.2, "H_Bandanna_khk", 0.15, "H_Cap_tan", 0.15};
+        facewearList[] = {"G_Bandanna_tan", 0.5, "G_Balaclava_lowprofile", 0.5};
+    };
+};
 #include "CfgGroups.hpp"
