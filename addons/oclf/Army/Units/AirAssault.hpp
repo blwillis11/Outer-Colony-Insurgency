@@ -55,7 +55,7 @@ class DOUBLES(PFACTION,Soldier_Air_Assault_JTAC): DOUBLES(PFACTION,Soldier_Air_A
 	backpack = QUOTE(TRIPLES(BACKPACK_JTAC,SUBCOMPONENT3,RADIO));
 
     magazines[] = {
-        MAG_6(SMG_SPECOPS_MAG),
+        MAG_6(RIFLE_SPECOPS_MAG),
         MAG_2(SMOKE),
         MAG_1(SMOKE_BLUE),
         MAG_2(SMOKE_ORANGE),
@@ -63,7 +63,7 @@ class DOUBLES(PFACTION,Soldier_Air_Assault_JTAC): DOUBLES(PFACTION,Soldier_Air_A
         MAG_2(LIGHT)
     };
     respawnMagazines[] = {
-        MAG_6(SMG_SPECOPS_MAG),
+        MAG_6(RIFLE_SPECOPS_MAG),
         MAG_2(SMOKE),
         MAG_1(SMOKE_BLUE),
         MAG_2(SMOKE_ORANGE),
