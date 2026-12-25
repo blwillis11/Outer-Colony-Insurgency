@@ -1,0 +1,80 @@
+[h1]Outer Colony Insurgency[/h1]
+Outer Colony Insurgency adds the human side of the Halo universe's wars to Arma 3: insurrectionist armies, local militias, paramilitaries and the UNSC units stuck in a cycle of conflict with them. Every faction comes with its own soldiers, vehicles and ready-made groups for Eden and Zeus.
+
+This is a retexture and faction mod. It builds on The Cole Protocol, Operation TREBUCHET and Scifi Vehicles Pack, so please subscribe to the required items below.
+
+[h1]Factions[/h1]
+
+[h2]OCLF Army (OPFOR)[/h2]
+The main insurrectionist force, the Outer Colony Liberation Front.
+[list]
+[*]Four regional forces: [b]Woodland, Desert, Arctic and Tropic[/b], each with 31 soldier types and its own camouflage
+[*]12 ground vehicles in each region's camo: Bearcat IFV, APC, FSV and SHORAD, M700 Viper light tank, M705 Porcupine, MAP118 Alpaca artillery, covered MT13 truck and four Warthogs
+[*]Wren drones in every region's colors
+[*][b]ORCS[/b], the Orbital Recon Commando Shocktroops
+[*][b]Air Assault Corps[/b] raiders
+[*]Shared OCI vehicles: Pelican, Falcons, Dragonfly, Mallard, Duckling, patrol boats, anti-air and missile systems, radars and static weapons
+[/list]
+
+[h2]Outer Colony Militia (Independent and OPFOR)[/h2]
+Colonists with whatever they could find.
+[list]
+[*]10 fighter types per side with randomized clothing and gear
+[*]Offroads, vans, a jeep, a quadbike and a mortar, in worn yellow, teal or primer brown picked at random
+[*]Green sun markings for the independent militia, red OCLF fist for OPFOR
+[/list]
+
+[h2]UNSC Peacekeepers (Independent)[/h2]
+[list]
+[*]14 soldier types, from checkpoint guards to medics and pilots
+[*]White and blue Warthogs, Stallion trucks and a transport Falcon
+[*]Checkpoint teams, relief convoys, medical and air teams
+[/list]
+
+[h2]Blackhorse Paramilitary Group (Independent)[/h2]
+[list]
+[*]17 soldier types in M81 camo
+[*]MRAP, armed and unarmed LSV, M411 APC and two Falcons in black and M81 with the white horse head
+[*]Infantry, motorized, mechanized and air groups
+[/list]
+
+[h2]23rd Marine Battalion (BLUFOR)[/h2]
+[list]
+[*]UNSC Marines with the battalion's own shoulder patch, in standard and ECH helmets
+[*]Warthogs, Stallion trucks, M411 APC and Falcons
+[*]Infantry, motorized, mechanized and air groups
+[/list]
+
+[h1]For mission makers[/h1]
+[list]
+[*][b]Ready-made bases[/b] in Compositions > Empty > [OCI] Outer Colony Insurgency: a Peacekeeper checkpoint, militia camps for both sides and an OCLF outpost for each region
+[*][b]Modules[/b]: Pelican air assault, ORCS drop, OCLF squad drop and HEV drop
+[*][b]Flags and spray logos[/b] for dressing up a map
+[/list]
+
+[h1]Included mission[/h1]
+[b]Road to Agia Marina[/b] is a short single player mission on Stratis. Lead a Peacekeeper squad guarding a relief convoy from Camp Rogain to Agia Marina, while the Militia waits in the hills. You will find it in the Scenarios menu.
+
+[h1]Required mods[/h1]
+[list]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=450814997]CBA_A3[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3389065865]The Cole Protocol[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=769440155]Operation TREBUCHET[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=1572627279]Operation TREBUCHET First Contact[/url] (Blackhorse)
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3539476763]Scifi Vehicles Pack[/url] (Bearcat, Dragonfly and Mallard)
+[/list]
+[b]Recommended:[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=463939057]ACE3[/url]. Medics and riflemen carry ACE medical supplies.
+[b]Optional:[/b] Chemical Warfare PLUS, which adds a chemical warhead for the Archer missile system.
+A few vehicles use models from Arma 3 DLC (Apex, Jets and Tanks), and you may need to own that DLC to drive or fly them.
+
+[h1]Credits[/h1]
+[list]
+[*]Outer Colony Insurgency by Salmon and the OCI Dev Team
+[*]Gear randomization code by Crisco
+[*]The Cole Protocol by Black Element
+[*]Operation TREBUCHET by Article 2 Studios
+[*]Scifi Vehicles Pack by its authors
+[/list]
+The pictures on this page are renders of the mod's models, not in-game screenshots.
+
+Halo © Microsoft Corporation. Outer Colony Insurgency was created under Microsoft's "Game Content Usage Rules" using assets from Halo, and it is not endorsed by or affiliated with Microsoft.

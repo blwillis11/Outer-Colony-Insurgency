@@ -1,0 +1,16 @@
+[b]New[/b]
+[list]
+[*]Vehicle paint for the OCLF Army (Woodland, Desert, Arctic, Tropic), Peacekeepers, Militia and Blackhorse
+[*]More soldiers for the Peacekeepers, Militia, Blackhorse and ORCS, plus crewmen and pilots
+[*]Vehicles and vehicle groups for the Marines, who are now the 23rd Marine Battalion. Existing missions keep working
+[*]Vehicle groups for the OCLF, Peacekeepers, Militia and Blackhorse
+[*]Seven ready-made bases for Eden and Zeus
+[*]Road to Agia Marina, a single player ambush mission on Stratis
+[/list]
+[b]Fixed[/b]
+[list]
+[*]Vehicles now spawn with the right crews
+[*]Peacekeeper vehicles can be placed by Zeus
+[*]OCLF and Blackhorse groups that used missing or wrong units
+[*]Several bugs in the Pelican air assault, OCLF squad drop and ORCS drop modules
+[/list]

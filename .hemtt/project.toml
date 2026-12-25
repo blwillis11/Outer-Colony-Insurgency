@@ -12,7 +12,23 @@ include = [
 
 [hemtt.publish]
 changelog = "CHANGELOG.md"
-description = "README.md"
+description = "workshop/description.txt"
+required_items = [
+    "450814997",  # CBA_A3
+    "3389065865", # The Cole Protocol
+    "769440155",  # Operation TREBUCHET
+    "1572627279", # Operation TREBUCHET First Contact
+    "3539476763", # Scifi Vehicles Pack
+]
+additional_previews = [
+    { type = "image", path = "workshop/images/01-factions.jpg" },
+    { type = "image", path = "workshop/images/02-oclf.jpg" },
+    { type = "image", path = "workshop/images/03-peacekeepers.jpg" },
+    { type = "image", path = "workshop/images/04-militia.jpg" },
+    { type = "image", path = "workshop/images/05-blackhorse.jpg" },
+    { type = "image", path = "workshop/images/06-23rd-marines.jpg" },
+    { type = "image", path = "workshop/images/07-bases.jpg" },
+]
 
 [hemtt.launch.default]
 workshop = [
