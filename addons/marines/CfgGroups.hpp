@@ -13,7 +13,7 @@ class CfgGroups
                 {
                     name = "[OCI] Marine Sniper Team";
                     side = 1;
-                    faction = "OCI_10MEB";
+                    faction = "OCI_10MEB_Fac";
                     icon = "\A3\ui_f\data\map\markers\nato\o_inf.paa";
                     rarityGroup = 0.5;
 
@@ -44,7 +44,7 @@ class CfgGroups
                 {
                     name = "[OCI] Marine Squad";
                     side = 1;
-                    faction = "OCI_10MEB";
+                    faction = "OCI_10MEB_Fac";
                     icon = "\A3\ui_f\data\map\markers\nato\o_inf.paa";
                     rarityGroup = 0.5;
 
@@ -159,7 +159,7 @@ class CfgGroups
                 {
                     name = "[OCI] Marine Sentry";
                     side = 1;
-                    faction = "OCI_10MEB";
+                    faction = "OCI_10MEB_Fac";
                     icon = "\A3\ui_f\data\map\markers\nato\o_inf.paa";
                     rarityGroup = 0.5;
 
@@ -183,7 +183,7 @@ class CfgGroups
                 {
                     name = "[OCI] Marine Fireteam";
                     side = 1;
-                    faction = "OCI_10MEB";
+                    faction = "OCI_10MEB_Fac";
                     icon = "\A3\ui_f\data\map\markers\nato\o_inf.paa";
                     rarityGroup = 0.5;
 

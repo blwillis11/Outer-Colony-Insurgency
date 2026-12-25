@@ -4,6 +4,7 @@ class DOUBLES(PFACTION,Soldier_Air_Assault): DOUBLES(PFACTION,Recon_Base)
 	dlc = Q(PREFIX);
     author = AUTHOR;
 	SCOPE_S
+	SCOPEC_S
 	displayName = "Air Assault Raider";
 	identityTypes[] = {
         "LanguageENG_F",
@@ -17,6 +18,7 @@ class DOUBLES(PFACTION,Soldier_Air_Assault_AT): DOUBLES(PFACTION,Soldier_Air_Ass
 	dlc = Q(PREFIX);
     author = AUTHOR;
 	SCOPE_S
+	SCOPEC_S
 	displayName = "Air Assault Raider (AT)";
 	backpack = QUOTE(TRIPLES(BACKPACK,SUBCOMPONENT3,AT));
     weapons[] =
@@ -41,6 +43,7 @@ class DOUBLES(PFACTION,Soldier_Air_Assault_Exp): DOUBLES(PFACTION,Soldier_Air_As
 	dlc = Q(PREFIX);
     author = AUTHOR;
 	SCOPE_S
+	SCOPEC_S
 	displayName = "$STR_B_soldier_exp_F0";
 
 	backpack = QUOTE(TRIPLES(BACKPACK,SUBCOMPONENT3,EXP));
@@ -50,6 +53,7 @@ class DOUBLES(PFACTION,Soldier_Air_Assault_JTAC): DOUBLES(PFACTION,Soldier_Air_A
 	dlc = Q(PREFIX);
     author = AUTHOR;
 	SCOPE_S
+	SCOPEC_S
 	displayName = "Air Assault Raider (JTAC)";
 
 	backpack = QUOTE(TRIPLES(BACKPACK_JTAC,SUBCOMPONENT3,RADIO));
@@ -76,6 +80,7 @@ class DOUBLES(PFACTION,Soldier_Air_Assault_TL): DOUBLES(PFACTION,Soldier_Air_Ass
 	dlc = Q(PREFIX);
     author = AUTHOR;
 	SCOPE_S
+	SCOPEC_S
 	displayName = "Air Assault Raider Team Leader";
 
     cost = 250000;
@@ -87,6 +92,7 @@ class DOUBLES(PFACTION,Soldier_Air_Assault_CLS): DOUBLES(PFACTION,Soldier_Air_As
 	dlc = Q(PREFIX);
     author = AUTHOR;
 	SCOPE_S
+	SCOPEC_S
 	displayName = "Air Assault Raider (CLS)";
 
 	backpack = QUOTE(TRIPLES(BACKPACK_MEDIC,SUBCOMPONENT3,MED));
@@ -101,6 +107,7 @@ class DOUBLES(PFACTION,Soldier_Air_Assault_M): DOUBLES(PFACTION,Soldier_Air_Assa
 	dlc = Q(PREFIX);
     author = AUTHOR;
 	SCOPE_S
+	SCOPEC_S
 	displayName = "Air Assault Raider Marksman";
 
 	backpack = "";
