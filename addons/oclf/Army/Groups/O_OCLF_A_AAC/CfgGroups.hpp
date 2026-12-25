@@ -5,6 +5,8 @@ class CfgGroups
 		class FACTION
 		{
 			name = "[OCI] OCLF Army (Air Assault Corps)";
+
+			#include "..\CfgAirAssault.hpp"
         };
     };
 };
