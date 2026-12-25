@@ -80,6 +80,7 @@ A few vehicles use models from Arma 3 DLC (Apex, Jets and Tanks), and you may ne
 [*]The Cole Protocol by Black Element
 [*]Operation TREBUCHET by Article 2 Studios
 [*]Scifi Vehicles Pack by its authors
+[*]"HVAP-1" (https://skfb.ly/ouIYY) by valterjherson1, licensed under Creative Commons Attribution 4.0 (http://creativecommons.org/licenses/by/4.0/), changed for Arma 3
 [/list]
 The pictures on this page are renders of the mod's models, not in-game screenshots.
 

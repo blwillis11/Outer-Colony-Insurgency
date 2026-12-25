@@ -122,6 +122,7 @@ class OCI_MA37K: OPTRE_MA37K
 };
 
 //"HVAP-1" (https://skfb.ly/ouIYY) by valterjherson1 is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+//Changed for Arma 3: fewer triangles, distance versions, shadow and collision shapes, memory points and shading map.
 
 class OCI_HVAP1: OCI_MA37K
 {
@@ -130,7 +131,7 @@ class OCI_HVAP1: OCI_MA37K
     baseWeapon="OCI_HVAP1";
     descriptionShort="A High Velocity Assault Platform chambered in 7.62x51mm.";
     model = "\z\OCI\addons\weapons\data\AR\HVAP1.p3d";
-    magazines[] = {"OCI_30Rnd_762x51_Mag"};
+    magazines[] = {"OCI_32Rnd_762x51_Mag"};
     magazineWell[]={"OCI_32Rnd_762x51_MagWell","OCI_15Rnd_762x51_MagWell"};
     scope = 1;
     scopeArsenal = 1;
