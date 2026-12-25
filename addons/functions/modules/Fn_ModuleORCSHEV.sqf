@@ -27,6 +27,20 @@ if !isServer exitWith {};
 _logic = _this select 0;
 _units = [];
 
+// Names that missions saved before the ORCS soldiers were renamed
+private _oldNames = createHashMapFromArray [
+	["OCLF_ORCS_Rifleman", "OCI_O_OCLF_A_O_Soldier"],
+	["OCLF_ORCS_Rifleman_BR", "OCI_O_OCLF_A_O_Soldier"],
+	["OCLF_ORCS_Rifleman_AT", "OCI_O_OCLF_A_O_Soldier_AT"],
+	["OCLF_ORCS_Autorifleman", "OCI_O_OCLF_A_O_Soldier_AR"],
+	["OCLF_ORCS_Marksman", "OCI_O_OCLF_A_O_Soldier_M"],
+	["OCLF_ORCS_Grenadier", "OCI_O_OCLF_A_O_Soldier_GL"],
+	["OCLF_ORCS_Sniper", "OCI_O_OCLF_A_O_Soldier_Sniper"],
+	["OCLF_ORCS_Spotter", "OCI_O_OCLF_A_O_Soldier_Spotter"],
+	["OCLF_ORCS_TeamLead", "OCI_O_OCLF_A_O_Soldier_TL"],
+	["OCLF_ORCS_Medic", "OCI_O_OCLF_A_O_Soldier_Medic"]
+];
+
 waitUntil {
 	!isNil {
 		_logic getVariable "ORCS_Man_8"
@@ -40,21 +54,19 @@ if (isNull _logic) exitWith {}; // exit if module is deleted
 		if (_unit == "random") then {
 			_units pushBack (
 			[
-				"OCLF_ORCS_Rifleman",
-				"OCLF_ORCS_TeamLead",
-				"OCLF_ORCS_Spotter",
-				"OCLF_ORCS_Autorifleman",
-				"OCLF_ORCS_Grenadier",
-				"OCLF_ORCS_Marksman",
-				"OCLF_ORCS_Rifleman_BR",
-				"OCLF_ORCS_Medic",
-				"OCLF_ORCS_Sniper",
-				"OCLF_ORCS_RTO",
-				"OCLF_ORCS_Rifleman_AT"
+				"OCI_O_OCLF_A_O_Soldier",
+				"OCI_O_OCLF_A_O_Soldier_AT",
+				"OCI_O_OCLF_A_O_Soldier_AR",
+				"OCI_O_OCLF_A_O_Soldier_M",
+				"OCI_O_OCLF_A_O_Soldier_GL",
+				"OCI_O_OCLF_A_O_Soldier_Sniper",
+				"OCI_O_OCLF_A_O_Soldier_Spotter",
+				"OCI_O_OCLF_A_O_Soldier_TL",
+				"OCI_O_OCLF_A_O_Soldier_Medic"
 			] call BIS_fnc_selectRandom
 			);
 		} else {
-			_units pushBack _unit;
+			_units pushBack (_oldNames getOrDefault [_unit, _unit]);
 		};
 	};
 } forEach ["ORCS_Man_1", "ORCS_Man_2", "ORCS_Man_3", "ORCS_Man_4", "ORCS_Man_5", "ORCS_Man_6", "ORCS_Man_7", "ORCS_Man_8"];
@@ -73,7 +85,7 @@ private _bj_ret = [
 	_bjWaypoints,
 	_bjFinalWP,
 	east
-] call OPTRE_fnc_CS_ORCSHEV;
+] call OCI_fnc_CS_ORCSHEV;
 
 diag_log format ["ModuleORCSHEV: CS_ORCSHEV returned %1", _bj_ret];
 
