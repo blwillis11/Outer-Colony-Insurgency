@@ -1012,3 +1012,321 @@ class DOUBLES(PCLASSTYPE,Soldier_Pilot): DOUBLES(PCLASSTYPE,Soldier_Base)
 		QUOTE(ITEM_GPS)
 	};
 };
+
+// VIP protection: plain clothes, light armor and a client to guard
+class DOUBLES(PCLASSTYPE,VIP_Lead): DOUBLES(PCLASSTYPE,Soldier_Base)
+{
+	dlc = Q(PREFIX);
+	author = AUTHOR;
+	SCOPE_S
+	SCOPEC_S
+	displayName = "Protection Team Leader";
+	editorSubcategory = "EdSubCat_O_BH_PMG_S_VIP";
+	uniformClass = "U_Rangemaster";
+	uniformList[] = {};
+	identityTypes[] = {"LanguageENG_F", "Head_NATO", "G_NATO_default"};
+	backpack = "";
+	icon = "iconManLeader";
+	cost = 250000;
+	weapons[] =
+	{
+		MAG_1(RIFLE_SPECOPS),
+		MAG_1(PISTOL),
+		MAG_1(BINO),
+		MAG_1(Throw),
+		MAG_1(Put)
+	};
+	respawnWeapons[] =
+	{
+		MAG_1(RIFLE_SPECOPS),
+		MAG_1(PISTOL),
+		MAG_1(BINO),
+		MAG_1(Throw),
+		MAG_1(Put)
+	};
+	magazines[] =
+	{
+		MAG_4(RIFLE_SPECOPS_MAG),
+		MAG_2(PISTOL_MAG),
+		MAG_1(SMOKE)
+	};
+	respawnMagazines[] =
+	{
+		MAG_4(RIFLE_SPECOPS_MAG),
+		MAG_2(PISTOL_MAG),
+		MAG_1(SMOKE)
+	};
+	linkedItems[] =
+	{
+		MAG_1(V_PlateCarrier1_blk),
+		MAG_1(G_Shades_Black),
+		MAG_1(ITEM_MAP),
+		MAG_1(ITEM_RADIO),
+		MAG_1(ITEM_COMPASS),
+		MAG_1(ITEM_WATCH)
+	};
+	respawnLinkedItems[] =
+	{
+		MAG_1(V_PlateCarrier1_blk),
+		MAG_1(G_Shades_Black),
+		MAG_1(ITEM_MAP),
+		MAG_1(ITEM_RADIO),
+		MAG_1(ITEM_COMPASS),
+		MAG_1(ITEM_WATCH)
+	};
+	items[] =
+	{
+		MAG_2(MEDKIT)
+	};
+	respawnItems[] =
+	{
+		MAG_2(MEDKIT)
+	};
+};
+
+class DOUBLES(PCLASSTYPE,VIP_Bodyguard): DOUBLES(PCLASSTYPE,Soldier_Base)
+{
+	dlc = Q(PREFIX);
+	author = AUTHOR;
+	SCOPE_S
+	SCOPEC_S
+	displayName = "Bodyguard";
+	editorSubcategory = "EdSubCat_O_BH_PMG_S_VIP";
+	uniformClass = "U_C_Poloshirt_blue";
+	uniformList[] = {};
+	identityTypes[] = {"LanguageENG_F", "Head_NATO", "G_NATO_default"};
+	backpack = "";
+	weapons[] =
+	{
+		MAG_1(SMG),
+		MAG_1(PISTOL),
+		MAG_1(Throw),
+		MAG_1(Put)
+	};
+	respawnWeapons[] =
+	{
+		MAG_1(SMG),
+		MAG_1(PISTOL),
+		MAG_1(Throw),
+		MAG_1(Put)
+	};
+	magazines[] =
+	{
+		MAG_4(SMG_MAG),
+		MAG_2(PISTOL_MAG),
+		MAG_1(SMOKE)
+	};
+	respawnMagazines[] =
+	{
+		MAG_4(SMG_MAG),
+		MAG_2(PISTOL_MAG),
+		MAG_1(SMOKE)
+	};
+	linkedItems[] =
+	{
+		MAG_1(V_PlateCarrier1_blk),
+		MAG_1(G_Shades_Black),
+		MAG_1(ITEM_MAP),
+		MAG_1(ITEM_RADIO),
+		MAG_1(ITEM_COMPASS),
+		MAG_1(ITEM_WATCH)
+	};
+	respawnLinkedItems[] =
+	{
+		MAG_1(V_PlateCarrier1_blk),
+		MAG_1(G_Shades_Black),
+		MAG_1(ITEM_MAP),
+		MAG_1(ITEM_RADIO),
+		MAG_1(ITEM_COMPASS),
+		MAG_1(ITEM_WATCH)
+	};
+	items[] =
+	{
+		MAG_2(MEDKIT)
+	};
+	respawnItems[] =
+	{
+		MAG_2(MEDKIT)
+	};
+};
+
+class DOUBLES(PCLASSTYPE,VIP_Bodyguard_Close): DOUBLES(PCLASSTYPE,Soldier_Base)
+{
+	dlc = Q(PREFIX);
+	author = AUTHOR;
+	SCOPE_S
+	SCOPEC_S
+	displayName = "Bodyguard (Close Protection)";
+	editorSubcategory = "EdSubCat_O_BH_PMG_S_VIP";
+	uniformClass = "U_Rangemaster";
+	uniformList[] = {};
+	identityTypes[] = {"LanguageENG_F", "Head_NATO", "G_NATO_default"};
+	backpack = "";
+	weapons[] =
+	{
+		MAG_1(SMG_SPECOPS),
+		MAG_1(PISTOL),
+		MAG_1(Throw),
+		MAG_1(Put)
+	};
+	respawnWeapons[] =
+	{
+		MAG_1(SMG_SPECOPS),
+		MAG_1(PISTOL),
+		MAG_1(Throw),
+		MAG_1(Put)
+	};
+	magazines[] =
+	{
+		MAG_2(SMG_SPECOPS_MAG),
+		MAG_2(PISTOL_MAG)
+	};
+	respawnMagazines[] =
+	{
+		MAG_2(SMG_SPECOPS_MAG),
+		MAG_2(PISTOL_MAG)
+	};
+	linkedItems[] =
+	{
+		MAG_1(V_Rangemaster_belt),
+		MAG_1(G_Shades_Black),
+		MAG_1(ITEM_MAP),
+		MAG_1(ITEM_RADIO),
+		MAG_1(ITEM_COMPASS),
+		MAG_1(ITEM_WATCH)
+	};
+	respawnLinkedItems[] =
+	{
+		MAG_1(V_Rangemaster_belt),
+		MAG_1(G_Shades_Black),
+		MAG_1(ITEM_MAP),
+		MAG_1(ITEM_RADIO),
+		MAG_1(ITEM_COMPASS),
+		MAG_1(ITEM_WATCH)
+	};
+	items[] =
+	{
+		MAG_1(MEDKIT)
+	};
+	respawnItems[] =
+	{
+		MAG_1(MEDKIT)
+	};
+};
+
+class DOUBLES(PCLASSTYPE,VIP_Medic): DOUBLES(PCLASSTYPE,Soldier_Base)
+{
+	dlc = Q(PREFIX);
+	author = AUTHOR;
+	SCOPE_S
+	SCOPEC_S
+	displayName = "Protection Medic";
+	editorSubcategory = "EdSubCat_O_BH_PMG_S_VIP";
+	uniformClass = "U_C_Poloshirt_blue";
+	uniformList[] = {};
+	identityTypes[] = {"LanguageENG_F", "Head_NATO", "G_NATO_default"};
+	backpack = "";
+	icon = "iconManMedic";
+	picture = "pictureHeal";
+	role = "CombatLifeSaver";
+	attendant = 1;
+	weapons[] =
+	{
+		MAG_1(SMG),
+		MAG_1(PISTOL),
+		MAG_1(Throw),
+		MAG_1(Put)
+	};
+	respawnWeapons[] =
+	{
+		MAG_1(SMG),
+		MAG_1(PISTOL),
+		MAG_1(Throw),
+		MAG_1(Put)
+	};
+	magazines[] =
+	{
+		MAG_3(SMG_MAG),
+		MAG_2(PISTOL_MAG),
+		MAG_1(SMOKE)
+	};
+	respawnMagazines[] =
+	{
+		MAG_3(SMG_MAG),
+		MAG_2(PISTOL_MAG),
+		MAG_1(SMOKE)
+	};
+	linkedItems[] =
+	{
+		MAG_1(V_PlateCarrier1_blk),
+		MAG_1(ITEM_MAP),
+		MAG_1(ITEM_RADIO),
+		MAG_1(ITEM_COMPASS),
+		MAG_1(ITEM_WATCH)
+	};
+	respawnLinkedItems[] =
+	{
+		MAG_1(V_PlateCarrier1_blk),
+		MAG_1(ITEM_MAP),
+		MAG_1(ITEM_RADIO),
+		MAG_1(ITEM_COMPASS),
+		MAG_1(ITEM_WATCH)
+	};
+	items[] =
+	{
+		MAG_8(BANDAGE),
+		MAG_1(SPLINT),
+		MAG_2(MEDKIT)
+	};
+	respawnItems[] =
+	{
+		MAG_8(BANDAGE),
+		MAG_1(SPLINT),
+		MAG_2(MEDKIT)
+	};
+};
+
+class DOUBLES(PCLASSTYPE,VIP_Client): DOUBLES(PCLASSTYPE,Soldier_Base)
+{
+	dlc = Q(PREFIX);
+	author = AUTHOR;
+	SCOPE_S
+	SCOPEC_S
+	displayName = "Client (Unarmed)";
+	editorSubcategory = "EdSubCat_O_BH_PMG_S_VIP";
+	uniformClass = "U_NikosAgedBody";
+	uniformList[] = {};
+	identityTypes[] = {"LanguageENG_F", "Head_NATO", "G_NATO_default"};
+	backpack = "";
+	role = "Unarmed";
+	icon = "iconMan";
+	cost = 500000;
+	weapons[] =
+	{
+		MAG_1(Throw),
+		MAG_1(Put)
+	};
+	respawnWeapons[] =
+	{
+		MAG_1(Throw),
+		MAG_1(Put)
+	};
+	magazines[] = {};
+	respawnMagazines[] = {};
+	linkedItems[] =
+	{
+		MAG_1(ITEM_MAP),
+		MAG_1(ITEM_RADIO),
+		MAG_1(ITEM_COMPASS),
+		MAG_1(ITEM_WATCH)
+	};
+	respawnLinkedItems[] =
+	{
+		MAG_1(ITEM_MAP),
+		MAG_1(ITEM_RADIO),
+		MAG_1(ITEM_COMPASS),
+		MAG_1(ITEM_WATCH)
+	};
+	items[] = {};
+	respawnItems[] = {};
+};

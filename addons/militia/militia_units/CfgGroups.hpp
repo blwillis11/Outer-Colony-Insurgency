@@ -240,6 +240,113 @@ class CfgGroups
                         vehicle = "OCI_INDFOR_Militiaman_Scout";
                     };
                 };
+
+                class OCI_INDFOR_Militia_Sniper_Pair
+                {
+                    name = "[OCI] Militia Sniper Pair";
+                    side = 2;
+                    faction = "OCI_Militia_Fac";
+                    icon = "\A3\ui_f\data\map\markers\nato\n_recon.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 2;
+                        vehicle = "OCI_INDFOR_Militiaman_Sniper";
+                    };
+
+                    class Unit1
+                    {
+                        position[] = {5,-5,0};
+                        rank = "CORPORAL";
+                        side = 2;
+                        vehicle = "OCI_INDFOR_Militiaman_Spotter";
+                    };
+                };
+
+                class OCI_INDFOR_Militia_Bomb_Team
+                {
+                    name = "[OCI] Militia Bomb Team";
+                    side = 2;
+                    faction = "OCI_Militia_Fac";
+                    icon = "\A3\ui_f\data\map\markers\nato\n_inf.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 2;
+                        vehicle = "OCI_INDFOR_Militiaman_BombMaker";
+                    };
+
+                    class Unit1
+                    {
+                        position[] = {5,-5,0};
+                        rank = "CORPORAL";
+                        side = 2;
+                        vehicle = "OCI_INDFOR_Militiaman_SMG";
+                    };
+
+                    class Unit2
+                    {
+                        position[] = {-5,-5,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_INDFOR_Militiaman_Scout";
+                    };
+                };
+
+                class OCI_INDFOR_Militia_Cell
+                {
+                    name = "[OCI] Militia Cell";
+                    side = 2;
+                    faction = "OCI_Militia_Fac";
+                    icon = "\A3\ui_f\data\map\markers\nato\n_inf.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 2;
+                        vehicle = "OCI_INDFOR_Militiaman_CellLeader";
+                    };
+
+                    class Unit1
+                    {
+                        position[] = {5,-5,0};
+                        rank = "CORPORAL";
+                        side = 2;
+                        vehicle = "OCI_INDFOR_Militiaman_BombMaker";
+                    };
+
+                    class Unit2
+                    {
+                        position[] = {-5,-5,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_INDFOR_Militiaman_SMG";
+                    };
+
+                    class Unit3
+                    {
+                        position[] = {10,-10,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_INDFOR_Militiaman_SG";
+                    };
+
+                    class Unit4
+                    {
+                        position[] = {-10,-10,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_INDFOR_Militiaman_DMR";
+                    };
+                };
             };
 
             class Militia_Motorized
@@ -789,6 +896,113 @@ class CfgGroups
                         rank = "PRIVATE";
                         side = 0;
                         vehicle = "OCI_OPFOR_Militiaman_Scout";
+                    };
+                };
+
+                class OCI_OPFOR_Militia_Sniper_Pair
+                {
+                    name = "[OCI] Militia Sniper Pair";
+                    side = 0;
+                    faction = "OCI_Militia_OPFOR_Fac";
+                    icon = "\A3\ui_f\data\map\markers\nato\o_recon.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 0;
+                        vehicle = "OCI_OPFOR_Militiaman_Sniper";
+                    };
+
+                    class Unit1
+                    {
+                        position[] = {5,-5,0};
+                        rank = "CORPORAL";
+                        side = 0;
+                        vehicle = "OCI_OPFOR_Militiaman_Spotter";
+                    };
+                };
+
+                class OCI_OPFOR_Militia_Bomb_Team
+                {
+                    name = "[OCI] Militia Bomb Team";
+                    side = 0;
+                    faction = "OCI_Militia_OPFOR_Fac";
+                    icon = "\A3\ui_f\data\map\markers\nato\o_inf.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 0;
+                        vehicle = "OCI_OPFOR_Militiaman_BombMaker";
+                    };
+
+                    class Unit1
+                    {
+                        position[] = {5,-5,0};
+                        rank = "CORPORAL";
+                        side = 0;
+                        vehicle = "OCI_OPFOR_Militiaman_SMG";
+                    };
+
+                    class Unit2
+                    {
+                        position[] = {-5,-5,0};
+                        rank = "PRIVATE";
+                        side = 0;
+                        vehicle = "OCI_OPFOR_Militiaman_Scout";
+                    };
+                };
+
+                class OCI_OPFOR_Militia_Cell
+                {
+                    name = "[OCI] Militia Cell";
+                    side = 0;
+                    faction = "OCI_Militia_OPFOR_Fac";
+                    icon = "\A3\ui_f\data\map\markers\nato\o_inf.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 0;
+                        vehicle = "OCI_OPFOR_Militiaman_CellLeader";
+                    };
+
+                    class Unit1
+                    {
+                        position[] = {5,-5,0};
+                        rank = "CORPORAL";
+                        side = 0;
+                        vehicle = "OCI_OPFOR_Militiaman_BombMaker";
+                    };
+
+                    class Unit2
+                    {
+                        position[] = {-5,-5,0};
+                        rank = "PRIVATE";
+                        side = 0;
+                        vehicle = "OCI_OPFOR_Militiaman_SMG";
+                    };
+
+                    class Unit3
+                    {
+                        position[] = {10,-10,0};
+                        rank = "PRIVATE";
+                        side = 0;
+                        vehicle = "OCI_OPFOR_Militiaman_SG";
+                    };
+
+                    class Unit4
+                    {
+                        position[] = {-10,-10,0};
+                        rank = "PRIVATE";
+                        side = 0;
+                        vehicle = "OCI_OPFOR_Militiaman_DMR";
                     };
                 };
             };

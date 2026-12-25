@@ -11,29 +11,31 @@ The main insurrectionist force, the Outer Colony Liberation Front.
 [*]Four regional forces: [b]Woodland, Desert, Arctic and Tropic[/b], each with 31 soldier types and its own camouflage
 [*]12 ground vehicles in each region's camo: Bearcat IFV, APC, FSV and SHORAD, M700 Viper light tank, M705 Porcupine, MAP118 Alpaca artillery, covered MT13 truck and four Warthogs
 [*]Wren drones in every region's colors
-[*][b]ORCS[/b], the Orbital Recon Commando Shocktroops
-[*][b]Air Assault Corps[/b] raiders with their own groups
+[*][b]ORCS[/b], the Orbital Recon Commando Shocktroops, with breachers, marksmen and suppressed weapons
+[*][b]Air Assault Corps[/b] raiders with their own groups, and pathfinders who jump in first and mark landing zones
 [*]Shared OCI vehicles: Pelican, Falcons, Dragonfly, Mallard, Duckling, patrol boats, anti-air and missile systems, radars and static weapons
 [/list]
 
 [h2]Outer Colony Militia (Independent and OPFOR)[/h2]
 Colonists with whatever they could find.
 [list]
-[*]10 fighter types per side with randomized clothing and gear
+[*]14 fighter types per side with randomized clothing and gear, including a bomb maker, a sniper pair and a masked cell leader
 [*]Offroads, vans, a jeep, a quadbike and a mortar, in worn yellow, teal or primer brown picked at random
 [*]Green sun markings for the independent militia, red OCLF fist for OPFOR
 [/list]
 
 [h2]UNSC Peacekeepers (Independent)[/h2]
 [list]
-[*]14 soldier types, from checkpoint guards to medics and pilots
-[*]White and blue Warthogs, Stallion trucks and a transport Falcon
+[*]18 soldier types, from checkpoint guards to medics and pilots
+[*]Riot control team with shields and batons
+[*]White and blue Warthogs, Stallion trucks and a transport Falcon, plus a white patrol boat
 [*]Checkpoint teams, relief convoys, medical and air teams
 [/list]
 
 [h2]Blackhorse Paramilitary Group (Independent)[/h2]
 [list]
 [*]17 soldier types in M81 camo
+[*]VIP protection team in plain clothes, with a client to guard
 [*]MRAP, armed and unarmed LSV, M411 APC and two Falcons in black and M81 with the white horse head
 [*]Infantry, motorized, mechanized and air groups
 [/list]
@@ -41,6 +43,7 @@ Colonists with whatever they could find.
 [h2]23rd Marine Battalion (BLUFOR)[/h2]
 [list]
 [*]UNSC Marines with the battalion's own shoulder patch, in standard and ECH helmets
+[*]Recon, scout sniper and combat engineer teams
 [*]Warthogs, Stallion trucks, M411 APC and Falcons
 [*]Infantry, motorized, mechanized and air groups
 [/list]
@@ -49,6 +52,7 @@ Colonists with whatever they could find.
 [list]
 [*][b]Ready-made bases[/b] in Compositions > Empty > [OCI] Outer Colony Insurgency: a Peacekeeper checkpoint, militia camps for both sides and an OCLF outpost for each region
 [*][b]Militia intel items[/b]: a laptop, map, documents and radio that players can pick up, each with its own title and text in Eden, and usable as objectives
+[*][b]Militia roadside bombs[/b] hidden next to garbage, junk or tires, which players can find and defuse
 [*][b]Militia radio chatter[/b]: ten conversations in synthetic voices with subtitles, played by the radio item or a module
 [*][b]Modules[/b]: Pelican air assault, ORCS drop, OCLF squad drop and HEV drop
 [*][b]Flags and spray logos[/b] for dressing up a map

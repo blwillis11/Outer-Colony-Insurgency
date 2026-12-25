@@ -949,3 +949,72 @@ class DOUBLES(PFACTION,Soldier_UAV): DOUBLES(PFACTION,Soldier_Base_04)
 	role = "SpecialOperative";
 	uavHacker = 1;
 };
+
+//--- Breacher
+class DOUBLES(PFACTION,Soldier_Breacher): DOUBLES(PFACTION,Soldier_Base_04)
+{
+	dlc = Q(PREFIX);
+	author = AUTHOR;
+	SCOPE_S
+	SCOPEC_S
+	displayName = "Heavy Breacher";
+	icon = "iconManExplosive";
+	role = "Sapper";
+	armor = 2;
+	armorStructural = 5;
+	explosionShielding = 0.3;
+	engineer = 1;
+	canDeactivateMines = 1;
+	detectSkill = 38;
+	backpack = QUOTE(TRIPLES(BACKPACK,SUBCOMPONENT3,ENG));
+	weapons[] =
+	{
+		MAG_1(SHOTGUN),
+		MAG_1(PISTOL),
+		MAG_1(Throw),
+		MAG_1(Put)
+	};
+	respawnWeapons[] =
+	{
+		MAG_1(SHOTGUN),
+		MAG_1(PISTOL),
+		MAG_1(Throw),
+		MAG_1(Put)
+	};
+	magazines[] =
+	{
+		MAG_8(SHOTGUN_MAG),
+		MAG_2(PISTOL_MAG),
+		MAG_2(FRAG),
+		MAG_1(SMOKE),
+		MAG_2(LIGHT)
+	};
+	respawnMagazines[] =
+	{
+		MAG_8(SHOTGUN_MAG),
+		MAG_2(PISTOL_MAG),
+		MAG_2(FRAG),
+		MAG_1(SMOKE),
+		MAG_2(LIGHT)
+	};
+	linkedItems[] =
+	{
+		MAG_1(VEST_HEAVY),
+		MAG_1(HELMET),
+		MAG_1(ITEM_MAP),
+		MAG_1(ITEM_RADIO),
+		MAG_1(ITEM_COMPASS),
+		MAG_1(ITEM_WATCH),
+		MAG_1(ITEM_GPS)
+	};
+	respawnLinkedItems[] =
+	{
+		MAG_1(VEST_HEAVY),
+		MAG_1(HELMET),
+		MAG_1(ITEM_MAP),
+		MAG_1(ITEM_RADIO),
+		MAG_1(ITEM_COMPASS),
+		MAG_1(ITEM_WATCH),
+		MAG_1(ITEM_GPS)
+	};
+};

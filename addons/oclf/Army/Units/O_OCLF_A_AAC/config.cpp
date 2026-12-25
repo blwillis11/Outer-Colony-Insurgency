@@ -14,7 +14,11 @@ class CfgPatches
 			Q(DOUBLES(PFACTION,Soldier_Air_Assault_JTAC)),
 			Q(DOUBLES(PFACTION,Soldier_Air_Assault_TL)),
 			Q(DOUBLES(PFACTION,Soldier_Air_Assault_CLS)),
-			Q(DOUBLES(PFACTION,Soldier_Air_Assault_M))
+			Q(DOUBLES(PFACTION,Soldier_Air_Assault_M)),
+			Q(DOUBLES(PFACTION,Soldier_Air_Assault_PF)),
+			Q(DOUBLES(PFACTION,Soldier_Air_Assault_PF_TL)),
+			Q(DOUBLES(PFACTION,Soldier_Air_Assault_PF_M)),
+			Q(DOUBLES(PFACTION,Soldier_Air_Assault_PF_CLS))
 		};
 
 		// Used for forcing load order

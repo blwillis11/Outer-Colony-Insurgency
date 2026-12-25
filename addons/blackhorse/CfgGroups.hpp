@@ -375,6 +375,109 @@ class CfgGroups
                 };
             };
 
+            class Blackhorse_VIP
+            {
+                name = "Blackhorse VIP Protection";
+
+                class OCI_Blackhorse_VIP_Team
+                {
+                    name = "[OCI] VIP Protection Team with Client";
+                    side = 2;
+                    faction = "OCI_Blackhorse";
+                    icon = "\A3\ui_f\data\map\markers\nato\n_inf.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_VIP_Lead";
+                    };
+
+                    class Unit1
+                    {
+                        position[] = {0,-3,0};
+                        rank = "CORPORAL";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_VIP_Client";
+                    };
+
+                    class Unit2
+                    {
+                        position[] = {2,-3,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_VIP_Bodyguard_Close";
+                    };
+
+                    class Unit3
+                    {
+                        position[] = {-2,-3,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_VIP_Bodyguard_Close";
+                    };
+
+                    class Unit4
+                    {
+                        position[] = {4,-6,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_VIP_Bodyguard";
+                    };
+
+                    class Unit5
+                    {
+                        position[] = {-4,-6,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_VIP_Medic";
+                    };
+                };
+
+                class OCI_Blackhorse_Bodyguards
+                {
+                    name = "[OCI] Bodyguard Team";
+                    side = 2;
+                    faction = "OCI_Blackhorse";
+                    icon = "\A3\ui_f\data\map\markers\nato\n_inf.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_VIP_Lead";
+                    };
+
+                    class Unit1
+                    {
+                        position[] = {5,-5,0};
+                        rank = "CORPORAL";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_VIP_Bodyguard";
+                    };
+
+                    class Unit2
+                    {
+                        position[] = {-5,-5,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_VIP_Bodyguard";
+                    };
+
+                    class Unit3
+                    {
+                        position[] = {10,-10,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_VIP_Medic";
+                    };
+                };
+            };
+
             class Blackhorse_Motorized
             {
                 name = "Blackhorse Motorized";

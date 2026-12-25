@@ -188,7 +188,7 @@ class AirAssaultInfantry
 
     class DOUBLES(FACTION,AAC_Pathfinders)
     {
-        name = "Raider Pathfinder Team";
+        name = "Pathfinder Team";
 
         side = SIDE_ID;
         faction = QUOTE(FACTION);
@@ -198,28 +198,28 @@ class AirAssaultInfantry
         class Unit0
         {
             side = SIDE_ID;
-            vehicle = QUOTE(DOUBLES(FACTION,Soldier_Air_Assault_TL));
+            vehicle = QUOTE(DOUBLES(FACTION,Soldier_Air_Assault_PF_TL));
             rank = "SERGEANT";
             position[] = {0,0,0};
         };
         class Unit1
         {
             side = SIDE_ID;
-            vehicle = QUOTE(DOUBLES(FACTION,Soldier_Air_Assault_JTAC));
+            vehicle = QUOTE(DOUBLES(FACTION,Soldier_Air_Assault_PF));
             rank = "CORPORAL";
             position[] = {5,-5,0};
         };
         class Unit2
         {
             side = SIDE_ID;
-            vehicle = QUOTE(DOUBLES(FACTION,Soldier_Air_Assault_M));
+            vehicle = QUOTE(DOUBLES(FACTION,Soldier_Air_Assault_PF_M));
             rank = "PRIVATE";
             position[] = {-5,-5,0};
         };
         class Unit3
         {
             side = SIDE_ID;
-            vehicle = QUOTE(DOUBLES(FACTION,Soldier_Air_Assault_CLS));
+            vehicle = QUOTE(DOUBLES(FACTION,Soldier_Air_Assault_PF_CLS));
             rank = "PRIVATE";
             position[] = {10,-10,0};
         };

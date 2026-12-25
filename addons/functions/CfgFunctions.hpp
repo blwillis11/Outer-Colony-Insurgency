@@ -28,5 +28,18 @@ class CfgFunctions{
             file = "z\OCI\addons\functions\randomizer";
             class RandomizeGear { };
         };
+        class Gear
+        {
+            file = "z\OCI\addons\functions\gear";
+            class gearPreInit {};
+            class addSuppressor {};
+            class batonInit {};
+            class batonStrike {};
+            class batonHit {};
+            class pathfinderInit {};
+            class markLandingZone {};
+            class landingZoneMarker {};
+            class roadsideBomb {};
+        };
     };
 };

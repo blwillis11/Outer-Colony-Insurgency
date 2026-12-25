@@ -132,3 +132,143 @@ class DOUBLES(PFACTION,Soldier_Air_Assault_M): DOUBLES(PFACTION,Soldier_Air_Assa
         QUOTE(BINO)
 	};
 };
+
+//--- Pathfinders: jump in first with a parachute and mark landing zones, see addons\functions\gear
+class DOUBLES(PFACTION,Soldier_Air_Assault_PF): DOUBLES(PFACTION,Soldier_Air_Assault)
+{
+	dlc = Q(PREFIX);
+	author = AUTHOR;
+	SCOPE_S
+	SCOPEC_S
+	displayName = "Pathfinder";
+	backpack = "B_Parachute";
+	magazines[] =
+	{
+		MAG_5(RIFLE_SPECOPS_MAG),
+		MAG_1(SMOKE),
+		MAG_2(SMOKE_GREEN),
+		MAG_1(SMOKE_ORANGE),
+		MAG_2(IR),
+		MAG_2(LIGHT)
+	};
+	respawnMagazines[] =
+	{
+		MAG_5(RIFLE_SPECOPS_MAG),
+		MAG_1(SMOKE),
+		MAG_2(SMOKE_GREEN),
+		MAG_1(SMOKE_ORANGE),
+		MAG_2(IR),
+		MAG_2(LIGHT)
+	};
+};
+class DOUBLES(PFACTION,Soldier_Air_Assault_PF_TL): DOUBLES(PFACTION,Soldier_Air_Assault_PF)
+{
+	dlc = Q(PREFIX);
+	author = AUTHOR;
+	SCOPE_S
+	SCOPEC_S
+	displayName = "Pathfinder Team Leader";
+	icon = "iconManLeader";
+	cost = 250000;
+	magazines[] =
+	{
+		MAG_4(RIFLE_SPECOPS_MAG),
+		MAG_1(SMOKE),
+		MAG_1(SMOKE_BLUE),
+		MAG_1(SMOKE_RED),
+		MAG_2(SMOKE_GREEN),
+		MAG_1(SMOKE_ORANGE),
+		MAG_2(IR),
+		MAG_2(LIGHT)
+	};
+	respawnMagazines[] =
+	{
+		MAG_4(RIFLE_SPECOPS_MAG),
+		MAG_1(SMOKE),
+		MAG_1(SMOKE_BLUE),
+		MAG_1(SMOKE_RED),
+		MAG_2(SMOKE_GREEN),
+		MAG_1(SMOKE_ORANGE),
+		MAG_2(IR),
+		MAG_2(LIGHT)
+	};
+};
+class DOUBLES(PFACTION,Soldier_Air_Assault_PF_M): DOUBLES(PFACTION,Soldier_Air_Assault_PF)
+{
+	dlc = Q(PREFIX);
+	author = AUTHOR;
+	SCOPE_S
+	SCOPEC_S
+	displayName = "Pathfinder Marksman";
+	role = "Marksman";
+	weapons[] =
+	{
+		MAG_1(MARKSMAN_SPECOPS),
+		MAG_1(Throw),
+		MAG_1(Put),
+		MAG_1(BINO)
+	};
+	respawnWeapons[] =
+	{
+		MAG_1(MARKSMAN_SPECOPS),
+		MAG_1(Throw),
+		MAG_1(Put),
+		MAG_1(BINO)
+	};
+	magazines[] =
+	{
+		MAG_3(MARKSMAN_SPECOPS_MAG),
+		MAG_2(SMOKE_GREEN),
+		MAG_1(SMOKE_ORANGE),
+		MAG_2(IR),
+		MAG_2(LIGHT)
+	};
+	respawnMagazines[] =
+	{
+		MAG_3(MARKSMAN_SPECOPS_MAG),
+		MAG_2(SMOKE_GREEN),
+		MAG_1(SMOKE_ORANGE),
+		MAG_2(IR),
+		MAG_2(LIGHT)
+	};
+};
+class DOUBLES(PFACTION,Soldier_Air_Assault_PF_CLS): DOUBLES(PFACTION,Soldier_Air_Assault_PF)
+{
+	dlc = Q(PREFIX);
+	author = AUTHOR;
+	SCOPE_S
+	SCOPEC_S
+	displayName = "Pathfinder (CLS)";
+	icon = "iconManMedic";
+	picture = "pictureHeal";
+	role = "CombatLifeSaver";
+	attendant = 1;
+	magazines[] =
+	{
+		MAG_4(RIFLE_SPECOPS_MAG),
+		MAG_1(SMOKE),
+		MAG_2(SMOKE_GREEN),
+		MAG_1(SMOKE_ORANGE),
+		MAG_2(IR),
+		MAG_2(LIGHT)
+	};
+	respawnMagazines[] =
+	{
+		MAG_4(RIFLE_SPECOPS_MAG),
+		MAG_1(SMOKE),
+		MAG_2(SMOKE_GREEN),
+		MAG_1(SMOKE_ORANGE),
+		MAG_2(IR),
+		MAG_2(LIGHT)
+	};
+	items[] =
+	{
+		MAG_8(BANDAGE),
+		MAG_2(MEDKIT)
+	};
+	respawnItems[] =
+	{
+		MAG_8(BANDAGE),
+		MAG_2(MEDKIT)
+	};
+};

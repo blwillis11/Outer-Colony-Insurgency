@@ -81,4 +81,23 @@ class CfgWeapons {
 			Q(\z\OCI\addons\peacekeepers\data\vest\medic\vest_M43_DecalSheet_CA.paa)
 		};
 	};
+
+	// Operation TREBUCHET's M6G with riot shield, in white and with the UNSC emblem
+	class OPTRE_M6G_Riot_Shield_Snow;
+	class OCI_M6G_Riot_Shield_PK: OPTRE_M6G_Riot_Shield_Snow
+	{
+		author=AUTHOR;
+		scope=1;
+		scopeArsenal=1;
+		baseWeapon="OPTRE_M6G_Riot_Shield_Snow";
+		displayName="[OCI] M6G and Riot Shield (Peacekeepers)";
+		class LinkedItems
+		{
+			class LinkedItemsUnder
+			{
+				slot="UnderBarrelSlot";
+				item="OPTRE_Riot_Shield_Icon_UNSC";
+			};
+		};
+	};
 };

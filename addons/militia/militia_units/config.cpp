@@ -24,7 +24,15 @@ class CfgPatches
             "OCI_OPFOR_Militiaman_MG",
             "OCI_OPFOR_Militiaman_AT",
             "OCI_OPFOR_Militiaman_Engineer",
-            "OCI_OPFOR_Militiaman_Scout"
+            "OCI_OPFOR_Militiaman_Scout",
+            "OCI_INDFOR_Militiaman_BombMaker",
+            "OCI_INDFOR_Militiaman_Sniper",
+            "OCI_INDFOR_Militiaman_Spotter",
+            "OCI_INDFOR_Militiaman_CellLeader",
+            "OCI_OPFOR_Militiaman_BombMaker",
+            "OCI_OPFOR_Militiaman_Sniper",
+            "OCI_OPFOR_Militiaman_Spotter",
+            "OCI_OPFOR_Militiaman_CellLeader"
         };
         requiredAddons[] =
         {
@@ -104,6 +112,25 @@ class CfgVehicles
             class _xx_OCI_1Rnd_50x137_HE
             {
                 magazine = "OCI_1Rnd_50x137_HE";
+                count = 1;
+            };
+        };
+        class TransportItems {};
+        class TransportWeapons {};
+    };
+    class OCI_Militia_Backpack_BombMaker: B_FieldPack_khk
+    {
+        scope = 1;
+        class TransportMagazines
+        {
+            class _xx_IEDUrbanSmall_Remote_Mag
+            {
+                magazine = "IEDUrbanSmall_Remote_Mag";
+                count = 2;
+            };
+            class _xx_IEDLandSmall_Remote_Mag
+            {
+                magazine = "IEDLandSmall_Remote_Mag";
                 count = 1;
             };
         };
@@ -558,6 +585,103 @@ class CfgVehicles
 			postInit="[(_this select 0),1, 1, 1, 1, nil] call OCI_fnc_RandomizeGear";
 		};
     };
+    class OCI_INDFOR_Militiaman_BombMaker: OCI_INDFOR_Militiaman_Engineer
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Militiaman (Bomb Maker)";
+        icon = "iconManExplosive";
+        backpack = "OCI_Militia_Backpack_BombMaker";
+        weapons[] = {"OCI_M6J","Throw","Put"};
+        respawnWeapons[] = {"OCI_M6J","Throw","Put"};
+        magazines[] = {"OCI_36Rnd_127x30_SAP_Mag","OCI_36Rnd_127x30_SAP_Mag","TCP_M21_Smoke"};
+        respawnMagazines[] = {"OCI_36Rnd_127x30_SAP_Mag","OCI_36Rnd_127x30_SAP_Mag","TCP_M21_Smoke"};
+        linkedItems[] = {"V_LegStrapBag_black_F","H_Watchcap_blk","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_LegStrapBag_black_F","H_Watchcap_blk","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        items[] = {"ACE_Cellphone","ACE_Clacker","ACE_packingBandage","ACE_packingBandage","ACE_packingBandage","FirstAidKit"};
+        respawnItems[] = {"ACE_Cellphone","ACE_Clacker","ACE_packingBandage","ACE_packingBandage","ACE_packingBandage","FirstAidKit"};
+        headgearList[] = {
+            "None",0.3,
+            "H_Watchcap_blk",0.5,
+            "H_Cap_oli",0.3
+        };
+        facewearList[] = {
+            "G_Bandanna_blk",0.5,
+            "G_Shades_Black",0.3,
+            "None",0.3
+        };
+        class EventHandlers: EventHandlers
+        {
+            postInit = "[(_this select 0),1,1,1,1,nil] call OCI_fnc_RandomizeGear";
+        };
+    };
+    class OCI_INDFOR_Militiaman_Sniper: OCI_INDFOR_Militia_UnitBase
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Militiaman (Sniper)";
+        role = "Marksman";
+        camouflage = 0.6;
+        uniformClass = "U_I_GhillieSuit";
+        weapons[] = {"OCI_SRS99","OCI_M6C","Throw","Put"};
+        respawnWeapons[] = {"OCI_SRS99","OCI_M6C","Throw","Put"};
+        magazines[] = {"OCI_4Rnd_127x99_Mag_APFSDS","OCI_4Rnd_127x99_Mag_APFSDS","OCI_4Rnd_127x99_Mag_APFSDS","OCI_4Rnd_127x99_Mag_APFSDS","OCI_12Rnd_127x30_SAP_Mag","OCI_12Rnd_127x30_SAP_Mag","TCP_M21_Smoke"};
+        respawnMagazines[] = {"OCI_4Rnd_127x99_Mag_APFSDS","OCI_4Rnd_127x99_Mag_APFSDS","OCI_4Rnd_127x99_Mag_APFSDS","OCI_4Rnd_127x99_Mag_APFSDS","OCI_12Rnd_127x30_SAP_Mag","OCI_12Rnd_127x30_SAP_Mag","TCP_M21_Smoke"};
+        linkedItems[] = {"V_Chestrig_oli","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_oli","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+    };
+    class OCI_INDFOR_Militiaman_Spotter: OCI_INDFOR_Militia_UnitBase
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Militiaman (Spotter)";
+        role = "Marksman";
+        camouflage = 0.6;
+        uniformClass = "U_I_GhillieSuit";
+        weapons[] = {"OCI_BR45_TCP_optic_M11VERO","OCI_M6C","Rangefinder","Throw","Put"};
+        respawnWeapons[] = {"OCI_BR45_TCP_optic_M11VERO","OCI_M6C","Rangefinder","Throw","Put"};
+        magazines[] = {"OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_12Rnd_127x30_SAP_Mag","OCI_12Rnd_127x30_SAP_Mag","TCP_M21_Smoke","TCP_M21_Smoke"};
+        respawnMagazines[] = {"OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_12Rnd_127x30_SAP_Mag","OCI_12Rnd_127x30_SAP_Mag","TCP_M21_Smoke","TCP_M21_Smoke"};
+        linkedItems[] = {"V_Chestrig_oli","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_oli","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+    };
+    class OCI_INDFOR_Militiaman_CellLeader: OCI_INDFOR_Militiaman_Leader
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Militiaman (Masked Cell Leader)";
+        cost = 250000;
+        weapons[] = {"OCI_MA37K_TCP_optic_M11VERO","OCI_M6C","Binocular","Throw","Put"};
+        respawnWeapons[] = {"OCI_MA37K_TCP_optic_M11VERO","OCI_M6C","Binocular","Throw","Put"};
+        magazines[] = {"OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_12Rnd_127x30_SAP_Mag","OCI_12Rnd_127x30_SAP_Mag","TCP_M21_Smoke","TCP_M21_Smoke"};
+        respawnMagazines[] = {"OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_12Rnd_127x30_SAP_Mag","OCI_12Rnd_127x30_SAP_Mag","TCP_M21_Smoke","TCP_M21_Smoke"};
+        linkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        headgearList[] = {
+            "None",0.3,
+            "H_Watchcap_blk",0.5,
+            "H_Cap_blk_headset",0.3,
+            "H_Bandanna_gry",0.3
+        };
+        facewearList[] = {
+            "G_Balaclava_blk",0.6,
+            "G_Balaclava_oli",0.3,
+            "G_Balaclava_lowprofile",0.3
+        };
+        uniformList[] = {
+            "OPTRE_Ins_ER_rolled_surplus_black",0.5,
+            "OPTRE_Ins_ER_jacket_surplus_brown",0.3,
+            "OPTRE_Ins_ER_uniform_GGgrey",0.3
+        };
+        vestList[] = {
+            "V_Chestrig_blk",0.5,
+            "V_TacVest_blk",0.5
+        };
+        class EventHandlers: EventHandlers
+        {
+            postInit = "[(_this select 0),1,1,1,1,nil] call OCI_fnc_RandomizeGear";
+        };
+    };
 	class I_Soldier_F;
     class OCI_OPFOR_Militia_UnitBase: I_Soldier_F
     {
@@ -986,6 +1110,101 @@ class CfgVehicles
 			postInit="[(_this select 0),1, 1, 1, 1, nil] call OCI_fnc_RandomizeGear";
 		};
     };
+    class OCI_OPFOR_Militiaman_BombMaker: OCI_OPFOR_Militiaman_Engineer
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Militiaman (Bomb Maker)";
+        icon = "iconManExplosive";
+        backpack = "OCI_Militia_Backpack_BombMaker";
+        weapons[] = {"OCI_M6J","Throw","Put"};
+        respawnWeapons[] = {"OCI_M6J","Throw","Put"};
+        magazines[] = {"OCI_36Rnd_127x30_SAP_Mag","OCI_36Rnd_127x30_SAP_Mag","TCP_M21_Smoke"};
+        respawnMagazines[] = {"OCI_36Rnd_127x30_SAP_Mag","OCI_36Rnd_127x30_SAP_Mag","TCP_M21_Smoke"};
+        linkedItems[] = {"V_LegStrapBag_black_F","H_Watchcap_blk","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_LegStrapBag_black_F","H_Watchcap_blk","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        items[] = {"ACE_Cellphone","ACE_Clacker","ACE_packingBandage","ACE_packingBandage","ACE_packingBandage","FirstAidKit"};
+        respawnItems[] = {"ACE_Cellphone","ACE_Clacker","ACE_packingBandage","ACE_packingBandage","ACE_packingBandage","FirstAidKit"};
+        headgearList[] = {
+            "None",0.3,
+            "H_Watchcap_blk",0.5,
+            "H_Cap_oli",0.3
+        };
+        facewearList[] = {
+            "G_Bandanna_blk",0.5,
+            "G_Shades_Black",0.3,
+            "None",0.3
+        };
+        class EventHandlers: EventHandlers
+        {
+            postInit = "[(_this select 0),1,1,1,1,nil] call OCI_fnc_RandomizeGear";
+        };
+    };
+    class OCI_OPFOR_Militiaman_Sniper: OCI_OPFOR_Militia_UnitBase
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Militiaman (Sniper)";
+        role = "Marksman";
+        camouflage = 0.6;
+        uniformClass = "U_O_GhillieSuit";
+        weapons[] = {"OCI_SRS99","OCI_M6C","Throw","Put"};
+        respawnWeapons[] = {"OCI_SRS99","OCI_M6C","Throw","Put"};
+        magazines[] = {"OCI_4Rnd_127x99_Mag_APFSDS","OCI_4Rnd_127x99_Mag_APFSDS","OCI_4Rnd_127x99_Mag_APFSDS","OCI_4Rnd_127x99_Mag_APFSDS","OCI_12Rnd_127x30_SAP_Mag","OCI_12Rnd_127x30_SAP_Mag","TCP_M21_Smoke"};
+        respawnMagazines[] = {"OCI_4Rnd_127x99_Mag_APFSDS","OCI_4Rnd_127x99_Mag_APFSDS","OCI_4Rnd_127x99_Mag_APFSDS","OCI_4Rnd_127x99_Mag_APFSDS","OCI_12Rnd_127x30_SAP_Mag","OCI_12Rnd_127x30_SAP_Mag","TCP_M21_Smoke"};
+        linkedItems[] = {"V_Chestrig_oli","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_oli","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+    };
+    class OCI_OPFOR_Militiaman_Spotter: OCI_OPFOR_Militia_UnitBase
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Militiaman (Spotter)";
+        role = "Marksman";
+        camouflage = 0.6;
+        uniformClass = "U_O_GhillieSuit";
+        weapons[] = {"OCI_BR45_TCP_optic_M11VERO","OCI_M6C","Rangefinder","Throw","Put"};
+        respawnWeapons[] = {"OCI_BR45_TCP_optic_M11VERO","OCI_M6C","Rangefinder","Throw","Put"};
+        magazines[] = {"OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_12Rnd_127x30_SAP_Mag","OCI_12Rnd_127x30_SAP_Mag","TCP_M21_Smoke","TCP_M21_Smoke"};
+        respawnMagazines[] = {"OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_12Rnd_127x30_SAP_Mag","OCI_12Rnd_127x30_SAP_Mag","TCP_M21_Smoke","TCP_M21_Smoke"};
+        linkedItems[] = {"V_Chestrig_oli","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_oli","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+    };
+    class OCI_OPFOR_Militiaman_CellLeader: OCI_OPFOR_Militiaman_Leader
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Militiaman (Masked Cell Leader)";
+        cost = 250000;
+        weapons[] = {"OCI_MA37K_TCP_optic_M11VERO","OCI_M6C","Binocular","Throw","Put"};
+        respawnWeapons[] = {"OCI_MA37K_TCP_optic_M11VERO","OCI_M6C","Binocular","Throw","Put"};
+        magazines[] = {"OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_12Rnd_127x30_SAP_Mag","OCI_12Rnd_127x30_SAP_Mag","TCP_M21_Smoke","TCP_M21_Smoke"};
+        respawnMagazines[] = {"OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_12Rnd_127x30_SAP_Mag","OCI_12Rnd_127x30_SAP_Mag","TCP_M21_Smoke","TCP_M21_Smoke"};
+        linkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Chestrig_blk","H_Watchcap_blk","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        headgearList[] = {
+            "None",0.3,
+            "H_Watchcap_blk",0.5,
+            "H_Cap_blk_headset",0.3,
+            "H_Bandanna_gry",0.3
+        };
+        facewearList[] = {
+            "G_Balaclava_blk",0.6,
+            "G_Balaclava_oli",0.3,
+            "G_Balaclava_lowprofile",0.3
+        };
+        uniformList[] = {
+            "OPTRE_Ins_ER_rolled_surplus_black",0.5,
+            "OPTRE_Ins_ER_jacket_surplus_brown",0.3,
+            "OPTRE_Ins_ER_uniform_GGgrey",0.3
+        };
+        vestList[] = {
+            "V_Chestrig_blk",0.5,
+            "V_TacVest_blk",0.5
+        };
+        class EventHandlers: EventHandlers
+        {
+            postInit = "[(_this select 0),1,1,1,1,nil] call OCI_fnc_RandomizeGear";
+        };
+    };
 };
-
-#include "CfgGroups.hpp"

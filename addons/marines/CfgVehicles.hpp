@@ -105,6 +105,154 @@ class CfgVehicles {
         class TransportWeapons {};
     };
 
+    class OCI_Marine_Backpack_ReconMed: TCP_B_M43_Medium_Rucksack_Brown
+    {
+        scope = 1;
+        class TransportMagazines {};
+        class TransportItems
+        {
+            class _xx_ACE_packingBandage
+            {
+                name = "ACE_packingBandage";
+                count = 15;
+            };
+            class _xx_ACE_elasticBandage
+            {
+                name = "ACE_elasticBandage";
+                count = 15;
+            };
+            class _xx_ACE_tourniquet
+            {
+                name = "ACE_tourniquet";
+                count = 4;
+            };
+            class _xx_ACE_splint
+            {
+                name = "ACE_splint";
+                count = 2;
+            };
+            class _xx_ACE_morphine
+            {
+                name = "ACE_morphine";
+                count = 5;
+            };
+            class _xx_ACE_epinephrine
+            {
+                name = "ACE_epinephrine";
+                count = 5;
+            };
+            class _xx_ACE_bloodIV_500
+            {
+                name = "ACE_bloodIV_500";
+                count = 4;
+            };
+            class _xx_Medikit
+            {
+                name = "Medikit";
+                count = 1;
+            };
+        };
+        class TransportWeapons {};
+    };
+    class OCI_Marine_Backpack_Engineer: TCP_B_M43_Medium_Rucksack_Brown
+    {
+        scope = 1;
+        class TransportMagazines
+        {
+            class _xx_DemoCharge_Remote_Mag
+            {
+                magazine = "DemoCharge_Remote_Mag";
+                count = 2;
+            };
+        };
+        class TransportItems
+        {
+            class _xx_ToolKit
+            {
+                name = "ToolKit";
+                count = 1;
+            };
+            class _xx_MineDetector
+            {
+                name = "MineDetector";
+                count = 1;
+            };
+            class _xx_ACE_Clacker
+            {
+                name = "ACE_Clacker";
+                count = 1;
+            };
+            class _xx_ACE_DefusalKit
+            {
+                name = "ACE_DefusalKit";
+                count = 1;
+            };
+        };
+        class TransportWeapons {};
+    };
+    class OCI_Marine_Backpack_Breacher: TCP_B_M43_Medium_Rucksack_Brown
+    {
+        scope = 1;
+        class TransportMagazines
+        {
+            class _xx_DemoCharge_Remote_Mag
+            {
+                magazine = "DemoCharge_Remote_Mag";
+                count = 4;
+            };
+        };
+        class TransportItems
+        {
+            class _xx_ACE_Clacker
+            {
+                name = "ACE_Clacker";
+                count = 1;
+            };
+            class _xx_ACE_DefusalKit
+            {
+                name = "ACE_DefusalKit";
+                count = 1;
+            };
+        };
+        class TransportWeapons {};
+    };
+    class OCI_Marine_Backpack_Mines: TCP_B_M43_Medium_Rucksack_Brown
+    {
+        scope = 1;
+        class TransportMagazines
+        {
+            class _xx_ATMine_Range_Mag
+            {
+                magazine = "ATMine_Range_Mag";
+                count = 1;
+            };
+            class _xx_APERSBoundingMine_Range_Mag
+            {
+                magazine = "APERSBoundingMine_Range_Mag";
+                count = 2;
+            };
+            class _xx_SLAMDirectionalMine_Wire_Mag
+            {
+                magazine = "SLAMDirectionalMine_Wire_Mag";
+                count = 1;
+            };
+        };
+        class TransportItems
+        {
+            class _xx_MineDetector
+            {
+                name = "MineDetector";
+                count = 1;
+            };
+            class _xx_ACE_DefusalKit
+            {
+                name = "ACE_DefusalKit";
+                count = 1;
+            };
+        };
+        class TransportWeapons {};
+    };
+
     class B_Soldier_base_F;
     class OCI_10MEBBase: B_Soldier_base_F
     {
@@ -619,6 +767,194 @@ class CfgVehicles {
         magazines[] = {"OCI_4Rnd_127x99_Mag_APFSDS","OCI_4Rnd_127x99_Mag_APFSDS","Chemlight_green","Chemlight_green","HandGrenade","HandGrenade","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag"};
         respawnMagazines[] = {"OCI_4Rnd_127x99_Mag_APFSDS","OCI_4Rnd_127x99_Mag_APFSDS","Chemlight_green","Chemlight_green","HandGrenade","HandGrenade","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag"};
 
+        items[] = {"ACE_EarPlugs","FirstAidKit"};
+        respawnItems[] = {"ACE_EarPlugs","FirstAidKit"};
+    };
+
+    // Recon and scout snipers get suppressors, see addons\functions\CfgEventHandlers.hpp
+    class OCI_Marine_Recon_Base: OCI_10MEBBase
+    {
+        editorSubcategory = "OCI_Recon_EdSubCat";
+        camouflage = 0.8;
+        detectSkill = 18;
+        facewear = "";
+        attendant = 0;
+        engineer = 0;
+        canDeactivateMines = 0;
+        backpack = "";
+    };
+    class OCI_Marine_Recon_Lead: OCI_Marine_Recon_Base
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Recon Marine Team Leader";
+        icon = "iconManLeader";
+        cost = 250000;
+        weapons[] = {"OCI_BR45_TCP_optic_M11VERO","OPTRE_M6G_SF","OPTRE_Smartfinder","Throw","Put"};
+        respawnWeapons[] = {"OCI_BR45_TCP_optic_M11VERO","OPTRE_M6G_SF","OPTRE_Smartfinder","Throw","Put"};
+        magazines[] = {"OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","B_IR_Grenade","TCP_M21_Smoke","TCP_M21_SmokeGreen","HandGrenade","Chemlight_green","Chemlight_green"};
+        respawnMagazines[] = {"OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","B_IR_Grenade","TCP_M21_Smoke","TCP_M21_SmokeGreen","HandGrenade","Chemlight_green","Chemlight_green"};
+        linkedItems[] = {"OCI_CEArmourNSV2","OCI_CEBoonie","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"OCI_CEArmourNSV2","OCI_CEBoonie","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        items[] = {"ACE_EarPlugs","ACE_packingBandage","ACE_packingBandage","ACE_packingBandage","ACE_packingBandage"};
+        respawnItems[] = {"ACE_EarPlugs","ACE_packingBandage","ACE_packingBandage","ACE_packingBandage","ACE_packingBandage"};
+    };
+    class OCI_Marine_Recon_Marine: OCI_Marine_Recon_Base
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Recon Marine";
+        weapons[] = {"OCI_MA37K_TCP_optic_M11VERO","OPTRE_M6G_SF","OPTRE_Binoculars","Throw","Put"};
+        respawnWeapons[] = {"OCI_MA37K_TCP_optic_M11VERO","OPTRE_M6G_SF","OPTRE_Binoculars","Throw","Put"};
+        magazines[] = {"OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","TCP_M21_Smoke","TCP_M21_SmokeGreen","HandGrenade","Chemlight_green","Chemlight_green"};
+        respawnMagazines[] = {"OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","TCP_M21_Smoke","TCP_M21_SmokeGreen","HandGrenade","Chemlight_green","Chemlight_green"};
+        linkedItems[] = {"OCI_CEArmourNSV2","OCI_CEBoonie","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"OCI_CEArmourNSV2","OCI_CEBoonie","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        items[] = {"ACE_EarPlugs","ACE_packingBandage","ACE_packingBandage","ACE_packingBandage","ACE_packingBandage"};
+        respawnItems[] = {"ACE_EarPlugs","ACE_packingBandage","ACE_packingBandage","ACE_packingBandage","ACE_packingBandage"};
+    };
+    class OCI_Marine_Recon_Corpsman: OCI_Marine_Recon_Base
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Recon Corpsman";
+        icon = "iconManMedic";
+        picture = "pictureHeal";
+        role = "CombatLifeSaver";
+        attendant = 1;
+        backpack = "OCI_Marine_Backpack_ReconMed";
+        weapons[] = {"OCI_M7_SMG","OPTRE_M6G_SF","Throw","Put"};
+        respawnWeapons[] = {"OCI_M7_SMG","OPTRE_M6G_SF","Throw","Put"};
+        magazines[] = {"OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","TCP_M21_Smoke","TCP_M21_SmokeGreen","HandGrenade","Chemlight_green","Chemlight_green"};
+        respawnMagazines[] = {"OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","TCP_M21_Smoke","TCP_M21_SmokeGreen","HandGrenade","Chemlight_green","Chemlight_green"};
+        linkedItems[] = {"OCI_CEArmourNSV2","OCI_CEBoonie","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"OCI_CEArmourNSV2","OCI_CEBoonie","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        items[] = {"ACE_EarPlugs"};
+        respawnItems[] = {"ACE_EarPlugs"};
+    };
+    class OCI_Marine_Scout_Sniper: OCI_Marine_Recon_Base
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Marine Scout Sniper";
+        role = "Marksman";
+        camouflage = 0.4;
+        uniformClass = "U_B_GhillieSuit";
+        weapons[] = {"OCI_SRS99","OPTRE_M6G_SF","Throw","Put"};
+        respawnWeapons[] = {"OCI_SRS99","OPTRE_M6G_SF","Throw","Put"};
+        magazines[] = {"OCI_4Rnd_127x99_Mag_APFSDS","OCI_4Rnd_127x99_Mag_APFSDS","OCI_4Rnd_127x99_Mag_APFSDS","OCI_4Rnd_127x99_Mag_APFSDS","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","TCP_M21_Smoke","HandGrenade"};
+        respawnMagazines[] = {"OCI_4Rnd_127x99_Mag_APFSDS","OCI_4Rnd_127x99_Mag_APFSDS","OCI_4Rnd_127x99_Mag_APFSDS","OCI_4Rnd_127x99_Mag_APFSDS","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","TCP_M21_Smoke","HandGrenade"};
+        linkedItems[] = {"OCI_CEArmourNSV2","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"OCI_CEArmourNSV2","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        items[] = {"ACE_EarPlugs","FirstAidKit"};
+        respawnItems[] = {"ACE_EarPlugs","FirstAidKit"};
+    };
+    class OCI_Marine_Scout_Spotter: OCI_Marine_Recon_Base
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Marine Scout Spotter";
+        role = "Marksman";
+        camouflage = 0.4;
+        uniformClass = "U_B_GhillieSuit";
+        weapons[] = {"OCI_BR45_TCP_optic_M11VERO","OPTRE_M6G_SF","OPTRE_Smartfinder","Throw","Put"};
+        respawnWeapons[] = {"OCI_BR45_TCP_optic_M11VERO","OPTRE_M6G_SF","OPTRE_Smartfinder","Throw","Put"};
+        magazines[] = {"OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","TCP_M21_Smoke","HandGrenade"};
+        respawnMagazines[] = {"OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OCI_95x40_36Rnd_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","TCP_M21_Smoke","HandGrenade"};
+        linkedItems[] = {"OCI_CEArmourNSV2","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"OCI_CEArmourNSV2","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        items[] = {"ACE_EarPlugs","FirstAidKit"};
+        respawnItems[] = {"ACE_EarPlugs","FirstAidKit"};
+    };
+    class OCI_Marine_Engineer_Lead: OCI_10MEBBase
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Marine Combat Engineer Team Leader";
+        editorSubcategory = "OCI_Engineer_EdSubCat";
+        facewear = "";
+        attendant = 0;
+        engineer = 1;
+        canDeactivateMines = 1;
+        detectSkill = 38;
+        icon = "iconManLeader";
+        cost = 250000;
+        backpack = "OCI_Marine_Backpack_Engineer";
+        weapons[] = {"OCI_MA37_TCP_optic_M11VERO","OPTRE_M6G_SF","OPTRE_Binoculars","Throw","Put"};
+        respawnWeapons[] = {"OCI_MA37_TCP_optic_M11VERO","OPTRE_M6G_SF","OPTRE_Binoculars","Throw","Put"};
+        magazines[] = {"OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","TCP_M21_Smoke","TCP_M21_SmokeGreen","HandGrenade","Chemlight_green","Chemlight_green"};
+        respawnMagazines[] = {"OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","TCP_M21_Smoke","TCP_M21_SmokeGreen","HandGrenade","Chemlight_green","Chemlight_green"};
+        linkedItems[] = {"OCI_CEArmourPouch","OCI_CH43A_Helmet","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"OCI_CEArmourPouch","OCI_CH43A_Helmet","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        items[] = {"ACE_EarPlugs","FirstAidKit"};
+        respawnItems[] = {"ACE_EarPlugs","FirstAidKit"};
+    };
+    class OCI_Marine_Combat_Engineer: OCI_10MEBBase
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Marine Combat Engineer";
+        editorSubcategory = "OCI_Engineer_EdSubCat";
+        facewear = "";
+        attendant = 0;
+        engineer = 1;
+        canDeactivateMines = 1;
+        detectSkill = 38;
+        icon = "iconManEngineer";
+        role = "Sapper";
+        backpack = "OCI_Marine_Backpack_Engineer";
+        weapons[] = {"OCI_MA37_TCP_optic_M11VERO","OPTRE_M6G_SF","Throw","Put"};
+        respawnWeapons[] = {"OCI_MA37_TCP_optic_M11VERO","OPTRE_M6G_SF","Throw","Put"};
+        magazines[] = {"OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","TCP_M21_Smoke","TCP_M21_SmokeGreen","HandGrenade","Chemlight_green","Chemlight_green"};
+        respawnMagazines[] = {"OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","TCP_M21_Smoke","TCP_M21_SmokeGreen","HandGrenade","Chemlight_green","Chemlight_green"};
+        linkedItems[] = {"OCI_CEArmourPouch","OCI_CH43A_Helmet","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"OCI_CEArmourPouch","OCI_CH43A_Helmet","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        items[] = {"ACE_EarPlugs","FirstAidKit"};
+        respawnItems[] = {"ACE_EarPlugs","FirstAidKit"};
+    };
+    class OCI_Marine_Breacher: OCI_10MEBBase
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Marine Breacher";
+        editorSubcategory = "OCI_Engineer_EdSubCat";
+        facewear = "";
+        attendant = 0;
+        engineer = 1;
+        canDeactivateMines = 1;
+        detectSkill = 38;
+        icon = "iconManExplosive";
+        role = "Sapper";
+        backpack = "OCI_Marine_Backpack_Breacher";
+        weapons[] = {"OCI_M45","OPTRE_M6G_SF","Throw","Put"};
+        respawnWeapons[] = {"OCI_M45","OPTRE_M6G_SF","Throw","Put"};
+        magazines[] = {"OCI_6Rnd_12Gauge_Pellets","OCI_6Rnd_12Gauge_Pellets","OCI_6Rnd_12Gauge_Pellets","OCI_6Rnd_12Gauge_Pellets","OCI_6Rnd_12Gauge_Pellets","OCI_6Rnd_12Gauge_Pellets","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","TCP_M21_Smoke","HandGrenade","HandGrenade"};
+        respawnMagazines[] = {"OCI_6Rnd_12Gauge_Pellets","OCI_6Rnd_12Gauge_Pellets","OCI_6Rnd_12Gauge_Pellets","OCI_6Rnd_12Gauge_Pellets","OCI_6Rnd_12Gauge_Pellets","OCI_6Rnd_12Gauge_Pellets","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","TCP_M21_Smoke","HandGrenade","HandGrenade"};
+        linkedItems[] = {"OCI_CEArmour","OCI_CH43A_Helmet","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"OCI_CEArmour","OCI_CH43A_Helmet","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        items[] = {"ACE_EarPlugs","FirstAidKit"};
+        respawnItems[] = {"ACE_EarPlugs","FirstAidKit"};
+    };
+    class OCI_Marine_Mine_Specialist: OCI_10MEBBase
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Marine Mine Specialist";
+        editorSubcategory = "OCI_Engineer_EdSubCat";
+        facewear = "";
+        attendant = 0;
+        engineer = 1;
+        canDeactivateMines = 1;
+        detectSkill = 38;
+        icon = "iconManExplosive";
+        role = "Sapper";
+        backpack = "OCI_Marine_Backpack_Mines";
+        weapons[] = {"OCI_M7_SMG","OPTRE_M6G_SF","Throw","Put"};
+        respawnWeapons[] = {"OCI_M7_SMG","OPTRE_M6G_SF","Throw","Put"};
+        magazines[] = {"OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","TCP_M21_Smoke"};
+        respawnMagazines[] = {"OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","TCP_M21_Smoke"};
+        linkedItems[] = {"OCI_CEArmourPouch","OCI_CH43A_Helmet","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"OCI_CEArmourPouch","OCI_CH43A_Helmet","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
         items[] = {"ACE_EarPlugs","FirstAidKit"};
         respawnItems[] = {"ACE_EarPlugs","FirstAidKit"};
     };
