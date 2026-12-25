@@ -41,8 +41,6 @@ class CfgVehicles
     PROP(OCI_Poster_OCLF_Worlds,OCI_Poster_Base,"Poster (These Worlds Are Ours)","OCI_Propaganda_OCLF_EdSubCat",Poster_OCLF_Worlds_CA.paa);
     PROP(OCI_Poster_OCLF_Radio,OCI_Poster_Base,"Poster (They Listen)","OCI_Propaganda_OCLF_EdSubCat",Poster_OCLF_Radio_CA.paa);
     PROP(OCI_Poster_AAC_Down,OCI_Poster_Base,"Poster (Air Assault Corps)","OCI_Propaganda_OCLF_EdSubCat",Poster_AAC_Down_CA.paa);
-    PROP(OCI_Poster_Marines_Line,OCI_Poster_Base,"Poster (Hold The Line)","OCI_Propaganda_Marines_EdSubCat",Poster_Marines_Line_CA.paa);
-    PROP(OCI_Poster_Marines_First,OCI_Poster_Base,"Poster (Go First)","OCI_Propaganda_Marines_EdSubCat",Poster_Marines_First_CA.paa);
     PROP(OCI_Poster_BH_Pay,OCI_Poster_Base,"Hiring Poster (We Pay On Time)","OCI_Propaganda_Blackhorse_EdSubCat",Poster_BH_Pay_CA.paa);
     PROP(OCI_Poster_BH_Boots,OCI_Poster_Base,"Hiring Poster (Keep Your Boots)","OCI_Propaganda_Blackhorse_EdSubCat",Poster_BH_Boots_CA.paa);
     PROP(OCI_Poster_Militia_Officer,OCI_Poster_Base,"Wanted Poster (Peacekeeper Captain)","OCI_Propaganda_Militia_EdSubCat",Poster_Militia_Officer_CA.paa);
@@ -59,8 +57,6 @@ class CfgVehicles
     PROP(OCI_Poster_OCLF_Worlds_Damaged,OCI_Poster_Base,"Poster (These Worlds Are Ours) - Damaged","OCI_Propaganda_OCLF_EdSubCat",Poster_OCLF_Worlds_Damaged_CA.paa);
     PROP(OCI_Poster_OCLF_Radio_Damaged,OCI_Poster_Base,"Poster (They Listen) - Damaged","OCI_Propaganda_OCLF_EdSubCat",Poster_OCLF_Radio_Damaged_CA.paa);
     PROP(OCI_Poster_AAC_Down_Damaged,OCI_Poster_Base,"Poster (Air Assault Corps) - Damaged","OCI_Propaganda_OCLF_EdSubCat",Poster_AAC_Down_Damaged_CA.paa);
-    PROP(OCI_Poster_Marines_Line_Damaged,OCI_Poster_Base,"Poster (Hold The Line) - Damaged","OCI_Propaganda_Marines_EdSubCat",Poster_Marines_Line_Damaged_CA.paa);
-    PROP(OCI_Poster_Marines_First_Damaged,OCI_Poster_Base,"Poster (Go First) - Damaged","OCI_Propaganda_Marines_EdSubCat",Poster_Marines_First_Damaged_CA.paa);
     PROP(OCI_Poster_BH_Pay_Damaged,OCI_Poster_Base,"Hiring Poster (We Pay On Time) - Damaged","OCI_Propaganda_Blackhorse_EdSubCat",Poster_BH_Pay_Damaged_CA.paa);
     PROP(OCI_Poster_BH_Boots_Damaged,OCI_Poster_Base,"Hiring Poster (Keep Your Boots) - Damaged","OCI_Propaganda_Blackhorse_EdSubCat",Poster_BH_Boots_Damaged_CA.paa);
     PROP(OCI_Poster_Militia_Officer_Damaged,OCI_Poster_Base,"Wanted Poster (Peacekeeper Captain) - Damaged","OCI_Propaganda_Militia_EdSubCat",Poster_Militia_Officer_Damaged_CA.paa);
@@ -110,7 +106,6 @@ class CfgVehicles
     PROP(OCI_Banner_Militia_Sheet,OCI_Banner_Wall_Base,"Banner (Let The Trucks Stop Here)","OCI_Propaganda_Militia_EdSubCat",Banner_Militia_Sheet_CO.paa);
     PROP(OCI_Banner_Militia_OCLF,OCI_Banner_Wall_Base,"Banner (Stand With The OCLF)","OCI_Propaganda_Militia_OPFOR_EdSubCat",Banner_Militia_OCLF_CO.paa);
     PROP(OCI_Banner_OCLF_Rise,OCI_Banner_Wall_Base,"Banner (Rise With The OCLF)","OCI_Propaganda_OCLF_EdSubCat",Banner_OCLF_Rise_CO.paa);
-    PROP(OCI_Banner_Marines,OCI_Banner_Wall_Base,"Banner (23rd Marine Battalion)","OCI_Propaganda_Marines_EdSubCat",Banner_Marines_CO.paa);
 
     // Militia banners between two poles
     class OCI_Banner_Poles_Base: OCI_Propaganda_Base
@@ -121,7 +116,6 @@ class CfgVehicles
     PROP(OCI_Banner_Militia_Sheet_Poles,OCI_Banner_Poles_Base,"Banner on Poles (Let The Trucks Stop Here)","OCI_Propaganda_Militia_EdSubCat",Banner_Militia_Sheet_CO.paa);
     PROP(OCI_Banner_Militia_OCLF_Poles,OCI_Banner_Poles_Base,"Banner on Poles (Stand With The OCLF)","OCI_Propaganda_Militia_OPFOR_EdSubCat",Banner_Militia_OCLF_CO.paa);
     PROP(OCI_Banner_OCLF_Rise_Poles,OCI_Banner_Poles_Base,"Banner on Poles (Rise With The OCLF)","OCI_Propaganda_OCLF_EdSubCat",Banner_OCLF_Rise_CO.paa);
-    PROP(OCI_Banner_Marines_Poles,OCI_Banner_Poles_Base,"Banner on Poles (23rd Marine Battalion)","OCI_Propaganda_Marines_EdSubCat",Banner_Marines_CO.paa);
 
     // Militia hanging banners
     class OCI_Banner_Tall_Base: OCI_Propaganda_Base
@@ -132,7 +126,6 @@ class CfgVehicles
     PROP(OCI_Banner_Militia_Fist_Tall,OCI_Banner_Tall_Base,"Hanging Banner (Every Colony)","OCI_Propaganda_Militia_OPFOR_EdSubCat",Banner_Militia_Fist_Tall_CO.paa);
     PROP(OCI_Banner_OCLF_Tall,OCI_Banner_Tall_Base,"Hanging Banner (OCLF)","OCI_Propaganda_OCLF_EdSubCat",Banner_OCLF_Tall_CO.paa);
     PROP(OCI_Banner_AAC_Tall,OCI_Banner_Tall_Base,"Hanging Banner (Air Assault Corps)","OCI_Propaganda_OCLF_EdSubCat",Banner_AAC_Tall_CO.paa);
-    PROP(OCI_Banner_Marines_Tall,OCI_Banner_Tall_Base,"Hanging Banner (23rd Marine Battalion)","OCI_Propaganda_Marines_EdSubCat",Banner_Marines_Tall_CO.paa);
     PROP(OCI_Banner_BH_Tall,OCI_Banner_Tall_Base,"Hanging Banner (Blackhorse)","OCI_Propaganda_Blackhorse_EdSubCat",Banner_BH_Tall_CO.paa);
 
     // Peacekeeper notices
@@ -147,6 +140,7 @@ class CfgVehicles
     PROP(OCI_Notice_PK_Rations,OCI_Notice_Base,"Notice (Food and Water)","OCI_Propaganda_PK_EdSubCat",Notice_PK_Rations_CO.paa);
     PROP(OCI_Notice_PK_Bombs,OCI_Notice_Base,"Notice (Roadside Bombs)","OCI_Propaganda_PK_EdSubCat",Notice_PK_Bombs_CO.paa);
     PROP(OCI_Notice_PK_Amnesty,OCI_Notice_Base,"Notice (Weapons Amnesty)","OCI_Propaganda_PK_EdSubCat",Notice_PK_Amnesty_CO.paa);
+    PROP(OCI_Notice_UNSC_Ship,OCI_Notice_Base,"Notice (Before You Sit Down)","OCI_Propaganda_UNSC_EdSubCat",Notice_UNSC_Ship_CO.paa);
     PROP(OCI_Notice_PK_Wanted_Bomber,OCI_Notice_Base,"Notice (Wanted Bomb Maker)","OCI_Propaganda_PK_EdSubCat",Notice_PK_Wanted_Bomber_CO.paa);
     PROP(OCI_Notice_PK_Wanted_Captured,OCI_Notice_Base,"Notice (Wanted - Captured)","OCI_Propaganda_PK_EdSubCat",Notice_PK_Wanted_Captured_CO.paa);
 
@@ -163,8 +157,6 @@ class CfgVehicles
     PROP(OCI_Sign_PK_Restricted,OCI_Sign_Posts_Base,"Sign (Restricted Area)","OCI_Propaganda_PK_EdSubCat",Sign_PK_Restricted_CO.paa);
     PROP(OCI_Sign_OCLF_Outpost,OCI_Sign_Posts_Base,"Sign (OCLF Outpost)","OCI_Propaganda_OCLF_EdSubCat",Sign_OCLF_Outpost_CO.paa);
     PROP(OCI_Sign_AAC_LandingZone,OCI_Sign_Posts_Base,"Sign (Landing Zone)","OCI_Propaganda_OCLF_EdSubCat",Sign_AAC_LandingZone_CO.paa);
-    PROP(OCI_Sign_Marines_Base,OCI_Sign_Posts_Base,"Sign (23rd Marine Battalion)","OCI_Propaganda_Marines_EdSubCat",Sign_Marines_Base_CO.paa);
-    PROP(OCI_Sign_Marines_MotorPool,OCI_Sign_Posts_Base,"Sign (Motor Pool)","OCI_Propaganda_Marines_EdSubCat",Sign_Marines_MotorPool_CO.paa);
     PROP(OCI_Sign_BH_Private,OCI_Sign_Posts_Base,"Sign (Private Property)","OCI_Propaganda_Blackhorse_EdSubCat",Sign_BH_Private_CO.paa);
     PROP(OCI_Sign_BH_Gate,OCI_Sign_Posts_Base,"Sign (All Visitors)","OCI_Propaganda_Blackhorse_EdSubCat",Sign_BH_Gate_CO.paa);
     PROP(OCI_Sign_Colony_Welcome,OCI_Sign_Posts_Base,"Sign (Welcome)","OCI_Propaganda_Colony_EdSubCat",Sign_Colony_Welcome_CO.paa);
@@ -183,8 +175,6 @@ class CfgVehicles
     PROP(OCI_Sign_PK_Restricted_Wall,OCI_Sign_Wall_Base,"Wall Sign (Restricted Area)","OCI_Propaganda_PK_EdSubCat",Sign_PK_Restricted_CO.paa);
     PROP(OCI_Sign_OCLF_Outpost_Wall,OCI_Sign_Wall_Base,"Wall Sign (OCLF Outpost)","OCI_Propaganda_OCLF_EdSubCat",Sign_OCLF_Outpost_CO.paa);
     PROP(OCI_Sign_AAC_LandingZone_Wall,OCI_Sign_Wall_Base,"Wall Sign (Landing Zone)","OCI_Propaganda_OCLF_EdSubCat",Sign_AAC_LandingZone_CO.paa);
-    PROP(OCI_Sign_Marines_Base_Wall,OCI_Sign_Wall_Base,"Wall Sign (23rd Marine Battalion)","OCI_Propaganda_Marines_EdSubCat",Sign_Marines_Base_CO.paa);
-    PROP(OCI_Sign_Marines_MotorPool_Wall,OCI_Sign_Wall_Base,"Wall Sign (Motor Pool)","OCI_Propaganda_Marines_EdSubCat",Sign_Marines_MotorPool_CO.paa);
     PROP(OCI_Sign_BH_Private_Wall,OCI_Sign_Wall_Base,"Wall Sign (Private Property)","OCI_Propaganda_Blackhorse_EdSubCat",Sign_BH_Private_CO.paa);
     PROP(OCI_Sign_BH_Gate_Wall,OCI_Sign_Wall_Base,"Wall Sign (All Visitors)","OCI_Propaganda_Blackhorse_EdSubCat",Sign_BH_Gate_CO.paa);
     PROP(OCI_Sign_Colony_Welcome_Wall,OCI_Sign_Wall_Base,"Wall Sign (Welcome)","OCI_Propaganda_Colony_EdSubCat",Sign_Colony_Welcome_CO.paa);
@@ -197,14 +187,12 @@ class CfgVehicles
     PROP(OCI_Sign_PK_Restricted_Damaged_Wall,OCI_Sign_Wall_Base,"Wall Sign (Restricted Area) - Damaged","OCI_Propaganda_PK_EdSubCat",Sign_PK_Restricted_Damaged_CO.paa);
     PROP(OCI_Sign_OCLF_Outpost_Damaged_Wall,OCI_Sign_Wall_Base,"Wall Sign (OCLF Outpost) - Damaged","OCI_Propaganda_OCLF_EdSubCat",Sign_OCLF_Outpost_Damaged_CO.paa);
     PROP(OCI_Sign_AAC_LandingZone_Damaged_Wall,OCI_Sign_Wall_Base,"Wall Sign (Landing Zone) - Damaged","OCI_Propaganda_OCLF_EdSubCat",Sign_AAC_LandingZone_Damaged_CO.paa);
-    PROP(OCI_Sign_Marines_Base_Damaged_Wall,OCI_Sign_Wall_Base,"Wall Sign (23rd Marine Battalion) - Damaged","OCI_Propaganda_Marines_EdSubCat",Sign_Marines_Base_Damaged_CO.paa);
-    PROP(OCI_Sign_Marines_MotorPool_Damaged_Wall,OCI_Sign_Wall_Base,"Wall Sign (Motor Pool) - Damaged","OCI_Propaganda_Marines_EdSubCat",Sign_Marines_MotorPool_Damaged_CO.paa);
     PROP(OCI_Sign_BH_Private_Damaged_Wall,OCI_Sign_Wall_Base,"Wall Sign (Private Property) - Damaged","OCI_Propaganda_Blackhorse_EdSubCat",Sign_BH_Private_Damaged_CO.paa);
     PROP(OCI_Sign_BH_Gate_Damaged_Wall,OCI_Sign_Wall_Base,"Wall Sign (All Visitors) - Damaged","OCI_Propaganda_Blackhorse_EdSubCat",Sign_BH_Gate_Damaged_CO.paa);
     PROP(OCI_Sign_Colony_Welcome_Damaged_Wall,OCI_Sign_Wall_Base,"Wall Sign (Welcome) - Damaged","OCI_Propaganda_Colony_EdSubCat",Sign_Colony_Welcome_Damaged_CO.paa);
     PROP(OCI_Sign_Colony_Roads_Damaged_Wall,OCI_Sign_Wall_Base,"Wall Sign (Distances) - Damaged","OCI_Propaganda_Colony_EdSubCat",Sign_Colony_Roads_Damaged_CO.paa);
 
-    // OCLF crate markings, 80 by 40 centimetres
+    // Small stencils, 80 by 40 centimetres
     class OCI_Stencil_Small_Base: OCI_Propaganda_Base
     {
         model = "\z\OCI\addons\propaganda\data\Stencil_01.p3d";
@@ -214,6 +202,7 @@ class CfgVehicles
     PROP(OCI_Crate_OCLF_Medical,OCI_Stencil_Small_Base,"Crate Marking (Medical)","OCI_Propaganda_OCLF_EdSubCat",Crate_OCLF_Medical_CA.paa);
     PROP(OCI_Crate_OCLF_Explosives,OCI_Stencil_Small_Base,"Crate Marking (Explosives)","OCI_Propaganda_OCLF_EdSubCat",Crate_OCLF_Explosives_CA.paa);
     PROP(OCI_Crate_OCLF_Rockets,OCI_Stencil_Small_Base,"Crate Marking (Rockets)","OCI_Propaganda_OCLF_EdSubCat",Crate_OCLF_Rockets_CA.paa);
+    PROP(OCI_Crate_UNSC_Marines,OCI_Stencil_Small_Base,"Small Stencil (UNSC Marines)","OCI_Propaganda_UNSC_EdSubCat",Crate_UNSC_Marines_CA.paa);
 
     // Billboards
     class OCI_Billboard_Base: OCI_Propaganda_Base
@@ -278,8 +267,6 @@ class CfgVehicles
     PROP(OCI_Sign_PK_Restricted_Damaged,OCI_Sign_Posts_Bent_Base,"Sign (Restricted Area) - Damaged","OCI_Propaganda_PK_EdSubCat",Sign_PK_Restricted_Damaged_CO.paa);
     PROP(OCI_Sign_OCLF_Outpost_Damaged,OCI_Sign_Posts_Bent_Base,"Sign (OCLF Outpost) - Damaged","OCI_Propaganda_OCLF_EdSubCat",Sign_OCLF_Outpost_Damaged_CO.paa);
     PROP(OCI_Sign_AAC_LandingZone_Damaged,OCI_Sign_Posts_Bent_Base,"Sign (Landing Zone) - Damaged","OCI_Propaganda_OCLF_EdSubCat",Sign_AAC_LandingZone_Damaged_CO.paa);
-    PROP(OCI_Sign_Marines_Base_Damaged,OCI_Sign_Posts_Bent_Base,"Sign (23rd Marine Battalion) - Damaged","OCI_Propaganda_Marines_EdSubCat",Sign_Marines_Base_Damaged_CO.paa);
-    PROP(OCI_Sign_Marines_MotorPool_Damaged,OCI_Sign_Posts_Bent_Base,"Sign (Motor Pool) - Damaged","OCI_Propaganda_Marines_EdSubCat",Sign_Marines_MotorPool_Damaged_CO.paa);
     PROP(OCI_Sign_BH_Private_Damaged,OCI_Sign_Posts_Bent_Base,"Sign (Private Property) - Damaged","OCI_Propaganda_Blackhorse_EdSubCat",Sign_BH_Private_Damaged_CO.paa);
     PROP(OCI_Sign_BH_Gate_Damaged,OCI_Sign_Posts_Bent_Base,"Sign (All Visitors) - Damaged","OCI_Propaganda_Blackhorse_EdSubCat",Sign_BH_Gate_Damaged_CO.paa);
     PROP(OCI_Sign_Colony_Welcome_Damaged,OCI_Sign_Posts_Bent_Base,"Sign (Welcome) - Damaged","OCI_Propaganda_Colony_EdSubCat",Sign_Colony_Welcome_Damaged_CO.paa);
@@ -302,50 +289,4 @@ class CfgVehicles
         };
     };
 
-    // Flags on the mod's own flagpole
-    class Land_OCI_FlagPole_01_OCI;
-    class Land_OCI_FlagPole_Marines: Land_OCI_FlagPole_01_OCI
-    {
-        scope = 2;
-        scopeCurator = 2;
-        displayName = "Flag (23rd Marine Battalion)";
-        editorSubcategory = "OCI_Propaganda_Marines_EdSubCat";
-        class EventHandlers
-        {
-            init = "(_this select 0) setFlagTexture '\z\OCI\addons\propaganda\data\Flag_Marines_CO.paa'";
-        };
-    };
-    class Land_OCI_FlagPole_AAC: Land_OCI_FlagPole_01_OCI
-    {
-        scope = 2;
-        scopeCurator = 2;
-        displayName = "Flag (Air Assault Corps)";
-        editorSubcategory = "OCI_Propaganda_OCLF_EdSubCat";
-        class EventHandlers
-        {
-            init = "(_this select 0) setFlagTexture '\z\OCI\addons\propaganda\data\Flag_AAC_CO.paa'";
-        };
-    };
-    class Land_OCI_FlagPole_Blackhorse: Land_OCI_FlagPole_01_OCI
-    {
-        scope = 2;
-        scopeCurator = 2;
-        displayName = "Flag (Blackhorse)";
-        editorSubcategory = "OCI_Propaganda_Blackhorse_EdSubCat";
-        class EventHandlers
-        {
-            init = "(_this select 0) setFlagTexture '\z\OCI\addons\propaganda\data\Flag_Blackhorse_CO.paa'";
-        };
-    };
-    class Land_OCI_FlagPole_ORCS: Land_OCI_FlagPole_01_OCI
-    {
-        scope = 2;
-        scopeCurator = 2;
-        displayName = "Flag (ORCS)";
-        editorSubcategory = "OCI_Propaganda_ORCS_EdSubCat";
-        class EventHandlers
-        {
-            init = "(_this select 0) setFlagTexture '\z\OCI\addons\propaganda\data\Flag_ORCS_CO.paa'";
-        };
-    };
 };

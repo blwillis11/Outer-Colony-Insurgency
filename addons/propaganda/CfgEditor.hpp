@@ -16,9 +16,9 @@ class CfgEditorSubcategories
     {
         displayName = "OCLF Posters and Markings";
     };
-    class OCI_Propaganda_Marines_EdSubCat
+    class OCI_Propaganda_UNSC_EdSubCat
     {
-        displayName = "23rd Marines Posters and Signs";
+        displayName = "UNSC Ship Markings";
     };
     class OCI_Propaganda_Blackhorse_EdSubCat
     {
