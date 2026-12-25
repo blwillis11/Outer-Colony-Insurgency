@@ -27,7 +27,7 @@ Colonists with whatever they could find.
 [h2]UNSC Peacekeepers (Independent)[/h2]
 [list]
 [*]18 soldier types, from checkpoint guards to medics and pilots
-[*]Riot control team with shields and batons
+[*]Riot control team with shields
 [*]White and blue Warthogs, Stallion trucks and a transport Falcon, plus a white patrol boat
 [*]Checkpoint teams, relief convoys, medical and air teams
 [/list]

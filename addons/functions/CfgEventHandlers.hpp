@@ -32,14 +32,6 @@ class Extended_InitPost_EventHandlers
             init = "_this call OCI_fnc_addSuppressor";
         };
     };
-    class OCI_Peacekeeper_Riot_Guard
-    {
-        class OCI_Baton
-        {
-            onRespawn = 1;
-            init = "_this call OCI_fnc_batonInit";
-        };
-    };
     class OCI_O_OCLF_A_AAC_Soldier_Air_Assault_PF
     {
         class OCI_Pathfinder

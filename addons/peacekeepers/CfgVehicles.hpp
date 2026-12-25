@@ -485,16 +485,4 @@ class CfgVehicles {
         items[] = {"ACE_EarPlugs","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_packingBandage","ACE_packingBandage","OPTRE_Biofoam","OPTRE_Biofoam","OPTRE_Biofoam"};
         respawnItems[] = {"ACE_EarPlugs","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_packingBandage","ACE_packingBandage","OPTRE_Biofoam","OPTRE_Biofoam","OPTRE_Biofoam"};
     };
-
-    // Hangs on the belt of the riot guards, see addons\functions\gear. Not meant to be placed by hand.
-    class NonStrategic;
-    class OCI_RiotBaton: NonStrategic
-    {
-        author = AUTHOR;
-        scope = 1;
-        scopeCurator = 0;
-        displayName = "[OCI] Riot Baton";
-        model = "\z\OCI\addons\peacekeepers\data\riot\baton.p3d";
-        destrType = "DestructNo";
-    };
 };

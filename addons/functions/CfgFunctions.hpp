@@ -33,9 +33,6 @@ class CfgFunctions{
             file = "z\OCI\addons\functions\gear";
             class gearPreInit {};
             class addSuppressor {};
-            class batonInit {};
-            class batonStrike {};
-            class batonHit {};
             class pathfinderInit {};
             class markLandingZone {};
             class landingZoneMarker {};

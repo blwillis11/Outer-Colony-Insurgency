@@ -33,7 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Militia (both sides): more variety in their randomized clothing
 - OCLF Air Assault Corps: ready-made groups
 - OCLF Army (Arctic): snow camo net for the Alpaca
-- Peacekeepers: riot control team (guards with Operation TREBUCHET's riot shield and a baton, smoke grenadier, shotgunner, team lead). Players can knock people down with the baton
+- Peacekeepers: riot control team (guards with Operation TREBUCHET's riot shield, smoke grenadier, shotgunner, team lead).
 - Peacekeepers: white patrol boat, unarmed and with a machine gun, and a boat patrol group
 - Militia (both sides): Bomb Maker, Sniper, Spotter and masked Cell Leader, with sniper pair, bomb team and cell groups
 - Militia roadside bombs for Eden and Zeus ([OCI] Objects > Militia Bombs), hidden next to garbage bags, junk or tires. They go off when a vehicle comes close and can be defused; distance, people on foot and a safe side can be set in Eden
