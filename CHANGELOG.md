@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ORCS: Rifleman (AT), Ammo Bearer, Assistant AT and UAV Operator, so all ORCS squads load complete
 - Mission: Road to Agia Marina, a short single player ambush on Stratis with Peacekeepers against the OPFOR Militia. In the Scenarios menu, or start it with `hemtt launch ambush`
 - Vehicle groups: motorized and support groups for the Peacekeepers and Militia; motorized, mechanized and air groups for Blackhorse; Warthog patrol, Warthog transport squad and supply convoy for the OCLF
+- Ready-made bases for Eden and Zeus (Compositions > Empty > [OCI] Outer Colony Insurgency): Peacekeeper Checkpoint, Militia Camp (independent and OPFOR) and OCLF Outpost (Woodland, Desert, Arctic, Tropic)
+- Flagpoles for the Peacekeepers and the OPFOR Militia
 
 ### Fixed
 

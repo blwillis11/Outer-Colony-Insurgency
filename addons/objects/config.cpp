@@ -6,7 +6,9 @@ class CfgPatches {
 		units[] = 
         {
 			"Land_OCI_FlagPole_01_OCI",
-			"Land_OCI_FlagPole_02_OCI"
+			"Land_OCI_FlagPole_02_OCI",
+			"Land_OCI_FlagPole_Militia_OPFOR",
+			"Land_OCI_FlagPole_PK"
         }; 
         weapons[] = {
            
