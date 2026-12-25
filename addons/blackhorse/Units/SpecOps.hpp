@@ -3,6 +3,7 @@ class DOUBLES(PCLASSTYPE,Soldier): DOUBLES(PCLASSTYPE,Soldier_Base_04)
 	dlc = Q(PREFIX);
     author = AUTHOR;
 	SCOPE_S
+	SCOPEC_S
 	displayName = "$STR_A3_CfgVehicles_B_Soldier_F0";
 };
 
@@ -12,6 +13,7 @@ class DOUBLES(PCLASSTYPE,Soldier_AR): DOUBLES(PCLASSTYPE,Soldier_Base_04)
 	dlc = Q(PREFIX);
     author = AUTHOR;
 	SCOPE_S
+	SCOPEC_S
 	displayName = "$STR_B_soldier_AR_F0";
 	
 	armor = 2;
@@ -94,6 +96,7 @@ class DOUBLES(PCLASSTYPE,Soldier_Medic): DOUBLES(PCLASSTYPE,Soldier_Base_04)
 	dlc = Q(PREFIX);
     author = AUTHOR;
 	SCOPE_S
+	SCOPEC_S
 
 	attendant = 1;
 	displayName = "$STR_B_medic_F0";
@@ -179,6 +182,7 @@ class DOUBLES(PCLASSTYPE,Soldier_Engineer): DOUBLES(PCLASSTYPE,Soldier_Base_04)
 	dlc = Q(PREFIX);
     author = AUTHOR;
 	SCOPE_S
+	SCOPEC_S
 	camouflage = 1.6;
 	canDeactivateMines = 1;
 	engineer = 1;
@@ -219,6 +223,7 @@ class DOUBLES(PCLASSTYPE,Soldier_Exp): DOUBLES(PCLASSTYPE,Soldier_Base_04)
 	dlc = Q(PREFIX);
     author = AUTHOR;
 	SCOPE_S
+	SCOPEC_S
 	camouflage = 1.6;
 	canDeactivateMines = 1;
 	detectSkill = 38;
@@ -256,6 +261,7 @@ class DOUBLES(PCLASSTYPE,Soldier_GL): DOUBLES(PCLASSTYPE,Soldier_Base_04)
 	dlc = Q(PREFIX);
     author = AUTHOR;
 	SCOPE_S
+	SCOPEC_S
 	displayName = "$STR_B_Soldier_GL_F0";
 	role = "Grenadier";
 	linkedItems[] =
@@ -320,6 +326,7 @@ class DOUBLES(PCLASSTYPE,Soldier_M): DOUBLES(PCLASSTYPE,Soldier_Base_04)
 	dlc = Q(PREFIX);
     author = AUTHOR;
 	SCOPE_S
+	SCOPEC_S
 	role = "Marksman";
 	displayName = "$STR_B_soldier_M_F0";
 	weapons[] = 
@@ -363,6 +370,7 @@ class DOUBLES(PCLASSTYPE,Soldier_AA): DOUBLES(PCLASSTYPE,Soldier_Base_04)
 	dlc = Q(PREFIX);
     author = AUTHOR;
 	SCOPE_S
+	SCOPEC_S
 	cost = 130000;
 	threat[] = {0.8,0.1,1.0};
 	camouflage = 1.5;
@@ -445,6 +453,7 @@ class DOUBLES(PCLASSTYPE,Soldier_AT): DOUBLES(PCLASSTYPE,Soldier_AA)
 	dlc = Q(PREFIX);
     author = AUTHOR;
 	SCOPE_S
+	SCOPEC_S
 	icon = "iconManAT";
 	displayName = "$STR_B_Soldier_AT_F0";
 	weapons[] = 
@@ -489,6 +498,7 @@ class DOUBLES(PCLASSTYPE,Officer): DOUBLES(PCLASSTYPE,Soldier_Base_04)
 	dlc = Q(PREFIX);
     author = AUTHOR;
 	SCOPE_S
+	SCOPEC_S
 
 	cost = 250000;
 	camouflage = 1.6;
@@ -563,6 +573,7 @@ class DOUBLES(PCLASSTYPE,Soldier_RTO): DOUBLES(PCLASSTYPE,Soldier_Base_04)
 	dlc = Q(PREFIX);
     author = AUTHOR;
 	SCOPE_S
+	SCOPEC_S
 	camouflage = 1.6;
 
 	displayName = "Radio Operator";
@@ -598,6 +609,7 @@ class DOUBLES(PCLASSTYPE,Soldier_SL): DOUBLES(PCLASSTYPE,Soldier_Base_04)
 	dlc = Q(PREFIX);
     author = AUTHOR;
 	SCOPE_S
+	SCOPEC_S
 
 	cost = 250000;
 	camouflage = 1.4;
@@ -681,6 +693,7 @@ class DOUBLES(PCLASSTYPE,Soldier_TL): DOUBLES(PCLASSTYPE,Soldier_SL)
 	dlc = Q(PREFIX);
     author = AUTHOR;
 	SCOPE_S
+	SCOPEC_S
 
 	cost = 250000;
 	camouflage = 1.4;
@@ -735,6 +748,7 @@ class DOUBLES(PCLASSTYPE,Soldier_Sniper): DOUBLES(PCLASSTYPE,Soldier_Base_04)
 	dlc = Q(PREFIX);
     author = AUTHOR;
 	SCOPE_S
+	SCOPEC_S
 	
 	displayName = "$STR_B_Soldier_sniper_base_F0";
 
@@ -808,6 +822,7 @@ class DOUBLES(PCLASSTYPE,Soldier_Spotter): DOUBLES(PCLASSTYPE,Soldier_Sniper)
 	dlc = Q(PREFIX);
     author = AUTHOR;
 	SCOPE_S
+	SCOPEC_S
 
 	class SpeechVariants
 	{
@@ -870,6 +885,7 @@ class DOUBLES(PCLASSTYPE,Soldier_Crew): DOUBLES(PCLASSTYPE,Soldier_Base)
 	dlc = Q(PREFIX);
     author = AUTHOR;
 	SCOPE_S
+	SCOPEC_S
 
 	cost = 120000;
 
@@ -936,6 +952,7 @@ class DOUBLES(PCLASSTYPE,Soldier_Pilot): DOUBLES(PCLASSTYPE,Soldier_Base)
 	dlc = Q(PREFIX);
     author = AUTHOR;
 	SCOPE_S
+	SCOPEC_S
 
 	cost = 190000;
 

@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Zeus: OCLF Army emplacements and radars, the Marine Team Leads and the OCLF spray logos can now be placed by a Zeus; OCLF and Blackhorse soldiers and the Wren drones are explicitly shown to Zeus
 - Vehicle crews: crewmen in armor, pilots in aircraft, medics in the Peacekeeper medical truck, engineers in the Militia repair offroad
 - Falcon door gunners are now Blackhorse or OCLF crewmen instead of UNSC or URF ones
 - OCLF unmanned launchers and radars are run by AI again instead of riflemen

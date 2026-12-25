@@ -7,6 +7,7 @@ class CfgVehicles
 	class DOUBLES(FACTION,OQ_38_Wren_Drone_Tropic): OPTRE_OQ_38_Wren_Drone_UNSC_Jungle
 	{
 		scope = 2;
+		scopeCurator = 2;
 		displayName = "[OCI] OQ-38 'Wren' [Tropic]";
 		faction = QUOTE(FACTION);
 		crew = QUOTE(O_UAV_AI);

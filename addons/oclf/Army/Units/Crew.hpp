@@ -4,6 +4,7 @@ class DOUBLES(PFACTION,Soldier_Crew): DOUBLES(PFACTION,Soldier_Base)
 	dlc = Q(PREFIX);
     author = AUTHOR;
 	SCOPE_S
+	SCOPEC_S
 
 	cost = 120000;
 
@@ -70,6 +71,7 @@ class DOUBLES(PFACTION,Soldier_Pilot): DOUBLES(PFACTION,Soldier_Base)
 	dlc = Q(PREFIX);
     author = AUTHOR;
 	SCOPE_S
+	SCOPEC_S
 
 	cost = 190000;
 

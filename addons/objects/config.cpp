@@ -8,7 +8,9 @@ class CfgPatches {
 			"Land_OCI_FlagPole_01_OCI",
 			"Land_OCI_FlagPole_02_OCI",
 			"Land_OCI_FlagPole_Militia_OPFOR",
-			"Land_OCI_FlagPole_PK"
+			"Land_OCI_FlagPole_PK",
+			"OCLF_SpraySymbol",
+			"OCLF_SprayLogo"
         }; 
         weapons[] = {
            

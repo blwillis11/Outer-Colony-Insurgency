@@ -5,6 +5,7 @@ class DOUBLES(PFACTION,Soldier_Support): DOUBLES(PFACTION,Soldier_Support_Base)
 	dlc = QUOTE(PREFIX);
 
 	scope = 2;
+	SCOPEC_S
 
 	displayName = "$STR_B_Soldier_support_base_F0";
 };
@@ -16,6 +17,7 @@ class DOUBLES(PFACTION,Soldier_AAR): DOUBLES(PFACTION,Soldier_Support)
 	dlc = QUOTE(PREFIX);
 
 	scope = 2;
+	SCOPEC_S
 
 	displayName = "$STR_O_SOLDIERU_AAR_F0";
 
@@ -29,6 +31,7 @@ class DOUBLES(PFACTION,Soldier_AMG): DOUBLES(PFACTION,Soldier_Support)
 	dlc = QUOTE(PREFIX);
 
 	scope = 2;
+	SCOPEC_S
 
 	cost = 220000;
 
@@ -44,6 +47,7 @@ class DOUBLES(PFACTION,Soldier_AAA): DOUBLES(PFACTION,Soldier_Support)
 	dlc = QUOTE(PREFIX);
 
 	scope = 2;
+	SCOPEC_S
 
 	cost = 220000;
 
@@ -59,6 +63,7 @@ class DOUBLES(PFACTION,Soldier_AAT): DOUBLES(PFACTION,Soldier_Support)
 	dlc = QUOTE(PREFIX);
 
 	scope = 2;
+	SCOPEC_S
 
 	cost = 130000;
 	
@@ -74,6 +79,7 @@ class DOUBLES(PFACTION,Soldier_GMG): DOUBLES(PFACTION,Soldier_Support)
 	dlc = QUOTE(PREFIX);
 
 	scope = 2;
+	SCOPEC_S
 
 	cost = 220000;
 
@@ -89,6 +95,7 @@ class DOUBLES(PFACTION,Soldier_MG): DOUBLES(PFACTION,Soldier_Support)
 	dlc = QUOTE(PREFIX);
 
 	scope = 2;
+	SCOPEC_S
 
 	cost = 220000;
 	
@@ -104,6 +111,7 @@ class DOUBLES(PFACTION,Soldier_Mort): DOUBLES(PFACTION,Soldier_Support)
 	dlc = QUOTE(PREFIX);
 
 	scope = 2;
+	SCOPEC_S
 
 	cost = 220000;
 	
@@ -118,6 +126,7 @@ class DOUBLES(PFACTION,Soldier_AMort): DOUBLES(PFACTION,Soldier_Support)
 	
 	dlc = QUOTE(PREFIX);
 	scope = 2;
+	SCOPEC_S
 
 	cost = 220000;
 

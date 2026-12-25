@@ -240,6 +240,8 @@ class HitpointsProtectionInfo {  \
 #define OCI_TEXPATH(PIECE,FILE) P(data\##PIECE\##FILE)
 
 #define SCOPE_S scope = 2;
+// Shows a unit or vehicle to Zeus. It also has to be listed in units[] of its CfgPatches
+#define SCOPEC_S scopeCurator = 2;
 #define SCOPEA_S scopeArsenal = 2;
 #define SCOPE_NS scope = 1;
 #define SCOPEA_NS scopeArsenal = 1;

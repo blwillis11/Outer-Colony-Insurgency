@@ -5,6 +5,7 @@ class DOUBLES(PFACTION,Recon): DOUBLES(PFACTION,Recon_Base)
     dlc = QUOTE(PREFIX);
 
     scope = 2;
+    SCOPEC_S
 
     displayName = "$STR_B_recon_F0";
 	
@@ -39,6 +40,7 @@ class DOUBLES(PFACTION,Recon_LAT): DOUBLES(PFACTION,Recon_Base)
     dlc = QUOTE(PREFIX);
 
     scope = 2;
+    SCOPEC_S
 
     displayName = "$STR_B_recon_LAT_F0";
     role = "MissileSpecialist";
@@ -98,6 +100,7 @@ class DOUBLES(PFACTION,Recon_Exp): DOUBLES(PFACTION,Recon_Base)
     dlc = QUOTE(PREFIX);
 
     scope = 2;
+    SCOPEC_S
 
     displayName = "$STR_B_soldier_exp_F0";
     role = "Sapper";
@@ -141,6 +144,7 @@ class DOUBLES(PFACTION,Recon_JTAC): DOUBLES(PFACTION,Recon_Base)
     dlc = QUOTE(PREFIX);
 
     scope = 2;
+    SCOPEC_S
 
     displayName = "$STR_B_recon_JTAC_F0";
 
@@ -213,6 +217,7 @@ class DOUBLES(PFACTION,Recon_TL): DOUBLES(PFACTION,Recon_Base)
     dlc = QUOTE(PREFIX);
     
     scope = 2;
+    SCOPEC_S
 
     displayName = "$STR_B_recon_TL_F0";
 
@@ -273,6 +278,7 @@ class DOUBLES(PFACTION,Recon_Medic): DOUBLES(PFACTION,Recon_Base)
     dlc = QUOTE(PREFIX);
     
     scope = 2;
+    SCOPEC_S
 
     displayName = "$STR_B_recon_medic_F0";
     
@@ -293,6 +299,7 @@ class DOUBLES(PFACTION,Recon_M): DOUBLES(PFACTION,Recon_Base)
     dlc = QUOTE(PREFIX);
     
     scope = 2;
+    SCOPEC_S
 
     displayName = "$STR_B_recon_M_F0";
 
@@ -308,6 +315,7 @@ class DOUBLES(PFACTION,Recon_Sharpshooter): DOUBLES(PFACTION,Recon_Base)
     dlc = QUOTE(PREFIX);
     
     scope = 2;
+    SCOPEC_S
 
     
     displayName = "$STR_A3_cfgVehicles_B_Recon_Sharpshooter_F0";
