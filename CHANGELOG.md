@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Vehicle groups: motorized and support groups for the Peacekeepers and Militia; motorized, mechanized and air groups for Blackhorse; Warthog patrol, Warthog transport squad and supply convoy for the OCLF
 - Ready-made bases for Eden and Zeus (Compositions > Empty > [OCI] Outer Colony Insurgency): Peacekeeper Checkpoint, Militia Camp (independent and OPFOR) and OCLF Outpost (Woodland, Desert, Arctic, Tropic)
 - Flagpoles for the Peacekeepers and the OPFOR Militia
+- Militia intel items for Eden and Zeus ([OCI] Objects > Militia Intel): laptop, map, documents and radio. Players hold a key to take them, and their side gets the text on the map screen. In Eden, each item can have its own title and text, and can be made an objective
+- Militia radio chatter: ten recorded conversations with subtitles, played by the Militia radio or by the new `[OCI] Militia Radio Chatter` module
 
 ### Fixed
 
