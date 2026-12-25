@@ -70,6 +70,13 @@ class Motorized
             rank = "PRIVATE";
             position[] = {0,-10,0};
         };
+        class Unit4
+        {
+            side = SIDE_ID;
+            vehicle = QUOTE(DOUBLES(FACTION,M12A_Innie));
+            rank = "CORPORAL";
+            position[] = {0,-15,0};
+        };
     };
     class DOUBLES(FACTION,BUS_MotInf_AA)
     {
@@ -108,6 +115,13 @@ class Motorized
             rank = "PRIVATE";
             position[] = {0,-10,0};
         };
+        class Unit4
+        {
+            side = SIDE_ID;
+            vehicle = QUOTE(DOUBLES(FACTION,M12A_Innie));
+            rank = "CORPORAL";
+            position[] = {0,-15,0};
+        };
     };
     class DOUBLES(FACTION,BUS_MotInf_MGTeam)
     {
@@ -145,6 +159,13 @@ class Motorized
             vehicle = QUOTE(DOUBLES(FACTION,Soldier_AMG));
             rank = "PRIVATE";
             position[] = {0,-10,0};
+        };
+        class Unit4
+        {
+            side = SIDE_ID;
+            vehicle = QUOTE(DOUBLES(FACTION,M12A_Innie));
+            rank = "CORPORAL";
+            position[] = {0,-15,0};
         };
     };
     class DOUBLES(FACTION,BUS_MotInf_GMGTeam)
@@ -353,6 +374,124 @@ class Motorized
             vehicle = QUOTE(DOUBLES(FACTION,Soldier_Medic));
             rank = "PRIVATE";
             position[] = {-5,-14,0};
+        };
+    };
+    class DOUBLES(FACTION,Warthog_Patrol)
+    {
+        name = "Warthog Patrol";
+
+        side = SIDE_ID;
+        faction = QUOTE(FACTION);
+
+        icon = "\A3\ui_f\data\map\markers\nato\b_motor_inf.paa";
+
+        class Unit0
+        {
+            side = SIDE_ID;
+            vehicle = QUOTE(DOUBLES(FACTION,M12A_LAAG_Innie));
+            rank = "SERGEANT";
+            position[] = {0,0,0};
+        };
+        class Unit1
+        {
+            side = SIDE_ID;
+            vehicle = QUOTE(DOUBLES(FACTION,M12A_Innie));
+            rank = "CORPORAL";
+            position[] = {0,-15,0};
+        };
+        class Unit2
+        {
+            side = SIDE_ID;
+            vehicle = QUOTE(DOUBLES(FACTION,Soldier_TL));
+            rank = "SERGEANT";
+            position[] = {8,0,0};
+        };
+        class Unit3
+        {
+            side = SIDE_ID;
+            vehicle = QUOTE(DOUBLES(FACTION,Soldier_AR));
+            rank = "CORPORAL";
+            position[] = {11,0,0};
+        };
+        class Unit4
+        {
+            side = SIDE_ID;
+            vehicle = QUOTE(DOUBLES(FACTION,Soldier_LAT));
+            rank = "PRIVATE";
+            position[] = {8,-4,0};
+        };
+        class Unit5
+        {
+            side = SIDE_ID;
+            vehicle = QUOTE(DOUBLES(FACTION,Soldier_Medic));
+            rank = "PRIVATE";
+            position[] = {11,-4,0};
+        };
+    };
+    class DOUBLES(FACTION,Warthog_Transport_Squad)
+    {
+        name = "Warthog Transport Squad";
+
+        side = SIDE_ID;
+        faction = QUOTE(FACTION);
+
+        icon = "\A3\ui_f\data\map\markers\nato\b_motor_inf.paa";
+
+        class Unit0
+        {
+            side = SIDE_ID;
+            vehicle = QUOTE(DOUBLES(FACTION,M831A_Innie));
+            rank = "SERGEANT";
+            position[] = {0,0,0};
+        };
+        class Unit1
+        {
+            side = SIDE_ID;
+            vehicle = QUOTE(DOUBLES(FACTION,Soldier_SL));
+            rank = "SERGEANT";
+            position[] = {8,0,0};
+        };
+        class Unit2
+        {
+            side = SIDE_ID;
+            vehicle = QUOTE(DOUBLES(FACTION,Soldier_TL));
+            rank = "CORPORAL";
+            position[] = {11,0,0};
+        };
+        class Unit3
+        {
+            side = SIDE_ID;
+            vehicle = QUOTE(DOUBLES(FACTION,Soldier_AR));
+            rank = "PRIVATE";
+            position[] = {8,-4,0};
+        };
+        class Unit4
+        {
+            side = SIDE_ID;
+            vehicle = QUOTE(DOUBLES(FACTION,Soldier_GL));
+            rank = "PRIVATE";
+            position[] = {11,-4,0};
+        };
+        class Unit5
+        {
+            side = SIDE_ID;
+            vehicle = QUOTE(DOUBLES(FACTION,Soldier_LAT));
+            rank = "PRIVATE";
+            position[] = {8,-8,0};
+        };
+        class Unit6
+        {
+            side = SIDE_ID;
+            vehicle = QUOTE(DOUBLES(FACTION,Soldier_Medic));
+            rank = "PRIVATE";
+            position[] = {11,-8,0};
+        };
+        class Unit7
+        {
+            side = SIDE_ID;
+            vehicle = QUOTE(DOUBLES(FACTION,Soldier));
+            rank = "PRIVATE";
+            position[] = {8,-12,0};
         };
     };
 };

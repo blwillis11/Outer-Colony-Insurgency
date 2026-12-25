@@ -88,6 +88,23 @@ class CfgVehicles {
 			"z\OCI\addons\marines\data\vest\medic\vest_M43A_03_CO.paa"
 		};
   };
+    // Spare belt for the autorifleman, whose vest only holds two
+    class TCP_B_M43_Medium_Rucksack_Brown;
+    class OCI_Marine_Backpack_AR: TCP_B_M43_Medium_Rucksack_Brown
+    {
+        scope = 1;
+        class TransportMagazines
+        {
+            class _xx_OCI_100rnd_762x51_Mag
+            {
+                magazine = "OCI_100rnd_762x51_Mag";
+                count = 1;
+            };
+        };
+        class TransportItems {};
+        class TransportWeapons {};
+    };
+
     class B_Soldier_base_F;
     class OCI_10MEBBase: B_Soldier_base_F
     {
@@ -321,7 +338,7 @@ class CfgVehicles {
         canDeactivateMines = 0;
 
 
-        backpack = "TCP_B_M43_Medium_Rucksack_Brown";
+        backpack = "OCI_Marine_Backpack_AR";
 
         weapons[] = {"OCI_LMG_M731","OPTRE_M6G_SF", "Throw", "Put"};
         respawnWeapons[] = {"OCI_LMG_M731","OPTRE_M6G_SF", "Throw", "Put"};
@@ -329,8 +346,8 @@ class CfgVehicles {
         linkedItems[] = {"OCI_CEArmour","OCI_CH43A_Helmet","ItemMap","ItemRadio","ItemCompass","ItemWatch","LM_OPCAN_COMMUA"};
         respawnLinkedItems[] = {"OCI_CEArmour","OCI_CH43A_Helmet","ItemMap","ItemRadio","ItemCompass","ItemWatch","LM_OPCAN_COMMUA"};
 
-        magazines[] = {"OCI_100rnd_762x51_Mag","OCI_100rnd_762x51_Mag","OCI_100rnd_762x51_Mag","OPTRE_8Rnd_127x40_Mag"};
-        respawnMagazines[] = {"OCI_100rnd_762x51_Mag","OCI_100rnd_762x51_Mag","OCI_100rnd_762x51_Mag","OPTRE_8Rnd_127x40_Mag"};
+        magazines[] = {"OCI_100rnd_762x51_Mag","OCI_100rnd_762x51_Mag","OPTRE_8Rnd_127x40_Mag"};
+        respawnMagazines[] = {"OCI_100rnd_762x51_Mag","OCI_100rnd_762x51_Mag","OPTRE_8Rnd_127x40_Mag"};
 
         items[] = {"ACE_EarPlugs","FirstAidKit"};
         respawnItems[] = {"ACE_EarPlugs","FirstAidKit"};
@@ -564,7 +581,7 @@ class CfgVehicles {
         canDeactivateMines = 0;
 
 
-        backpack = "TCP_B_M43_Medium_Rucksack_Brown";
+        backpack = "OCI_Marine_Backpack_AR";
 
         weapons[] = {"OCI_LMG_M731","OPTRE_M6G_SF", "Throw", "Put"};
         respawnWeapons[] = {"OCI_LMG_M731","OPTRE_M6G_SF", "Throw", "Put"};
@@ -572,8 +589,8 @@ class CfgVehicles {
         linkedItems[] = {"OCI_CEArmour","OCI_ECH43A_Helmet","ItemMap","ItemRadio","ItemCompass","ItemWatch","LM_OPCAN_COMMUA"};
         respawnLinkedItems[] = {"OCI_CEArmour","OCI_ECH43A_Helmet","ItemMap","ItemRadio","ItemCompass","ItemWatch","LM_OPCAN_COMMUA"};
 
-        magazines[] = {"OCI_100rnd_762x51_Mag","OCI_100rnd_762x51_Mag","OCI_100rnd_762x51_Mag","OPTRE_8Rnd_127x40_Mag"};
-        respawnMagazines[] = {"OCI_100rnd_762x51_Mag","OCI_100rnd_762x51_Mag","OCI_100rnd_762x51_Mag","OPTRE_8Rnd_127x40_Mag"};
+        magazines[] = {"OCI_100rnd_762x51_Mag","OCI_100rnd_762x51_Mag","OPTRE_8Rnd_127x40_Mag"};
+        respawnMagazines[] = {"OCI_100rnd_762x51_Mag","OCI_100rnd_762x51_Mag","OPTRE_8Rnd_127x40_Mag"};
 
         items[] = {"ACE_EarPlugs","FirstAidKit"};
         respawnItems[] = {"ACE_EarPlugs","FirstAidKit"};

@@ -173,6 +173,46 @@ class DOUBLES(PCLASSTYPE,Soldier_Medic): DOUBLES(PCLASSTYPE,Soldier_Base_04)
 	nameSound = "veh_infantry_medic_s";
 };
 
+//--- Engineer
+class DOUBLES(PCLASSTYPE,Soldier_Engineer): DOUBLES(PCLASSTYPE,Soldier_Base_04)
+{
+	dlc = Q(PREFIX);
+    author = AUTHOR;
+	SCOPE_S
+	camouflage = 1.6;
+	canDeactivateMines = 1;
+	engineer = 1;
+	detectSkill = 31;
+
+	displayName = "$STR_B_engineer_F0";
+
+	icon = "iconManEngineer";
+	role = "Sapper";
+
+	backpack = QUOTE(TRIPLES(BACKPACK,SUBCOMPONENT2,ENG));
+
+	linkedItems[] =
+	{
+		QUOTE(VEST_HEAVY_ARMCOLLAR),
+		QUOTE(HELMET),
+		QUOTE(ITEM_MAP),
+		QUOTE(ITEM_COMPASS),
+		QUOTE(ITEM_WATCH),
+		QUOTE(ITEM_RADIO),
+		QUOTE(ITEM_GPS)
+	};
+	respawnLinkedItems[] =
+	{
+		QUOTE(VEST_HEAVY_ARMCOLLAR),
+		QUOTE(HELMET),
+		QUOTE(ITEM_MAP),
+		QUOTE(ITEM_COMPASS),
+		QUOTE(ITEM_WATCH),
+		QUOTE(ITEM_RADIO),
+		QUOTE(ITEM_GPS)
+	};
+};
+
 //--- Explosive Specialist
 class DOUBLES(PCLASSTYPE,Soldier_Exp): DOUBLES(PCLASSTYPE,Soldier_Base_04)
 {
@@ -517,6 +557,41 @@ class DOUBLES(PCLASSTYPE,Officer): DOUBLES(PCLASSTYPE,Soldier_Base_04)
 	};
 };
 
+//--- Radio Operator (RTO)
+class DOUBLES(PCLASSTYPE,Soldier_RTO): DOUBLES(PCLASSTYPE,Soldier_Base_04)
+{
+	dlc = Q(PREFIX);
+    author = AUTHOR;
+	SCOPE_S
+	camouflage = 1.6;
+
+	displayName = "Radio Operator";
+	role = "Rifleman";
+
+	backpack = QUOTE(TRIPLES(BACKPACK_JTAC,SUBCOMPONENT2,RADIO));
+
+	linkedItems[] =
+	{
+		QUOTE(VEST_SUPPORT),
+		QUOTE(HELMET),
+		QUOTE(ITEM_MAP),
+		QUOTE(ITEM_COMPASS),
+		QUOTE(ITEM_WATCH),
+		QUOTE(ITEM_RADIO),
+		QUOTE(ITEM_GPS)
+	};
+	respawnLinkedItems[] =
+	{
+		QUOTE(VEST_SUPPORT),
+		QUOTE(HELMET),
+		QUOTE(ITEM_MAP),
+		QUOTE(ITEM_COMPASS),
+		QUOTE(ITEM_WATCH),
+		QUOTE(ITEM_RADIO),
+		QUOTE(ITEM_GPS)
+	};
+};
+
 //--- Squad Leader
 class DOUBLES(PCLASSTYPE,Soldier_SL): DOUBLES(PCLASSTYPE,Soldier_Base_04)
 {
@@ -786,5 +861,137 @@ class DOUBLES(PCLASSTYPE,Soldier_Spotter): DOUBLES(PCLASSTYPE,Soldier_Sniper)
 		MAG_1(FRAG),
 		MAG_1(SMOKE),
 		MAG_2(LIGHT)
+	};
+};
+
+//--- Crewman, for armored vehicles
+class DOUBLES(PCLASSTYPE,Soldier_Crew): DOUBLES(PCLASSTYPE,Soldier_Base)
+{
+	dlc = Q(PREFIX);
+    author = AUTHOR;
+	SCOPE_S
+
+	cost = 120000;
+
+	displayName = "Crewman";
+	role = "Crewman";
+
+	uniformClass = Q(UNIFORM_Q_G_K);
+	uniformList[] = {};
+
+	weapons[] =
+	{
+		QUOTE(SMG),
+		QUOTE(PISTOL),
+		"Throw",
+		"Put"
+	};
+	respawnWeapons[] =
+	{
+		QUOTE(SMG),
+		QUOTE(PISTOL),
+		"Throw",
+		"Put"
+	};
+	magazines[] =
+	{
+		MAG_4(SMG_MAG),
+		MAG_2(PISTOL_MAG),
+		MAG_1(SMOKE),
+		MAG_2(LIGHT)
+	};
+	respawnMagazines[] =
+	{
+		MAG_4(SMG_MAG),
+		MAG_2(PISTOL_MAG),
+		MAG_1(SMOKE),
+		MAG_2(LIGHT)
+	};
+
+	linkedItems[] =
+	{
+		QUOTE(VEST_PILOT),
+		QUOTE(HELMET_PILOT),
+		QUOTE(ITEM_MAP),
+		QUOTE(ITEM_COMPASS),
+		QUOTE(ITEM_WATCH),
+		QUOTE(ITEM_RADIO),
+		QUOTE(ITEM_GPS)
+	};
+	respawnLinkedItems[] =
+	{
+		QUOTE(VEST_PILOT),
+		QUOTE(HELMET_PILOT),
+		QUOTE(ITEM_MAP),
+		QUOTE(ITEM_COMPASS),
+		QUOTE(ITEM_WATCH),
+		QUOTE(ITEM_RADIO),
+		QUOTE(ITEM_GPS)
+	};
+};
+
+//--- Pilot, for aircraft
+class DOUBLES(PCLASSTYPE,Soldier_Pilot): DOUBLES(PCLASSTYPE,Soldier_Base)
+{
+	dlc = Q(PREFIX);
+    author = AUTHOR;
+	SCOPE_S
+
+	cost = 190000;
+
+	displayName = "Pilot";
+	role = "Crewman";
+
+	uniformClass = Q(UNIFORM_PILOT);
+	uniformList[] = {};
+
+	weapons[] =
+	{
+		QUOTE(SMG),
+		QUOTE(PISTOL),
+		"Throw",
+		"Put"
+	};
+	respawnWeapons[] =
+	{
+		QUOTE(SMG),
+		QUOTE(PISTOL),
+		"Throw",
+		"Put"
+	};
+	magazines[] =
+	{
+		MAG_4(SMG_MAG),
+		MAG_2(PISTOL_MAG),
+		MAG_1(SMOKE),
+		MAG_2(LIGHT)
+	};
+	respawnMagazines[] =
+	{
+		MAG_4(SMG_MAG),
+		MAG_2(PISTOL_MAG),
+		MAG_1(SMOKE),
+		MAG_2(LIGHT)
+	};
+
+	linkedItems[] =
+	{
+		QUOTE(VEST_PILOT),
+		QUOTE(HELMET_PILOT),
+		QUOTE(ITEM_MAP),
+		QUOTE(ITEM_COMPASS),
+		QUOTE(ITEM_WATCH),
+		QUOTE(ITEM_RADIO),
+		QUOTE(ITEM_GPS)
+	};
+	respawnLinkedItems[] =
+	{
+		QUOTE(VEST_PILOT),
+		QUOTE(HELMET_PILOT),
+		QUOTE(ITEM_MAP),
+		QUOTE(ITEM_COMPASS),
+		QUOTE(ITEM_WATCH),
+		QUOTE(ITEM_RADIO),
+		QUOTE(ITEM_GPS)
 	};
 };

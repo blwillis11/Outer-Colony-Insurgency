@@ -35,7 +35,9 @@ class CfgPatches
 			Q(DOUBLES(PFACTION,Soldier_GMG)),
 			Q(DOUBLES(PFACTION,Soldier_MG)),
 			Q(DOUBLES(PFACTION,Soldier_Mort)),
-			Q(DOUBLES(PFACTION,Soldier_AMort))
+			Q(DOUBLES(PFACTION,Soldier_AMort)),
+			Q(DOUBLES(PFACTION,Soldier_Crew)),
+			Q(DOUBLES(PFACTION,Soldier_Pilot))
 
 		};
 

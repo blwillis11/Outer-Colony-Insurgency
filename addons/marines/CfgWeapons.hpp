@@ -29,7 +29,7 @@ class CfgWeapons {
 	{
 		author=AUTHOR;
 		scope=1;
-		displayName=Q([10MEB] M43/A Medic);
+		displayName=Q([23rd] M43/A Medic);
 		class TCP_uniformDecals: TCP_uniformDecals
 		{
 			decalColor="black";
@@ -95,19 +95,19 @@ class CfgWeapons {
     {
         author=AUTHOR;
         scope=2;
-        displayName="[10thMEB] Marine Armour (Heavy)";
+        displayName="[23rd] Marine Armour (Heavy)";
     };
     class OCI_CEArmourPouch: TCP_V_M43A_GungnirS_3_Brown
     {
         author=AUTHOR;
         scope=2;
-        displayName="[10thMEB] Marine Armour (Medium)";
+        displayName="[23rd] Marine Armour (Medium)";
     };
     class OCI_CEArmourNSV2: TCP_V_M43A_BaseSec_3_Brown
     {
         author=AUTHOR;
         scope=2;
-        displayName="[10thMEB] Marine Armour (Light)";
+        displayName="[23rd] Marine Armour (Light)";
         descriptionShort="CE Armour";
     };
     class TCP_H_boonieHat_Folded_Right_Olive;
@@ -117,18 +117,18 @@ class CfgWeapons {
     class OCI_CEBoonie: TCP_H_boonieHat_Folded_Right_Olive
     {
         author="OCIrd S-4 Team";
-        displayName="[10thMEB] Boonie Hat (camo)";
+        displayName="[23rd] Boonie Hat (camo)";
     };
     class OCI_CH43A_Helmet: TCP_H_Helmet_CH43A_Brown
     {
         author="OCIrd S-4 Team";
         scope=2;
-        displayName="[10thMEB] CH43/A Marine Helmet";
+        displayName="[23rd] CH43/A Marine Helmet";
     };
     class OCI_ECH43A_Helmet: TCP_H_Helmet_ECH43A_Brown_Yellow
     {
         author="OCIrd S-4 Team";
         scope=2;
-        displayName="[10thMEB] ECH43/A Marine Helmet";
+        displayName="[23rd] ECH43/A Marine Helmet";
     };
 };

@@ -28,7 +28,7 @@ class SpecOps
         class Unit2
         {
             side = SIDE_ID;
-            vehicle = "B_UAV_01_F";
+            vehicle = "O_UAV_01_F";
             rank = "PRIVATE";
             position[] = {-5,-5,0};
         };
@@ -59,7 +59,7 @@ class SpecOps
         class Unit2
         {
             side = SIDE_ID;
-            vehicle = "B_UGV_01_F";
+            vehicle = "O_UGV_01_F";
             rank = "PRIVATE";
             position[] = {-5,-5,0};
         };
@@ -90,7 +90,7 @@ class SpecOps
         class Unit2
         {
             side = SIDE_ID;
-            vehicle = "B_UGV_01_rcws_F";
+            vehicle = "O_UGV_01_rcws_F";
             rank = "PRIVATE";
             position[] = {-5,-5,0};
         };
@@ -121,7 +121,7 @@ class SpecOps
         class Unit2
         {
             side = SIDE_ID;
-            vehicle = "B_UAV_02_F";
+            vehicle = "O_UAV_02_F";
             rank = "PRIVATE";
             position[] = {-5,-5,0};
         };
@@ -152,7 +152,7 @@ class SpecOps
         class Unit2
         {
             side = SIDE_ID;
-            vehicle = "B_UAV_02_CAS_F";
+            vehicle = "O_UAV_02_CAS_F";
             rank = "PRIVATE";
             position[] = {-5,-5,0};
         };

@@ -30,7 +30,7 @@ class CfgVehicles
         scopeCurator=2;
         scope=2;
         side=0;
-        crew = "OCI_O_OCLF_A_W_Soldier";
+        crew = "OCI_O_OCLF_A_W_Soldier_Crew";
         hiddenSelectionsTextures[] = {
             "a3\Armor_F_Tank\AFV_Wheeled_01\data\afv_wheeled_01_EXT1_green_CO.paa",
             "a3\Armor_F_Tank\AFV_Wheeled_01\data\afv_wheeled_01_EXT2_green_CO.paa",

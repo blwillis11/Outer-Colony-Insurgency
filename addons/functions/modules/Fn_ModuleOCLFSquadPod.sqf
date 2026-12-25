@@ -3,11 +3,14 @@ if !isServer exitWith {};
 _logic = _this select 0;
 _units = [];
 
-// Wait until the module object exists. The original waited for isNull which
-// could return true too early; waitUntil expects a condition block without extra braces.
-waitUntil {
-	!isNull _logic
-}; // wait until module is present (pelican colour set or other init)
+// In Zeus, wait until "Drop!" is pressed in the module's window. Eden modules start right away.
+if (typeOf _logic == "OCI_OCLFSquadDrop") then {
+	waitUntil {
+		!isNil {
+			_logic getVariable "finalWaypoint"
+		} || isNull _logic
+	};
+};
 
 if (isNull _logic) exitWith {}; // exit if module is deleted during wait
 

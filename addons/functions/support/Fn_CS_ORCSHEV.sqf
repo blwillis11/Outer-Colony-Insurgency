@@ -108,7 +108,7 @@ private _wayPoint =_group addWaypoint [_pos, 0];
 
 _wayPoints apply {
 	private _wayPointPos = getMarkerPos _x;
-	if (str _wayPointPos != "[0, 0, 0]") then {
+	if (_wayPointPos isNotEqualTo [0, 0, 0]) then {
 		private _wayPointX = _group addWaypoint [_wayPointPos, 0];
 	};
 };

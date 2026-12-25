@@ -4,7 +4,7 @@ class CfgGroups
     {
         class OCI_10MEB
         {
-            name = "[OCI] 10th Marine Expeditionary Forces";
+            name = "[OCI] 23rd Marine Battalion";
             class Marine_Infantry
             {
                 name = "Marine Infantry";

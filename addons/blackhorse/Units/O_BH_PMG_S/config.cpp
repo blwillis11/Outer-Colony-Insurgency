@@ -10,16 +10,20 @@ class CfgPatches
 			Q(DOUBLES(PCLASSTYPE,Soldier)),
 			Q(DOUBLES(PCLASSTYPE,Soldier_AR)),
 			Q(DOUBLES(PCLASSTYPE,Soldier_Medic)),
+			Q(DOUBLES(PCLASSTYPE,Soldier_Engineer)),
 			Q(DOUBLES(PCLASSTYPE,Soldier_Exp)),
 			Q(DOUBLES(PCLASSTYPE,Soldier_GL)),
 			Q(DOUBLES(PCLASSTYPE,Soldier_M)),
 			Q(DOUBLES(PCLASSTYPE,Soldier_AA)),
 			Q(DOUBLES(PCLASSTYPE,Soldier_AT)),
-			Q(DOUBLES(PCLASSTYPE,Soldier_Officer)),
+			Q(DOUBLES(PCLASSTYPE,Officer)),
+			Q(DOUBLES(PCLASSTYPE,Soldier_RTO)),
 			Q(DOUBLES(PCLASSTYPE,Soldier_SL)),
 			Q(DOUBLES(PCLASSTYPE,Soldier_TL)),
 			Q(DOUBLES(PCLASSTYPE,Soldier_Sniper)),
-			Q(DOUBLES(PCLASSTYPE,Soldier_Spotter))
+			Q(DOUBLES(PCLASSTYPE,Soldier_Spotter)),
+			Q(DOUBLES(PCLASSTYPE,Soldier_Crew)),
+			Q(DOUBLES(PCLASSTYPE,Soldier_Pilot))
 		};
 
 		// Used for forcing load order
@@ -27,3 +31,4 @@ class CfgPatches
 	};
 };
 #include "CfgVehicles.hpp"
+#include "\z\OCI\addons\blackhorse\CfgGroups.hpp"

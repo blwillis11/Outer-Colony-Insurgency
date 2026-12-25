@@ -5,6 +5,37 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+### Added
+
+- Peacekeepers: Squad Lead, Autorifleman, Rifleman (AT), Grenadier, Marksman, Engineer, Checkpoint Guard and Crewman, plus six new groups
+- Militia (both sides): Leader, Medic, MG, AT, Engineer and Scout, plus the first militia groups
+- Blackhorse: Engineer and Radio Operator
+- Peacekeepers: the M12A, M831A and M41 Warthogs have their own white paint with a blue stripe and vehicle numbers
+- Peacekeepers: the three M1087 Stallions are white with a blue stripe; the medical one has a red stripe and a white cover
+- Blackhorse: the MRAP and LSVs are black with M81 camo sides and a white horse head
+- Blackhorse: the M411 and both Falcons are black with M81 camo, the horse head and BPG 13
+- Militia (both sides): the offroads, vans, jeep and quadbike spawn in worn yellow, teal or primer brown, picked at random, with the green sun (independent) or the red OCLF fist (OPFOR); the mortar is primer brown
+- OCLF Army: all 12 ground vehicles spawn in their region's camo (Woodland, Desert, Arctic, Tropic) with OCLF logos and accents in the OCLF blue-green
+- OCLF Army and Blackhorse: Crewman and Pilot units
+- ORCS: Rifleman (AT), Ammo Bearer, Assistant AT and UAV Operator, so all ORCS squads load complete
+- Mission: Road to Agia Marina, a short single player ambush on Stratis with Peacekeepers against the OPFOR Militia. In the Scenarios menu, or start it with `hemtt launch ambush`
+- Vehicle groups: motorized and support groups for the Peacekeepers and Militia; motorized, mechanized and air groups for Blackhorse; Warthog patrol, Warthog transport squad and supply convoy for the OCLF
+- Ready-made bases for Eden and Zeus (Compositions > Empty > [OCI] Outer Colony Insurgency): Peacekeeper Checkpoint, Militia Camp (independent and OPFOR) and OCLF Outpost (Woodland, Desert, Arctic, Tropic)
+- Flagpoles for the Peacekeepers and the OPFOR Militia
+
+### Fixed
+
+- Vehicle crews: crewmen in armor, pilots in aircraft, medics in the Peacekeeper medical truck, engineers in the Militia repair offroad
+- Falcon door gunners are now Blackhorse or OCLF crewmen instead of UNSC or URF ones
+- OCLF unmanned launchers and radars are run by AI again instead of riflemen
+- Peacekeeper vehicles are listed in `units[]`, so Zeus can place them
+- OCLF groups: recon and EOD groups named units that don't exist, drone teams used NATO drones, and the Warthog AT, AA and MG teams had more people than seats
+- OCLF Army Assistant AT now carries AT rockets instead of AA ones
+- Blackhorse groups now load and use units that exist
+- Blackhorse armed LSV is now based on `B_LSV_01_armed_F`; the class it used is not in the game
+- Blackhorse units no longer inherit an undefined vest and uniforms
+
 ##[1.2.0] - 10-01-2026
 ### Added
 

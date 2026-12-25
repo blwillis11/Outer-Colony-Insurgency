@@ -38,6 +38,6 @@ class CfgVehicles
             "a3\air_f_jets\plane_fighter_04\data\Numbers\Fighter_04_number_04_ca.paa",
             "a3\air_f_jets\plane_fighter_04\data\Numbers\Fighter_04_number_08_ca.paa"
         };
-        crew = "OCI_O_OCLF_A_W_Soldier";
+        crew = "OCI_O_OCLF_A_W_Soldier_Pilot";
     };
 };

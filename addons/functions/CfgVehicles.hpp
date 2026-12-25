@@ -215,57 +215,57 @@ class CfgVehicles
                     class n3
                     {
                         name="ORCS Rifleman (AR)";
-                        value="OCLF_ORCS_Rifleman";
+                        value="OCI_O_OCLF_A_O_Soldier";
                     };
                     class n4
                     {
                         name="ORCS Rifleman (AT)";
-                        value="OCLF_ORCS_Rifleman_AT";
+                        value="OCI_O_OCLF_A_O_Soldier_AT";
                     };
                     class n5
                     {
                         name="ORCS Autorifleman";
-                        value="OCLF_ORCS_Autorifleman";
+                        value="OCI_O_OCLF_A_O_Soldier_AR";
                     };
                     class n6
                     {
                         name="ORCS Marksman";
-                        value="OCLF_ORCS_Marksman";
+                        value="OCI_O_OCLF_A_O_Soldier_M";
                     };
                     class n7
                     {
                         name="ORCS Grenadier";
-                        value="OCLF_ORCS_Grenadier";
+                        value="OCI_O_OCLF_A_O_Soldier_GL";
                     };
                     class n8
                     {
                         name="ORCS Sniper";
-                        value="OCLF_ORCS_Sniper";
+                        value="OCI_O_OCLF_A_O_Soldier_Sniper";
                     };
                     class n9
                     {
                         name="ORCS Rifleman (BR)";
-                        value="OCLF_ORCS_Rifleman_BR";
+                        value="OCI_O_OCLF_A_O_Soldier";
                     };
                     class n10
                     {
                         name="ORCS Spotter";
-                        value="OCLF_ORCS_Spotter";
+                        value="OCI_O_OCLF_A_O_Soldier_Spotter";
                     };
                     class n11
                     {
                         name="ORCS Team Lead";
-                        value="OCLF_ORCS_TeamLead";
+                        value="OCI_O_OCLF_A_O_Soldier_TL";
                     };
                     class n12
                     {
                         name="ORCS Medic";
-                        value="OCLF_ORCS_Medic";
+                        value="OCI_O_OCLF_A_O_Soldier_Medic";
                     };
                     class n13
                     {
                         name="ORCS Marksman";
-                        value="OCLF_ORCS_Marksman";
+                        value="OCI_O_OCLF_A_O_Soldier_M";
                     };
                 };
             };
@@ -439,7 +439,7 @@ class CfgVehicles
                     };
                     class n3
                     {
-                        name="10th MEB Pelican";
+                        name="23rd Marines Pelican";
                         value="10th";
                         default=1;
                     };
@@ -495,7 +495,7 @@ class CfgVehicles
                     class n3
                     {
                         name="Side: Independent";
-                        value="INDEPENDENT ";
+                        value="INDEPENDENT";
                     };
                     class n4
                     {
@@ -540,7 +540,7 @@ class CfgVehicles
                     };
                     class n3
                     {
-                        name="10th MEB";
+                        name="23rd Marines";
                         value="10th MEB";
                         default=1;
                     };
@@ -591,7 +591,7 @@ class CfgVehicles
                     class n3
                     {
                         name="Patrol Around Final Waypoint";
-                        value="patrol ";
+                        value="patrol";
                     };
                 };
             };

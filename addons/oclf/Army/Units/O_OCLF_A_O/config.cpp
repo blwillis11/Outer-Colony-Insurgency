@@ -19,7 +19,11 @@ class CfgPatches
 			Q(DOUBLES(PFACTION,Soldier_TL)),
 			Q(DOUBLES(PFACTION,Soldier_Sniper)),
 			Q(DOUBLES(PFACTION,Soldier_Spotter)),
-			Q(DOUBLES(PFACTION,Officer))
+			Q(DOUBLES(PFACTION,Officer)),
+			Q(DOUBLES(PFACTION,Soldier_LAT)),
+			Q(DOUBLES(PFACTION,Soldier_A)),
+			Q(DOUBLES(PFACTION,Soldier_AAT)),
+			Q(DOUBLES(PFACTION,Soldier_UAV))
 		};
 
 		// Used for forcing load order

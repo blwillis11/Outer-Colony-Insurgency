@@ -33,7 +33,7 @@ class CfgVehicles
         scopeCurator=2;
         scope=2;
         side=0;
-        crew = "OCI_O_OCLF_A_W_Soldier";
+        crew = "OCI_O_OCLF_A_W_Soldier_Crew";
         hiddenSelectionsTextures[] = {
             "\z\OCI\addons\vehicles\tracked\Viper\Data\Decal_ca.paa",
             "\OPTRE_Vehicles_Tracked2\M700_Viper\data\camoPolar_ca.paa",
