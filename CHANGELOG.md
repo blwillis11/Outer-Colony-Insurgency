@@ -26,6 +26,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Ready-made bases for Eden and Zeus (Compositions > Empty > [OCI] Outer Colony Insurgency): Peacekeeper Checkpoint, Militia Camp (independent and OPFOR) and OCLF Outpost (Woodland, Desert, Arctic, Tropic)
 - Flagpoles for the Peacekeepers and the OPFOR Militia
 - Propaganda and sign props for Eden and Zeus ([OCI] Objects): Militia posters, graffiti and banners for both sides, and Peacekeeper notices, checkpoint signs and a notice board
+- More props for Eden and Zeus ([OCI] Objects): OCLF and Air Assault Corps posters, stencils, crate markings and signs; 23rd Marines posters and base signs; Blackhorse billboards, signs and hiring posters; ORCS calling cards and tags; wanted posters; shop signs, street signs and ads for colony towns; and torn, burned or shot copies of the posters, notices and signs
+- Flags for the 23rd Marines, Air Assault Corps, Blackhorse and ORCS
 - Militia intel items for Eden and Zeus ([OCI] Objects > Militia Intel): laptop, map, documents and radio. Players hold a key to take them, and their side gets the text on the map screen. In Eden, each item can have its own title and text, and can be made an objective
 - Militia radio chatter: ten recorded conversations with subtitles, played by the Militia radio or by the new `[OCI] Militia Radio Chatter` module
 - 23rd Marine Battalion (was the 10th MEB): new faction name and shoulder patch. Class names are unchanged, so existing missions keep working
