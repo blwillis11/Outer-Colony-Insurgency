@@ -12,7 +12,7 @@ The main insurrectionist force, the Outer Colony Liberation Front.
 [*]12 ground vehicles in each region's camo: Bearcat IFV, APC, FSV and SHORAD, M700 Viper light tank, M705 Porcupine, MAP118 Alpaca artillery, covered MT13 truck and four Warthogs
 [*]Wren drones in every region's colors
 [*][b]ORCS[/b], the Orbital Recon Commando Shocktroops
-[*][b]Air Assault Corps[/b] raiders
+[*][b]Air Assault Corps[/b] raiders with their own groups
 [*]Shared OCI vehicles: Pelican, Falcons, Dragonfly, Mallard, Duckling, patrol boats, anti-air and missile systems, radars and static weapons
 [/list]
 
@@ -48,6 +48,8 @@ Colonists with whatever they could find.
 [h1]For mission makers[/h1]
 [list]
 [*][b]Ready-made bases[/b] in Compositions > Empty > [OCI] Outer Colony Insurgency: a Peacekeeper checkpoint, militia camps for both sides and an OCLF outpost for each region
+[*][b]Militia intel items[/b]: a laptop, map, documents and radio that players can pick up, each with its own title and text in Eden, and usable as objectives
+[*][b]Militia radio chatter[/b]: ten conversations in synthetic voices with subtitles, played by the radio item or a module
 [*][b]Modules[/b]: Pelican air assault, ORCS drop, OCLF squad drop and HEV drop
 [*][b]Flags and spray logos[/b] for dressing up a map
 [/list]

@@ -1,3 +1,4 @@
+[h1]Version 1.3.0[/h1]
 [b]New[/b]
 [list]
 [*]Vehicle paint for the OCLF Army (Woodland, Desert, Arctic, Tropic), Peacekeepers, Militia and Blackhorse
@@ -5,12 +6,14 @@
 [*]Vehicles and vehicle groups for the Marines, who are now the 23rd Marine Battalion. Existing missions keep working
 [*]Vehicle groups for the OCLF, Peacekeepers, Militia and Blackhorse
 [*]Seven ready-made bases for Eden and Zeus
+[*]Ready-made groups for the OCLF Air Assault Corps
+[*]Militia intel items (laptop, map, documents, radio) that players can collect, and Militia radio chatter with a module to play it
 [*]Road to Agia Marina, a single player ambush mission on Stratis
 [/list]
 [b]Fixed[/b]
 [list]
 [*]Vehicles now spawn with the right crews
-[*]Peacekeeper vehicles can be placed by Zeus
+[*]Many units, vehicles and emplacements that were missing for Zeus now show up
 [*]OCLF and Blackhorse groups that used missing or wrong units
 [*]Several bugs in the Pelican air assault, OCLF squad drop and ORCS drop modules
 [/list]

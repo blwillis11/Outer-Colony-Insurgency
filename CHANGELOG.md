@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [1.3.0] - 2026-12-25
 ### Added
 
 - Peacekeepers: Squad Lead, Autorifleman, Rifleman (AT), Grenadier, Marksman, Engineer, Checkpoint Guard and Crewman, plus six new groups
@@ -25,10 +27,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Flagpoles for the Peacekeepers and the OPFOR Militia
 - Militia intel items for Eden and Zeus ([OCI] Objects > Militia Intel): laptop, map, documents and radio. Players hold a key to take them, and their side gets the text on the map screen. In Eden, each item can have its own title and text, and can be made an objective
 - Militia radio chatter: ten recorded conversations with subtitles, played by the Militia radio or by the new `[OCI] Militia Radio Chatter` module
+- 23rd Marine Battalion (was the 10th MEB): new faction name and shoulder patch. Class names are unchanged, so existing missions keep working
+- 23rd Marine Battalion: Warthogs, Stallions, M411 and Falcons, with Crewman and Pilot units and motorized, mechanized and air groups
+- Peacekeepers: MH-144 transport Falcon, Pilot and Air Team
+- Militia (both sides): more variety in their randomized clothing
+- OCLF Air Assault Corps: ready-made groups
+- OCLF Army (Arctic): snow camo net for the Alpaca
 
 ### Fixed
 
 - Zeus: OCLF Army emplacements and radars, the Marine Team Leads and the OCLF spray logos can now be placed by a Zeus; OCLF and Blackhorse soldiers and the Wren drones are explicitly shown to Zeus
+- Modules: Pelican air assault (squads, final waypoint and the Independent side), OCLF squad drop and ORCS drop
 - Vehicle crews: crewmen in armor, pilots in aircraft, medics in the Peacekeeper medical truck, engineers in the Militia repair offroad
 - Falcon door gunners are now Blackhorse or OCLF crewmen instead of UNSC or URF ones
 - OCLF unmanned launchers and radars are run by AI again instead of riflemen
@@ -39,7 +48,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Blackhorse armed LSV is now based on `B_LSV_01_armed_F`; the class it used is not in the game
 - Blackhorse units no longer inherit an undefined vest and uniforms
 
-##[1.2.0] - 10-01-2026
+## [1.2.0] - 2026-10-01
 ### Added
 
 - Wren drones — Variants added for OCLF Army
