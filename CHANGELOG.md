@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Vehicle groups: motorized and support groups for the Peacekeepers and Militia; motorized, mechanized and air groups for Blackhorse; Warthog patrol, Warthog transport squad and supply convoy for the OCLF
 - Ready-made bases for Eden and Zeus (Compositions > Empty > [OCI] Outer Colony Insurgency): Peacekeeper Checkpoint, Militia Camp (independent and OPFOR) and OCLF Outpost (Woodland, Desert, Arctic, Tropic)
 - Flagpoles for the Peacekeepers and the OPFOR Militia
+- Propaganda and sign props for Eden and Zeus ([OCI] Objects): Militia posters, graffiti and banners for both sides, and Peacekeeper notices, checkpoint signs and a notice board
 - Militia intel items for Eden and Zeus ([OCI] Objects > Militia Intel): laptop, map, documents and radio. Players hold a key to take them, and their side gets the text on the map screen. In Eden, each item can have its own title and text, and can be made an objective
 - Militia radio chatter: ten recorded conversations with subtitles, played by the Militia radio or by the new `[OCI] Militia Radio Chatter` module
 - 23rd Marine Battalion (was the 10th MEB): new faction name and shoulder patch. Class names are unchanged, so existing missions keep working
@@ -48,6 +49,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Modules: Pelican air assault (squads, final waypoint and the Independent side), OCLF squad drop and ORCS drop
 - Vehicle crews: crewmen in armor, pilots in aircraft, medics in the Peacekeeper medical truck, engineers in the Militia repair offroad
 - Falcon door gunners are now Blackhorse or OCLF crewmen instead of UNSC or URF ones
+- Militia laptop and documents (intel items) no longer show with a color tint
 - OCLF unmanned launchers and radars are run by AI again instead of riflemen
 - Peacekeeper vehicles are listed in `units[]`, so Zeus can place them
 - OCLF groups: recon and EOD groups named units that don't exist, drone teams used NATO drones, and the Warthog AT, AA and MG teams had more people than seats
