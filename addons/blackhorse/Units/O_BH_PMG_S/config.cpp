@@ -23,7 +23,12 @@ class CfgPatches
 			Q(DOUBLES(PCLASSTYPE,Soldier_Sniper)),
 			Q(DOUBLES(PCLASSTYPE,Soldier_Spotter)),
 			Q(DOUBLES(PCLASSTYPE,Soldier_Crew)),
-			Q(DOUBLES(PCLASSTYPE,Soldier_Pilot))
+			Q(DOUBLES(PCLASSTYPE,Soldier_Pilot)),
+			Q(DOUBLES(PCLASSTYPE,VIP_Lead)),
+			Q(DOUBLES(PCLASSTYPE,VIP_Bodyguard)),
+			Q(DOUBLES(PCLASSTYPE,VIP_Bodyguard_Close)),
+			Q(DOUBLES(PCLASSTYPE,VIP_Medic)),
+			Q(DOUBLES(PCLASSTYPE,VIP_Client))
 		};
 
 		// Used for forcing load order

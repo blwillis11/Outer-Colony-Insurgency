@@ -397,4 +397,92 @@ class CfgVehicles {
         linkedItems[] = {"TCP_V_M43A_Pads_1_White","H_PilotHelmetHeli_B","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
         respawnLinkedItems[] = {"TCP_V_M43A_Pads_1_White","H_PilotHelmetHeli_B","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
     };
+    class OCI_Peacekeeper_Riot_Guard: OCI_PKBase
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Peacekeeper Riot Guard (Shield)";
+        editorSubcategory = "OCI_Riot_EdSubCat";
+        icon = "iconMan";
+        role = "Rifleman";
+        facewear = "";
+        attendant = 0;
+        engineer = 0;
+        canDeactivateMines = 0;
+        backpack = "";
+        weapons[] = {"OCI_M6G_Riot_Shield_PK","Throw","Put"};
+        respawnWeapons[] = {"OCI_M6G_Riot_Shield_PK","Throw","Put"};
+        magazines[] = {"OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_M2_Smoke","OPTRE_M2_Smoke"};
+        respawnMagazines[] = {"OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_M2_Smoke","OPTRE_M2_Smoke"};
+        linkedItems[] = {"TCP_V_M43A_Pads_1_White","PK_H_Helmet_CH43A_Standard","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"TCP_V_M43A_Pads_1_White","PK_H_Helmet_CH43A_Standard","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        items[] = {"ACE_EarPlugs","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_packingBandage","ACE_packingBandage","OPTRE_Biofoam","OPTRE_Biofoam","OPTRE_Biofoam"};
+        respawnItems[] = {"ACE_EarPlugs","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_packingBandage","ACE_packingBandage","OPTRE_Biofoam","OPTRE_Biofoam","OPTRE_Biofoam"};
+    };
+    class OCI_Peacekeeper_Riot_Lead: OCI_PKBase
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Peacekeeper Riot Team Lead";
+        editorSubcategory = "OCI_Riot_EdSubCat";
+        icon = "iconManLeader";
+        role = "Rifleman";
+        facewear = "";
+        attendant = 0;
+        engineer = 0;
+        canDeactivateMines = 0;
+        backpack = "";
+        weapons[] = {"OCI_M7_SMG","OPTRE_M6G_SF","OPTRE_Binoculars","Throw","Put"};
+        respawnWeapons[] = {"OCI_M7_SMG","OPTRE_M6G_SF","OPTRE_Binoculars","Throw","Put"};
+        magazines[] = {"OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_M2_Smoke","OPTRE_M2_Smoke","OPTRE_M2_Smoke_Green"};
+        respawnMagazines[] = {"OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","OCI_48Rnd_5x23Caseless_FMJ_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_M2_Smoke","OPTRE_M2_Smoke","OPTRE_M2_Smoke_Green"};
+        linkedItems[] = {"TCP_V_M43A_Pads_1_White","PK_H_Helmet_CH43A_Standard","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"TCP_V_M43A_Pads_1_White","PK_H_Helmet_CH43A_Standard","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        items[] = {"ACE_EarPlugs","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_packingBandage","ACE_packingBandage","OPTRE_Biofoam","OPTRE_Biofoam","OPTRE_Biofoam"};
+        respawnItems[] = {"ACE_EarPlugs","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_packingBandage","ACE_packingBandage","OPTRE_Biofoam","OPTRE_Biofoam","OPTRE_Biofoam"};
+    };
+    class OCI_Peacekeeper_Riot_Grenadier: OCI_PKBase
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Peacekeeper Riot Grenadier (Smoke)";
+        editorSubcategory = "OCI_Riot_EdSubCat";
+        icon = "iconMan";
+        role = "Grenadier";
+        facewear = "";
+        attendant = 0;
+        engineer = 0;
+        canDeactivateMines = 0;
+        backpack = "TCP_B_M2_Buttpack_White";
+        weapons[] = {"OCI_MA40GL","OPTRE_M6G_SF","Throw","Put"};
+        respawnWeapons[] = {"OCI_MA40GL","OPTRE_M6G_SF","Throw","Put"};
+        magazines[] = {"OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_1Rnd_40mm_Shell_Smoke_White","OCI_1Rnd_40mm_Shell_Smoke_White","OCI_1Rnd_40mm_Shell_Smoke_White","OCI_1Rnd_40mm_Shell_Smoke_White","OCI_1Rnd_40mm_Shell_Smoke_White","OCI_1Rnd_40mm_Shell_Smoke_White","OCI_1Rnd_40mm_Shell_Smoke_White","OCI_1Rnd_40mm_Shell_Smoke_White","OCI_1Rnd_40mm_Shell_Smoke_White","OCI_1Rnd_40mm_Shell_Smoke_White","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_M2_Smoke","OPTRE_M2_Smoke"};
+        respawnMagazines[] = {"OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_32Rnd_762x51_Mag","OCI_1Rnd_40mm_Shell_Smoke_White","OCI_1Rnd_40mm_Shell_Smoke_White","OCI_1Rnd_40mm_Shell_Smoke_White","OCI_1Rnd_40mm_Shell_Smoke_White","OCI_1Rnd_40mm_Shell_Smoke_White","OCI_1Rnd_40mm_Shell_Smoke_White","OCI_1Rnd_40mm_Shell_Smoke_White","OCI_1Rnd_40mm_Shell_Smoke_White","OCI_1Rnd_40mm_Shell_Smoke_White","OCI_1Rnd_40mm_Shell_Smoke_White","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_M2_Smoke","OPTRE_M2_Smoke"};
+        linkedItems[] = {"TCP_V_M43A_BaseSec_3_White","PK_H_Helmet_CH43A_Standard","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"TCP_V_M43A_BaseSec_3_White","PK_H_Helmet_CH43A_Standard","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        items[] = {"ACE_EarPlugs","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_packingBandage","ACE_packingBandage","OPTRE_Biofoam","OPTRE_Biofoam","OPTRE_Biofoam"};
+        respawnItems[] = {"ACE_EarPlugs","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_packingBandage","ACE_packingBandage","OPTRE_Biofoam","OPTRE_Biofoam","OPTRE_Biofoam"};
+    };
+    class OCI_Peacekeeper_Riot_Shotgunner: OCI_PKBase
+    {
+        scope = 2;
+        scopeCurator = 2;
+        displayName = "[OCI] Peacekeeper Riot Shotgunner";
+        editorSubcategory = "OCI_Riot_EdSubCat";
+        icon = "iconMan";
+        role = "Rifleman";
+        facewear = "";
+        attendant = 0;
+        engineer = 0;
+        canDeactivateMines = 0;
+        backpack = "TCP_B_M2_Buttpack_White";
+        weapons[] = {"OCI_M45","OPTRE_M6G_SF","Throw","Put"};
+        respawnWeapons[] = {"OCI_M45","OPTRE_M6G_SF","Throw","Put"};
+        magazines[] = {"OCI_6Rnd_12Gauge_Pellets","OCI_6Rnd_12Gauge_Pellets","OCI_6Rnd_12Gauge_Pellets","OCI_6Rnd_12Gauge_Pellets","OCI_6Rnd_12Gauge_Pellets","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_M2_Smoke"};
+        respawnMagazines[] = {"OCI_6Rnd_12Gauge_Pellets","OCI_6Rnd_12Gauge_Pellets","OCI_6Rnd_12Gauge_Pellets","OCI_6Rnd_12Gauge_Pellets","OCI_6Rnd_12Gauge_Pellets","OPTRE_8Rnd_127x40_Mag","OPTRE_8Rnd_127x40_Mag","OPTRE_M2_Smoke"};
+        linkedItems[] = {"TCP_V_M43A_Pads_1_White","PK_H_Helmet_CH43A_Standard","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"TCP_V_M43A_Pads_1_White","PK_H_Helmet_CH43A_Standard","ItemMap","ItemGPS","ItemRadio","ItemCompass","ItemWatch"};
+        items[] = {"ACE_EarPlugs","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_packingBandage","ACE_packingBandage","OPTRE_Biofoam","OPTRE_Biofoam","OPTRE_Biofoam"};
+        respawnItems[] = {"ACE_EarPlugs","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_elasticBandage","ACE_packingBandage","ACE_packingBandage","OPTRE_Biofoam","OPTRE_Biofoam","OPTRE_Biofoam"};
+    };
 };

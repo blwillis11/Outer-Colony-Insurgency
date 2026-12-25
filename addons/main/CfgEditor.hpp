@@ -152,4 +152,20 @@ class CfgEditorSubcategories
     {
         displayName = "Radar Systems";
     };
+    class OCI_Riot_EdSubCat
+    {
+        displayName = "Riot Control";
+    };
+    class OCI_Recon_EdSubCat
+    {
+        displayName = "Recon";
+    };
+    class OCI_Engineer_EdSubCat
+    {
+        displayName = "Combat Engineers";
+    };
+    class OCI_Bombs_EdSubCat
+    {
+        displayName = "Militia Bombs";
+    };
 };

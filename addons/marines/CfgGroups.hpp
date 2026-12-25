@@ -224,6 +224,164 @@ class CfgGroups
                     };
                 };
             };
+
+            class Marine_Recon
+            {
+                name = "Marine Recon";
+
+                class OCI_Marine_Recon_Team
+                {
+                    name = "[OCI] Marine Recon Team";
+                    side = 1;
+                    faction = "OCI_10MEB_Fac";
+                    icon = "\A3\ui_f\data\map\markers\nato\b_recon.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 1;
+                        vehicle = "OCI_Marine_Recon_Lead";
+                    };
+
+                    class Unit1
+                    {
+                        position[] = {5,-5,0};
+                        rank = "CORPORAL";
+                        side = 1;
+                        vehicle = "OCI_Marine_Recon_Marine";
+                    };
+
+                    class Unit2
+                    {
+                        position[] = {-5,-5,0};
+                        rank = "PRIVATE";
+                        side = 1;
+                        vehicle = "OCI_Marine_Recon_Marine";
+                    };
+
+                    class Unit3
+                    {
+                        position[] = {10,-10,0};
+                        rank = "PRIVATE";
+                        side = 1;
+                        vehicle = "OCI_Marine_Recon_Corpsman";
+                    };
+                };
+
+                class OCI_Marine_Scout_Sniper_Team
+                {
+                    name = "[OCI] Marine Scout Sniper Team";
+                    side = 1;
+                    faction = "OCI_10MEB_Fac";
+                    icon = "\A3\ui_f\data\map\markers\nato\b_recon.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 1;
+                        vehicle = "OCI_Marine_Scout_Sniper";
+                    };
+
+                    class Unit1
+                    {
+                        position[] = {5,-5,0};
+                        rank = "CORPORAL";
+                        side = 1;
+                        vehicle = "OCI_Marine_Scout_Spotter";
+                    };
+                };
+            };
+
+            class Marine_Engineers
+            {
+                name = "Marine Combat Engineers";
+
+                class OCI_Marine_Combat_Engineer_Team
+                {
+                    name = "[OCI] Marine Combat Engineer Team";
+                    side = 1;
+                    faction = "OCI_10MEB_Fac";
+                    icon = "\A3\ui_f\data\map\markers\nato\b_maint.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 1;
+                        vehicle = "OCI_Marine_Engineer_Lead";
+                    };
+
+                    class Unit1
+                    {
+                        position[] = {5,-5,0};
+                        rank = "CORPORAL";
+                        side = 1;
+                        vehicle = "OCI_Marine_Combat_Engineer";
+                    };
+
+                    class Unit2
+                    {
+                        position[] = {-5,-5,0};
+                        rank = "PRIVATE";
+                        side = 1;
+                        vehicle = "OCI_Marine_Breacher";
+                    };
+
+                    class Unit3
+                    {
+                        position[] = {10,-10,0};
+                        rank = "PRIVATE";
+                        side = 1;
+                        vehicle = "OCI_Marine_Mine_Specialist";
+                    };
+                };
+
+                class OCI_Marine_Breach_Team
+                {
+                    name = "[OCI] Marine Breach Team";
+                    side = 1;
+                    faction = "OCI_10MEB_Fac";
+                    icon = "\A3\ui_f\data\map\markers\nato\b_maint.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 1;
+                        vehicle = "OCI_Marine_Engineer_Lead";
+                    };
+
+                    class Unit1
+                    {
+                        position[] = {5,-5,0};
+                        rank = "CORPORAL";
+                        side = 1;
+                        vehicle = "OCI_Marine_Breacher";
+                    };
+
+                    class Unit2
+                    {
+                        position[] = {-5,-5,0};
+                        rank = "PRIVATE";
+                        side = 1;
+                        vehicle = "OCI_Marine_Breacher";
+                    };
+
+                    class Unit3
+                    {
+                        position[] = {10,-10,0};
+                        rank = "PRIVATE";
+                        side = 1;
+                        vehicle = "OCI_Marine_Rifleman";
+                    };
+                };
+            };
         };
     };
 };

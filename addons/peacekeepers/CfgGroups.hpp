@@ -347,6 +347,128 @@ class CfgGroups
                         vehicle = "OCI_Peacekeeper_Medic";
                     };
                 };
+
+                class OCI_Peacekeeper_Riot_Squad
+                {
+                    name = "[OCI] Peacekeeper Riot Squad";
+                    side = 2;
+                    faction = "OCI_Peacekeepers_Fac";
+                    icon = "\A3\ui_f\data\map\markers\nato\n_inf.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 2;
+                        vehicle = "OCI_Peacekeeper_Riot_Lead";
+                    };
+
+                    class Unit1
+                    {
+                        position[] = {-4,4,0};
+                        rank = "CORPORAL";
+                        side = 2;
+                        vehicle = "OCI_Peacekeeper_Riot_Guard";
+                    };
+
+                    class Unit2
+                    {
+                        position[] = {-2,4,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_Peacekeeper_Riot_Guard";
+                    };
+
+                    class Unit3
+                    {
+                        position[] = {0,4,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_Peacekeeper_Riot_Guard";
+                    };
+
+                    class Unit4
+                    {
+                        position[] = {2,4,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_Peacekeeper_Riot_Guard";
+                    };
+
+                    class Unit5
+                    {
+                        position[] = {4,4,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_Peacekeeper_Riot_Guard";
+                    };
+
+                    class Unit6
+                    {
+                        position[] = {-3,-1,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_Peacekeeper_Riot_Grenadier";
+                    };
+
+                    class Unit7
+                    {
+                        position[] = {3,-1,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_Peacekeeper_Riot_Shotgunner";
+                    };
+
+                    class Unit8
+                    {
+                        position[] = {0,-3,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_Peacekeeper_Medic";
+                    };
+                };
+
+                class OCI_Peacekeeper_Riot_Team
+                {
+                    name = "[OCI] Peacekeeper Riot Team";
+                    side = 2;
+                    faction = "OCI_Peacekeepers_Fac";
+                    icon = "\A3\ui_f\data\map\markers\nato\n_inf.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 2;
+                        vehicle = "OCI_Peacekeeper_Riot_Lead";
+                    };
+
+                    class Unit1
+                    {
+                        position[] = {-1.5,4,0};
+                        rank = "CORPORAL";
+                        side = 2;
+                        vehicle = "OCI_Peacekeeper_Riot_Guard";
+                    };
+
+                    class Unit2
+                    {
+                        position[] = {1.5,4,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_Peacekeeper_Riot_Guard";
+                    };
+
+                    class Unit3
+                    {
+                        position[] = {0,-2,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_Peacekeeper_Riot_Grenadier";
+                    };
+                };
             };
 
             class PK_Motorized
@@ -614,6 +736,36 @@ class CfgGroups
                         rank = "PRIVATE";
                         side = 2;
                         vehicle = "OCI_Peacekeeper_Rifleman";
+                    };
+                };
+            };
+
+            class PK_Naval
+            {
+                name = "Peacekeeper Naval";
+
+                class OCI_Peacekeeper_Boat_Patrol
+                {
+                    name = "[OCI] Peacekeeper Boat Patrol";
+                    side = 2;
+                    faction = "OCI_Peacekeepers_Fac";
+                    icon = "\A3\ui_f\data\map\markers\nato\n_naval.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 2;
+                        vehicle = "PK_Catfish_MG";
+                    };
+
+                    class Unit1
+                    {
+                        position[] = {15,-15,0};
+                        rank = "CORPORAL";
+                        side = 2;
+                        vehicle = "PK_Catfish_Unarmed";
                     };
                 };
             };

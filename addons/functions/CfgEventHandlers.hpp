@@ -3,3 +3,41 @@ class Extended_PostInit_EventHandlers {
         init = QUOTE(call COMPILE_FILE(XEH_postInit));
     };
 };
+
+class Extended_PreInit_EventHandlers
+{
+    class ADDON
+    {
+        init = "call OCI_fnc_gearPreInit";
+    };
+};
+
+// These also apply to the units based on the ones named here
+class Extended_InitPost_EventHandlers
+{
+    // ORCS and the 23rd's recon Marines use suppressors
+    class OCI_O_OCLF_A_O_Soldier_Base
+    {
+        class OCI_Suppressor
+        {
+            onRespawn = 1;
+            init = "_this call OCI_fnc_addSuppressor";
+        };
+    };
+    class OCI_Marine_Recon_Base
+    {
+        class OCI_Suppressor
+        {
+            onRespawn = 1;
+            init = "_this call OCI_fnc_addSuppressor";
+        };
+    };
+    class OCI_O_OCLF_A_AAC_Soldier_Air_Assault_PF
+    {
+        class OCI_Pathfinder
+        {
+            onRespawn = 1;
+            init = "_this call OCI_fnc_pathfinderInit";
+        };
+    };
+};

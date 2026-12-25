@@ -22,7 +22,16 @@ class CfgPatches {
             "OCI_ECH_Marine_Grenadier",
             "OCI_ECH_Marine_Autorifleman",
             "OCI_ECH_Marine_Sniper",
-            "OCI_ECH_Marine_Team_Lead"
+            "OCI_ECH_Marine_Team_Lead",
+            "OCI_Marine_Recon_Lead",
+            "OCI_Marine_Recon_Marine",
+            "OCI_Marine_Recon_Corpsman",
+            "OCI_Marine_Scout_Sniper",
+            "OCI_Marine_Scout_Spotter",
+            "OCI_Marine_Engineer_Lead",
+            "OCI_Marine_Combat_Engineer",
+            "OCI_Marine_Breacher",
+            "OCI_Marine_Mine_Specialist"
         }; 
         weapons[] = {
            

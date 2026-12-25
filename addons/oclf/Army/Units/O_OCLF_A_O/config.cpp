@@ -13,6 +13,7 @@ class CfgPatches
 			Q(DOUBLES(PFACTION,Soldier_Exp)),
 			Q(DOUBLES(PFACTION,Soldier_GL)),
 			Q(DOUBLES(PFACTION,Soldier_M)),
+			Q(DOUBLES(PFACTION,Soldier_Breacher)),
 			Q(DOUBLES(PFACTION,Soldier_AA)),
 			Q(DOUBLES(PFACTION,Soldier_AT)),
 			Q(DOUBLES(PFACTION,Soldier_SL)),

@@ -12,7 +12,9 @@ class CfgPatches
             "PK_m1087_stallion_unsc_resupply",
             "PK_m1087_stallion_unsc",
             "PK_m1087_stallion_unsc_medical",
-            "PK_OPTRE_MH_144_Falcon"
+            "PK_OPTRE_MH_144_Falcon",
+            "PK_Catfish_Unarmed",
+            "PK_Catfish_MG"
         };
         weapons[]=
         {
@@ -20,7 +22,8 @@ class CfgPatches
         requiredAddons[] =
         {
             "OCI_Peacekeepers",
-            "OPTRE_Vehicles_Air_Falcon"
+            "OPTRE_Vehicles_Air_Falcon",
+            "optre_catfish"
         };
     };
 };
@@ -187,6 +190,50 @@ class cfgVehicles
             "\OPTRE_Vehicles_Air\Falcon\data\falcon_glass_ca.paa",
             "\OPTRE_Vehicles_Air\Falcon\data\falcon_glass_ca.paa",
             "\z\OCI\addons\peacekeepers\data\vehicles\falcon\Falcon_Decal_CA.paa"
+        };
+        textureList[] = {};
+    };
+
+    class optre_catfish_unarmed_f;
+    class PK_Catfish_Unarmed: optre_catfish_unarmed_f
+    {
+        displayName="[OCI] M112 Wet Patrol Craft";
+        faction = "OCI_Peacekeepers_Fac";
+        editorCategory = "OCI_Peacekeepers_EdCat";
+        editorSubcategory = "EdSubcat_Boats";
+        scope = 2;
+        scopeCurator = 2;
+        side = 2;
+        crew = "OCI_Peacekeeper_Crewman";
+        typicalCargo[] = {"OCI_Peacekeeper_Rifleman"};
+        hiddenSelectionsTextures[] =
+        {
+            "\OPTRE_Vehicles\catfish\data\optre_catfish_boat_co.paa"
+        };
+        textureList[] = {};
+    };
+
+    class optre_catfish_mg_f;
+    class PK_Catfish_MG: optre_catfish_mg_f
+    {
+        displayName="[OCI] M112 Wet Patrol Craft (LAAG)";
+        faction = "OCI_Peacekeepers_Fac";
+        editorCategory = "OCI_Peacekeepers_EdCat";
+        editorSubcategory = "EdSubcat_Boats";
+        scope = 2;
+        scopeCurator = 2;
+        side = 2;
+        crew = "OCI_Peacekeeper_Crewman";
+        typicalCargo[] = {"OCI_Peacekeeper_Rifleman"};
+        hiddenSelectionsTextures[] =
+        {
+            "\OPTRE_Vehicles\catfish\data\optre_catfish_boat_co.paa",
+            "\OPTRE_Vehicles\catfish\data\optre_catfish_interior_co.paa",
+            "\OPTRE_Vehicles\catfish\data\optre_catfish_seats_co.paa",
+            "\OPTRE_Vehicles\catfish\data\optre_catfish_windscreen_ca.paa",
+            "\OPTRE_Vehicles\Warthog\data\snow\m12_turret_snow_co.paa",
+            "\OPTRE_Vehicles\warthog\data\turrets\sight_co.paa",
+            "\OPTRE_Vehicles\warthog\data\turrets\m12_turret_decals_ca.paa"
         };
         textureList[] = {};
     };

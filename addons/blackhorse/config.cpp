@@ -30,4 +30,8 @@ class CfgEditorSubcategories
 	{
 		displayName = QUOTE(Infantry);
 	};
+	class EdSubCat_O_BH_PMG_S_VIP
+	{
+		displayName = "VIP Protection";
+	};
 };

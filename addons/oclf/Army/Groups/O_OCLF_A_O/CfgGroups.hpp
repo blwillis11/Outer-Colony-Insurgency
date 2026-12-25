@@ -8,6 +8,7 @@ class CfgGroups
 
 			#include "..\CfgInfantry.hpp"
 			#include "..\CfgSpecOps.hpp"
+			#include "..\CfgORCS.hpp"
         };
     };
 };
