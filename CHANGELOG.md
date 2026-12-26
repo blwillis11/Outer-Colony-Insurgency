@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - HVAP-1: now a submachine gun with an 11 inch barrel and a short stock, firing .45 ACP from a new 32-round magazine
 - HVAP-1 (No Stock): a second, shorter version
 - HVAP-1: both versions and their magazine are in the arsenal
+- OCLF Army and ORCS: Medics carry the HVAP-1, and OCLF Army Crewmen and Pilots the HVAP-1 (No Stock), instead of the M7
 - HVAP-1: a bigger fire selector with S, 1 and A marks around it, which turns when you switch between single and auto; it sits on the receiver, above your thumb
 - HVAP-1: a window in both sides of the magazine shows the rounds, lined up with the count marks, and they go one by one as you shoot
 - HVAP-1: white see-through icons on the weapon HUD, like the other guns
@@ -28,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Peacekeepers: the Medic no longer carries pistol magazines without a pistol
 - The hidden M6G variant with sight and flashlight is a working weapon
 - OCLF radio sets and command tables and the Militia intel items support CBA event handlers
+- HVAP-1: the muzzle flash setting in its model.cfg is written so the newest HEMTT (1.25.0) builds the mod
 - HVAP-1: shots and casings leave from the right places, the charging handle has a full slide path, and it no longer asks for a magazine that does not exist
 
 ## [1.3.0] - 2026-12-25
