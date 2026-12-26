@@ -137,11 +137,13 @@ class OCI_6Rnd_12Gauge_Pellets: OPTRE_6Rnd_8Gauge_Pellets
 {
     displayname	= "[OCI] 6Rnd 12 Gauge Pellets";
     ammo = "OCI_12Gauge_Pellets";
+    initSpeed = 380; // 12 gauge speed, bullet speed also scales the damage
 };
 class OCI_6Rnd_12Gauge_Slugs: OPTRE_6Rnd_8Gauge_Slugs
 {
     displayname	= "[OCI] 6Rnd 12 Gauge Slugs";
     ammo = "OCI_12Gauge_Slugs";
+    initSpeed = 488;
 };
 class OCI_6Rnd_12Gauge_Smoke: OPTRE_6Rnd_8Gauge_Slugs
 {

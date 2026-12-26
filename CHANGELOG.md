@@ -35,6 +35,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Flagpoles for the Peacekeepers and the OPFOR Militia
 - Mission: Road to Agia Marina, a short single player ambush on Stratis, in the Scenarios menu
 
+### Changed
+
+- Weapons: the M7, M6C, M6J, HVAP-1, BR55, BR45, SRS99 and M45 do less damage, about 5% below similar vanilla guns
+
 ### Fixed
 
 - Ammo: soldiers in the 23rd Marines, OCLF Army, Blackhorse and Peacekeepers who had missing or wrong magazines, rockets or grenades now carry what fits their weapons

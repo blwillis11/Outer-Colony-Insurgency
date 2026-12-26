@@ -23,18 +23,27 @@ class OCI_B_762x51_HVAP: TCP_B_762x51_AP
 class TCP_B_95x40_Ball;
 class OCI_B_95x40_Ball: TCP_B_95x40_Ball
 {
-    hit = 13;
+    hit = 9;
 };
 
 // 12 gauge
+class B_12Gauge_Pellets_Submunition_Deploy;
+class OCI_12Gauge_Pellets_Deploy: B_12Gauge_Pellets_Submunition_Deploy
+{
+    hit = 2.42;
+};
 class OPTRE_8Gauge_Pellets;
 class OPTRE_8Gauge_Slugs;
 class OCI_12Gauge_Pellets: OPTRE_8Gauge_Pellets
 {
+    submunitionAmmo = "OCI_12Gauge_Pellets_Deploy";
+    submunitionConeType[] = {"poissondisc", 8}; // 8 pellets like a real 12 gauge shell, the 8 gauge one has 24
     model = "\A3\Weapons_f\Data\bullettracer\tracer_red";
 };
 class OCI_12Gauge_Slugs: OPTRE_8Gauge_Slugs
 {
+    hit = 40;
+    caliber = 1.037; // same penetration as the vanilla slug
     model = "\A3\Weapons_f\Data\bullettracer\tracer_red";
 };
 class OPTRE_12Gauge_Smoke;
@@ -48,18 +57,19 @@ class OCI_12Gauge_Smoke: OPTRE_12Gauge_Smoke
     fuseDistance = 0;
 };
 
-// .45 ACP, between the submachine gun rounds (6) and 7.62 (9)
+// .45 ACP
 class B_45ACP_Ball;
 class OCI_B_45ACP_Ball: B_45ACP_Ball
 {
-    hit = 7;
+    hit = 4.75;
 };
 
 // 5.23x23mm
 class TCP_B_5x23_Ball;
 class OCI_5x23_Caseless:TCP_B_5x23_Ball
 {
-    hit = 6;
+    hit = 5.35; // speed scales damage: this ends up 5% below the vanilla 9mm SMG
+    airFriction = -0.00211; // same as vanilla 9mm, the TCP round has no drag
 };
 
 // 12.7x40mm
@@ -67,7 +77,7 @@ class OCI_5x23_Caseless:TCP_B_5x23_Ball
 class TCP_B_127x30_Ball;
 class OCI_B_127x30_Ball:TCP_B_127x30_Ball
 {
-    hit = 6;
+    hit = 4.75;
 };
 
 // 14.5x114mm
@@ -75,7 +85,7 @@ class TCP_B_127x99_APFSDS;
 class OCI_B_127x99_APFSDS:TCP_B_127x99_APFSDS
 {
     caliber=4;
-    hit=23;
+    hit=22.8;
     ACE_ballisticCoefficients[]= {0.757};
     ACE_muzzleVelocities[] = {1400,1400};
     ACE_caliber=12.7;
