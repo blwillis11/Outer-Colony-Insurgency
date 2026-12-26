@@ -1,4 +1,4 @@
-// HVAP-1 sounds: .45 ACP, slower than sound, so no crack. Files in sounds\hvap1, made for this mod.
+// HVAP-1 sounds: .45 ACP, slower than sound, so no crack. Files in sounds\hvap1, cut from CC0 recordings, see the README there.
 class CfgSoundShaders
 {
 	class OCI_HVAP1_Closure_SoundShader

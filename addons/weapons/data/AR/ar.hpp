@@ -218,6 +218,7 @@ class OCI_HVAP1: OCI_MA37K
     {
         showToPlayer = 0;
         burst = 3;
+        burstRangeMax = 8; // 3 to 8 rounds, like the MA37K with ACE
         aiBurstTerminable = 1;
         aiRateOfFire = 2;
         aiRateOfFireDistance = 150;
@@ -232,6 +233,8 @@ class OCI_HVAP1: OCI_MA37K
     {
         showToPlayer = 0;
         requiredOpticType = 1;
+        reloadTime = 0.07;
+        dispersion = 0.00116;
         aiRateOfFire = 3;
         aiRateOfFireDistance = 300;
         minRange = 2;

@@ -1,8 +1,10 @@
 # HVAP-1 sounds
 
-Made in code for this mod (shaped noise and tones). No recordings or other people's audio are in these files.
-They can be used and shared under this mod's license.
+Cut from real recordings in The Free Firearm Sound Library by Ben Jaszczak, Brian Nelson, Kevin Heras and
+Matthew Nanney. The library is CC0 (public domain), so it can be used and shared freely, credit not required.
+https://opengameart.org/content/the-free-firearm-sound-library
 
-The loudness curves of the unsuppressed shots follow measurements of real .45 ACP shots (HK45) from the
-Certus Caliber Classification Gunshot Dataset (C3GD) by Sinclair Gurny and Ryan Quinn, CC BY 4.0,
-https://doi.org/10.48550/arXiv.2606.18135
+- Shots, distant shots and outdoor echoes: M1911 in .45 ACP
+- Suppressed shots: suppressed Walther PPQ, pitched down and softened
+- Reload: Carl Gustav M45 and AR-15 magazines and an AR-15 charging handle, timed to the gun's animation
+- Action clicks and empty click: Carl Gustav M45, AR-15 and M1911
