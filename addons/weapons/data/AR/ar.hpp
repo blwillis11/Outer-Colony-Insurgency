@@ -177,11 +177,12 @@ class OCI_HVAP1: OCI_MA37K
         dispersion = 0.001;
         recoil = "recoil_single_mk20";
         recoilProne = "recoil_single_prone_mk20";
-        minRange = 2;
-        minRangeProbab = 0.5;
-        midRange = 100;
+        // AI only: single shots start where the automatic modes run out, or AI never uses those
+        minRange = 80;
+        minRangeProbab = 0.3;
+        midRange = 150;
         midRangeProbab = 0.7;
-        maxRange = 200;
+        maxRange = 250;
         maxRangeProbab = 0.3;
     };
     class FullAuto: Mode_FullAuto
@@ -206,6 +207,8 @@ class OCI_HVAP1: OCI_MA37K
         dispersion = 0.00116;
         recoil = "recoil_auto_mk20";
         recoilProne = "recoil_auto_prone_mk20";
+        aiRateOfFire = 0.000001; // AI holds the trigger up close, like with the MA37K
+        aiRateOfFireDistance = 50;
         minRange = 0;
         minRangeProbab = 0.9;
         midRange = 15;
@@ -226,7 +229,7 @@ class OCI_HVAP1: OCI_MA37K
         minRangeProbab = 0.5;
         midRange = 60;
         midRangeProbab = 0.7;
-        maxRange = 120;
+        maxRange = 140;
         maxRangeProbab = 0.05;
     };
     class single_medium_optics1: Single
@@ -237,7 +240,7 @@ class OCI_HVAP1: OCI_MA37K
         dispersion = 0.00116;
         aiRateOfFire = 3;
         aiRateOfFireDistance = 300;
-        minRange = 2;
+        minRange = 100;
         minRangeProbab = 0.2;
         midRange = 200;
         midRangeProbab = 0.7;
@@ -249,7 +252,7 @@ class OCI_HVAP1: OCI_MA37K
         requiredOpticType = 2;
         aiRateOfFire = 5;
         aiRateOfFireDistance = 400;
-        minRange = 100;
+        minRange = 150;
         minRangeProbab = 0.1;
         midRange = 300;
         midRangeProbab = 0.6;
