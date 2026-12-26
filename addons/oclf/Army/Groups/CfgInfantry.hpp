@@ -28,7 +28,7 @@ class Infantry
         class Unit2
         {
             side = SIDE_ID;
-            vehicle = QUOTE(DOUBLES(FACTION,Soldier_LAT));
+            vehicle = QUOTE(DOUBLES(FACTION,Soldier));
             rank = "CORPORAL";
             position[] = {-5,-5,0};
         };
@@ -167,7 +167,7 @@ class Infantry
         class Unit3
         {
             side = SIDE_ID;
-            vehicle = QUOTE(DOUBLES(FACTION,Soldier_LAT));
+            vehicle = QUOTE(DOUBLES(FACTION,Soldier));
             rank = "PRIVATE";
             position[] = {10,-10,0};
         };
@@ -260,7 +260,7 @@ class Infantry
         class Unit0
         {
             side = SIDE_ID;
-            vehicle = QUOTE(DOUBLES(FACTION,Soldier_GL));
+            vehicle = QUOTE(DOUBLES(FACTION,Soldier_Spotter));
             rank = "CORPORAL";
             position[] = {0,0,0};
         };
@@ -305,7 +305,7 @@ class Infantry
         class Unit3
         {
             side = SIDE_ID;
-            vehicle = QUOTE(DOUBLES(FACTION,Soldier_LAT));
+            vehicle = QUOTE(DOUBLES(FACTION,Soldier_Spotter));
             rank = "CORPORAL";
             position[] = {10,-10,0};
         };
@@ -319,7 +319,7 @@ class Infantry
         class Unit5
         {
             side = SIDE_ID;
-            vehicle = QUOTE(DOUBLES(FACTION,Soldier_exp));
+            vehicle = QUOTE(DOUBLES(FACTION,Soldier_Sniper));
             rank = "PRIVATE";
             position[] = {15,-15,0};
         };

@@ -35,7 +35,7 @@ class Mechanized
         class Unit3
         {
             side = SIDE_ID;
-            vehicle = QUOTE(DOUBLES(FACTION,Soldier_LAT));
+            vehicle = QUOTE(DOUBLES(FACTION,Soldier));
             rank = "CORPORAL";
             position[] = {10,-10,0};
         };

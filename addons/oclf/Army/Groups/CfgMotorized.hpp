@@ -28,7 +28,7 @@ class Motorized
         class Unit2
         {
             side = SIDE_ID;
-            vehicle = QUOTE(DOUBLES(FACTION,Soldier_LAT));
+            vehicle = QUOTE(DOUBLES(FACTION,Soldier));
             rank = "PRIVATE";
             position[] = {-5,-5,0};
         };
@@ -280,7 +280,7 @@ class Motorized
         class Unit3
         {
             side = SIDE_ID;
-            vehicle = QUOTE(DOUBLES(FACTION,Soldier_LAT));
+            vehicle = QUOTE(DOUBLES(FACTION,Soldier));
             rank = "CORPORAL";
             position[] = {5,-4,0};
         };
@@ -336,7 +336,7 @@ class Motorized
         class Unit11
         {
             side = SIDE_ID;
-            vehicle = QUOTE(DOUBLES(FACTION,Soldier_LAT));
+            vehicle = QUOTE(DOUBLES(FACTION,Soldier));
             rank = "CORPORAL";
             position[] = {-5,-4,0};
         };
