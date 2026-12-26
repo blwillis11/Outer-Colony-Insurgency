@@ -134,6 +134,7 @@ class OCI_HVAP1: OCI_MA37K
     magazines[] = {"OCI_32Rnd_45ACP_Mag"};
     magazineWell[]={"OCI_32Rnd_45ACP_MagWell"};
     picture = "\z\OCI\addons\weapons\data\AR\ui\icon_hvap1_ca.paa";
+    pictureWire = "\z\OCI\addons\weapons\data\AR\ui\icon_hvap1_w_ca.paa"; // white icon on the weapon HUD
     initSpeed = -1; // use the magazine's bullet speed
     dexterity = 1.7;
     inertia = 0.4;
@@ -183,6 +184,7 @@ class OCI_HVAP1_NoStock: OCI_HVAP1
     baseWeapon="OCI_HVAP1_NoStock";
     model = "\z\OCI\addons\weapons\data\AR\HVAP1_NS.p3d";
     picture = "\z\OCI\addons\weapons\data\AR\ui\icon_hvap1_ns_ca.paa";
+    pictureWire = "\z\OCI\addons\weapons\data\AR\ui\icon_hvap1_ns_w_ca.paa"; // white icon on the weapon HUD
     dexterity = 1.8;
     inertia = 0.3;
 };
