@@ -148,7 +148,7 @@ class OCI_HVAP1: OCI_MA37K
     ace_recoilCoefficient=1.0;
     ace_clearJamAction="GestureReloadHVAP1";
     reloadAction="GestureReloadHVAP1";
-    magazineReloadSwitchPhase = 0.42; // the old magazine is out of sight, the new one not in yet
+    magazineReloadSwitchPhase = 0.36; // the old magazine is out of sight, the new one not in yet
     handAnim[] = {"OFP2_ManSkeleton","\z\OCI\addons\weapons\anims\hvap1aim.rtm"};
     class GunParticles
     {

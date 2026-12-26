@@ -184,7 +184,7 @@ class CfgGesturesMale
 		{
 			file="\z\OCI\addons\weapons\anims\hvap1reload.rtm";
 			looped=0;
-			speed=0.4; // 2.5 s
+			speed=0.41667; // 2.4 s
 			mask="handsWeapon";
 			weaponIK=1;
 			headBobStrength=0.1;
