@@ -54,3 +54,4 @@ mission = 'addons\missions\OCI_RoadToAgiaMarina.Stratis'
 
 [version]
 path = "addons/main/script_version.hpp"
+git_hash = 0 # hemtt publish looks for this exact version in the changelog

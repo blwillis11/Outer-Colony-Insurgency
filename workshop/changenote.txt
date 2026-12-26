@@ -1,26 +1,39 @@
 [h1]Version 1.3.0[/h1]
-[b]New[/b]
+[b]Added[/b]
 [list]
-[*]Vehicle paint for the OCLF Army (Woodland, Desert, Arctic, Tropic), Peacekeepers, Militia and Blackhorse
-[*]More soldiers for the Peacekeepers, Militia, Blackhorse and ORCS, plus crewmen and pilots
-[*]Vehicles and vehicle groups for the Marines, who are now the 23rd Marine Battalion. Existing missions keep working
-[*]Vehicle groups for the OCLF, Peacekeepers, Militia and Blackhorse
-[*]Seven ready-made bases for Eden and Zeus
-[*]Ready-made groups for the OCLF Air Assault Corps
-[*]Militia intel items (laptop, map, documents, radio) that players can collect, and Militia radio chatter with a module to play it
-[*]Peacekeeper riot control team and patrol boat
-[*]Militia bomb maker, sniper pair, masked cell leader and roadside bombs
-[*]Winter and desert Militia for both sides, with their own groups
-[*]ORCS breacher, marksman squads and suppressed weapons
-[*]Blackhorse VIP protection team with a client to guard
-[*]Recon, scout sniper and combat engineer teams for the 23rd Marines
-[*]Air Assault Corps pathfinders who mark landing zones
-[*]Road to Agia Marina, a single player ambush mission on Stratis
+[*]OCLF Army: all 12 ground vehicles in their region's camo (Woodland, Desert, Arctic, Tropic) with OCLF logos, and a snow camo net for the Arctic Alpaca
+[*]OCLF Army: Crewman and Pilot units, Warthog patrol, Warthog transport squad and supply convoy
+[*]OCLF Air Assault Corps: ready-made groups, and pathfinders with parachutes. Players can mark a landing zone with smoke, an infrared strobe and a map marker
+[*]ORCS: Heavy Breacher, Rifleman (AT), Ammo Bearer, Assistant AT and UAV Operator, squads with a breacher and a marksman, and suppressors on weapons that take one
+[*]HVAP-1: a .45 ACP submachine gun by Hannibal, with and without a stock. It has its own reload, sounds and markings, a fire selector that turns and a window in the magazine that shows the rounds left. In the arsenal, and carried by OCLF Medics, Crewmen and Pilots and ORCS Medics instead of the M7
+[*]Militia (both sides): Leader, Medic, MG, AT, Engineer, Scout, Bomb Maker, Sniper, Spotter and masked Cell Leader, the first Militia groups, and more variety in their random clothing
+[*]Militia (both sides): winter and desert versions of all 14 fighters and their infantry groups
+[*]Militia (both sides): vehicles in worn yellow, teal or primer brown, picked at random, with the green sun (independent) or the red OCLF fist (OPFOR)
+[*]Militia roadside bombs, hidden next to garbage bags, junk or tires. They go off when a vehicle comes close and can be defused; distance, people on foot and a safe side can be set in Eden
+[*]Militia intel items: laptop, map, documents and radio. Players hold a key to take them, and their side gets the text on the map screen. Each can have its own title and text, and can be made an objective
+[*]Militia radio chatter: ten conversations with subtitles, played by the Militia radio or by a new module
+[*]Peacekeepers: Squad Lead, Autorifleman, Rifleman (AT), Grenadier, Marksman, Engineer, Checkpoint Guard, Crewman and Pilot, plus infantry, motorized, support, air and boat groups
+[*]Peacekeepers: riot control team with shields
+[*]Peacekeepers: white and blue Warthogs, Stallions, MH-144 transport Falcon and patrol boats
+[*]Blackhorse: Engineer, Radio Operator, Crewman and Pilot, plus motorized, mechanized and air groups
+[*]Blackhorse: VIP protection team in plain clothes, with an unarmed client
+[*]Blackhorse: MRAP, LSVs, M411 and Falcons in black and M81 camo with the white horse head
+[*]23rd Marine Battalion (was the 10th MEB): new name and shoulder patch. Class names are unchanged, so existing missions keep working
+[*]23rd Marine Battalion: Warthogs, Stallions, M411 and Falcons with crews and groups, and recon, scout sniper and combat engineer teams
+[*]Ready-made bases (Compositions > Empty > OCI Outer Colony Insurgency): Peacekeeper Checkpoint, Militia Camp for both sides and an OCLF Outpost for each region
+[*]OCLF field gear: six stocked crates, a radio set and a command table, each in olive, tan and white, and camo nets in three sizes and four camos
+[*]151 propaganda and sign props: posters, graffiti, banners, stencils, checkpoint signs, billboards, wanted posters, and shop and street signs for colony towns, many with damaged versions
+[*]Flagpoles for the Peacekeepers and the OPFOR Militia
+[*]Mission: Road to Agia Marina, a short single player ambush on Stratis, in the Scenarios menu
 [/list]
 [b]Fixed[/b]
 [list]
-[*]Vehicles now spawn with the right crews
-[*]Many units, vehicles and emplacements that were missing for Zeus now show up
-[*]OCLF and Blackhorse groups that used missing or wrong units
-[*]Several bugs in the Pelican air assault, OCLF squad drop and ORCS drop modules
+[*]Ammo: soldiers in the 23rd Marines, OCLF Army, Blackhorse and Peacekeepers who had missing or wrong magazines, rockets or grenades now carry what fits their weapons
+[*]Vehicle crews: crewmen in armor, pilots in aircraft and matching Falcon door gunners
+[*]OCLF unmanned launchers and radars are run by AI again instead of riflemen
+[*]OCLF groups: recon, EOD, drone and Warthog AT, AA and MG teams with missing, wrong or too many units
+[*]OCLF Army Assistant AT now carries AT rockets instead of AA ones
+[*]Blackhorse groups load and use units that exist, and the armed LSV is based on a vehicle that is in the game
+[*]Zeus: Marine Team Leads, OCLF spray logos and Peacekeeper vehicles can now be placed
+[*]Modules: Pelican air assault, OCLF squad drop and ORCS drop
 [/list]

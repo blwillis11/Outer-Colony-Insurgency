@@ -10,6 +10,7 @@ The main insurrectionist force, the Outer Colony Liberation Front.
 [list]
 [*]Four regional forces: [b]Woodland, Desert, Arctic and Tropic[/b], each with 31 soldier types and its own camouflage
 [*]12 ground vehicles in each region's camo: Bearcat IFV, APC, FSV and SHORAD, M700 Viper light tank, M705 Porcupine, MAP118 Alpaca artillery, covered MT13 truck and four Warthogs
+[*]Medics, crewmen and pilots with the new [b]HVAP-1[/b] submachine gun
 [*]Wren drones in every region's colors
 [*][b]ORCS[/b], the Orbital Recon Commando Shocktroops, with breachers, marksmen and suppressed weapons
 [*][b]Air Assault Corps[/b] raiders with their own groups, and pathfinders who jump in first and mark landing zones
@@ -29,7 +30,7 @@ Colonists with whatever they could find.
 [list]
 [*]18 soldier types, from checkpoint guards to medics and pilots
 [*]Riot control team with shields
-[*]White and blue Warthogs, Stallion trucks and a transport Falcon, plus a matching patrol boat
+[*]White and blue Warthogs, Stallion trucks and a transport Falcon, plus matching patrol boats
 [*]Checkpoint teams, relief convoys, medical and air teams
 [/list]
 
@@ -49,6 +50,9 @@ Colonists with whatever they could find.
 [*]Infantry, motorized, mechanized and air groups
 [/list]
 
+[h1]The HVAP-1[/h1]
+A compact .45 ACP submachine gun by Hannibal, with or without a stock. It has its own reload and sounds, a fire selector that turns, and a window in the magazine that shows how many rounds are left. You will find both versions in the arsenal.
+
 [h1]For mission makers[/h1]
 [list]
 [*][b]Ready-made bases[/b] in Compositions > Empty > [OCI] Outer Colony Insurgency: a Peacekeeper checkpoint, militia camps for both sides and an OCLF outpost for each region
@@ -56,6 +60,8 @@ Colonists with whatever they could find.
 [*][b]Militia roadside bombs[/b] hidden next to garbage, junk or tires, which players can find and defuse
 [*][b]Militia radio chatter[/b]: ten conversations in synthetic voices with subtitles, played by the radio item or a module
 [*][b]Modules[/b]: Pelican air assault, ORCS drop, OCLF squad drop and HEV drop
+[*][b]OCLF field gear[/b]: stocked crates, a radio set, a command table and camo nets
+[*][b]Over 150 props[/b]: propaganda posters, graffiti, banners, checkpoint signs, wanted posters, and shop and street signs for colony towns, many with damaged versions
 [*][b]Flags and spray logos[/b] for dressing up a map
 [/list]
 
@@ -81,7 +87,8 @@ A few vehicles use models from Arma 3 DLC (Apex, Jets and Tanks), and you may ne
 [*]The Cole Protocol by Black Element
 [*]Operation TREBUCHET by Article 2 Studios
 [*]Scifi Vehicles Pack by its authors
-[*]"HVAP-1" (https://skfb.ly/ouIYY) by valterjherson1, licensed under Creative Commons Attribution 4.0 (http://creativecommons.org/licenses/by/4.0/), changed for Arma 3
+[*]"[url=https://skfb.ly/ouIYY]HVAP-1[/url]" by valterjherson1, licensed under [url=http://creativecommons.org/licenses/by/4.0/]Creative Commons Attribution 4.0[/url], changed for Arma 3
+[*]HVAP-1 sounds cut from [url=https://opengameart.org/content/the-free-firearm-sound-library]The Free Firearm Sound Library[/url] by Ben Jaszczak, Brian Nelson, Kevin Heras and Matthew Nanney
 [/list]
 The pictures on this page are renders of the mod's models, not in-game screenshots.
 
