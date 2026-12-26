@@ -21,7 +21,7 @@ class Stage1
 };
 class Stage2
 {
-	texture="#(argb,8,8,3)color(0.5,0.5,0.5,0.5,DT)";
+	texture="#(argb,8,8,3)color(0.5,0.5,0.5,1,DT)";
 	uvSource="tex";
 	class uvTransform
 	{
@@ -33,7 +33,7 @@ class Stage2
 };
 class Stage3
 {
-	texture="#(argb,8,8,3)color(0.0,0.0,0.0,0.0,MC)";
+	texture="#(argb,8,8,3)color(0.5,0.5,0.5,0,MC)";
 	uvSource="tex";
 	class uvTransform
 	{
@@ -69,7 +69,7 @@ class Stage5
 };
 class Stage6
 {
-	texture="#(ai,64,64,1)fresnel(0.4,0.2)";
+	texture="#(ai,64,64,1)fresnel(1.61,1.4)";
 	uvSource="tex";
 	class uvTransform
 	{
