@@ -16,14 +16,14 @@ class DOUBLES(PFACTION,Soldier_Crew): DOUBLES(PFACTION,Soldier_Base)
 
 	weapons[] =
 	{
-		QUOTE(SMG),
+		QUOTE(SMG_CREW),
 		QUOTE(PISTOL),
 		"Throw",
 		"Put"
 	};
 	respawnWeapons[] =
 	{
-		QUOTE(SMG),
+		QUOTE(SMG_CREW),
 		QUOTE(PISTOL),
 		"Throw",
 		"Put"
@@ -83,14 +83,14 @@ class DOUBLES(PFACTION,Soldier_Pilot): DOUBLES(PFACTION,Soldier_Base)
 
 	weapons[] =
 	{
-		QUOTE(SMG),
+		QUOTE(SMG_CREW),
 		QUOTE(PISTOL),
 		"Throw",
 		"Put"
 	};
 	respawnWeapons[] =
 	{
-		QUOTE(SMG),
+		QUOTE(SMG_CREW),
 		QUOTE(PISTOL),
 		"Throw",
 		"Put"
