@@ -159,7 +159,7 @@ class CfgSoundSets
 			"OCI_HVAP1_SilencerShot_SoundShader",
 			"OCI_HVAP1_SilencerTailInterior_SoundShader"
 		};
-		volumeFactor=0.9;
+		volumeFactor=1;
 		volumeCurve="InverseSquare2Curve";
 		sound3DProcessingType="WeaponMediumShot3DProcessingType";
 		distanceFilter="weaponShotDistanceFreqAttenuationFilter";

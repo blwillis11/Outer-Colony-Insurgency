@@ -151,7 +151,7 @@ class OCI_HVAP1: OCI_MA37K
     reloadAction="GestureReloadHVAP1";
     magazineReloadSwitchPhase = 0.36; // the old magazine is out of sight, the new one not in yet
     drySound[] = {"z\OCI\addons\weapons\sounds\hvap1\dry.ogg",0.5,1,10};
-    reloadMagazineSound[] = {"z\OCI\addons\weapons\sounds\hvap1\reload.ogg",1,1,10}; // timed to GestureReloadHVAP1
+    reloadMagazineSound[] = {"z\OCI\addons\weapons\sounds\hvap1\reload.ogg",1.4,1,10}; // timed to GestureReloadHVAP1
     // Own fire modes, so the player and the AI both use the .45 sounds. Fire rate, spread and recoil are the MA37K's.
     // The order matters: the fire selector in the model turns with the mode's number (0 single, 1 full auto).
     modes[] = {"Single","FullAuto","fullauto_medium","single_medium_optics1","single_far_optics2"};
