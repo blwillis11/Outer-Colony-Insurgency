@@ -7,6 +7,8 @@
 
 
 #include "script_version.hpp"
+// Not in script_version.hpp: with a build number there, hemtt publish finds no changelog entry
+#define BUILD 0
 
 #define VERSION MAJOR.MINOR
 #define VERSION_STR MAJOR.MINOR.PATCHLVL.BUILD

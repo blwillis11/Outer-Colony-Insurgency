@@ -28,6 +28,9 @@ additional_previews = [
     { type = "image", path = "workshop/images/05-blackhorse.jpg" },
     { type = "image", path = "workshop/images/06-23rd-marines.jpg" },
     { type = "image", path = "workshop/images/07-bases.jpg" },
+    { type = "image", path = "workshop/images/08-riot-team.jpg" },
+    { type = "image", path = "workshop/images/09-propaganda.jpg" },
+    { type = "image", path = "workshop/images/10-hvap1.jpg" },
 ]
 
 [hemtt.launch.default]
@@ -54,3 +57,4 @@ mission = 'addons\missions\OCI_RoadToAgiaMarina.Stratis'
 
 [version]
 path = "addons/main/script_version.hpp"
+git_hash = 0 # hemtt publish looks for this exact version in the changelog
