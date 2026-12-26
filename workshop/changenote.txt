@@ -10,6 +10,7 @@
 [*]Militia intel items (laptop, map, documents, radio) that players can collect, and Militia radio chatter with a module to play it
 [*]Peacekeeper riot control team and patrol boat
 [*]Militia bomb maker, sniper pair, masked cell leader and roadside bombs
+[*]Winter and desert Militia for both sides, with their own groups
 [*]ORCS breacher, marksman squads and suppressed weapons
 [*]Blackhorse VIP protection team with a client to guard
 [*]Recon, scout sniper and combat engineer teams for the 23rd Marines

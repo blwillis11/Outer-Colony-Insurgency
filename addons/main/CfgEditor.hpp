@@ -168,4 +168,12 @@ class CfgEditorSubcategories
     {
         displayName = "Militia Bombs";
     };
+    class OCI_Militia_Winter_EdSubCat
+    {
+        displayName = "Infantry (Winter)";
+    };
+    class OCI_Militia_Desert_EdSubCat
+    {
+        displayName = "Infantry (Desert)";
+    };
 };

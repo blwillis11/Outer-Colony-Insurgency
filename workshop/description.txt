@@ -20,6 +20,7 @@ The main insurrectionist force, the Outer Colony Liberation Front.
 Colonists with whatever they could find.
 [list]
 [*]14 fighter types per side with randomized clothing and gear, including a bomb maker, a sniper pair and a masked cell leader
+[*]Winter and desert versions of every fighter, in camouflage and gear made for the climate
 [*]Offroads, vans, a jeep, a quadbike and a mortar, in worn yellow, teal or primer brown picked at random
 [*]Green sun markings for the independent militia, red OCLF fist for OPFOR
 [/list]
