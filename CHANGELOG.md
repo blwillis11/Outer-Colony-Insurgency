@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Peacekeepers: the Medic no longer carries pistol magazines without a pistol
 - The hidden M6G variant with sight and flashlight is a working weapon
 - OCLF radio sets and command tables and the Militia intel items support CBA event handlers
+- HVAP-1: the muzzle flash setting in its model.cfg is written so the newest HEMTT (1.25.0) builds the mod
 - HVAP-1: shots and casings leave from the right places, the charging handle has a full slide path, and it no longer asks for a magazine that does not exist
 
 ## [1.3.0] - 2026-12-25
