@@ -8,9 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Changed
 
+- HVAP-1: new look to match the Hannibal AUG A7, with a solid stock, cheek rest, full top rail, flip-up sights, an under-barrel magazine and Hannibal markings
 - HVAP-1: fires .45 ACP from a new 36-round magazine
-- HVAP-1: 12,000 triangles up close instead of 21,000, with five simpler versions for distance
-- HVAP-1: real shading map, new shadow and collision shapes, and an unused 2 MB texture removed
+- HVAP-1: 11,500 triangles up close instead of 21,000, with five simpler versions for distance
+- HVAP-1: new textures, inventory picture, shadow and collision shapes, and an unused 2 MB texture removed
 
 ### Fixed
 

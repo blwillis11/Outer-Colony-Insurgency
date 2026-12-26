@@ -122,17 +122,18 @@ class OCI_MA37K: OPTRE_MA37K
 };
 
 //"HVAP-1" (https://skfb.ly/ouIYY) by valterjherson1 is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
-//Changed for Arma 3: fewer triangles, distance versions, shadow and collision shapes, memory points and shading map.
+//Changed for Arma 3: new stock, handguard, rail, sights, magazine and textures; distance versions, shadow and collision shapes, memory points.
 
 class OCI_HVAP1: OCI_MA37K
 {
     author= AUTHOR;
     displayName="[OCI] HVAP-1";
     baseWeapon="OCI_HVAP1";
-    descriptionShort="A High Velocity Assault Platform chambered in .45 ACP.";
+    descriptionShort="A High Velocity Assault Platform by Hannibal Weapon Systems, chambered in .45 ACP.";
     model = "\z\OCI\addons\weapons\data\AR\HVAP1.p3d";
     magazines[] = {"OCI_36Rnd_45ACP_Mag"};
     magazineWell[]={"OCI_36Rnd_45ACP_MagWell"};
+    picture = "\z\OCI\addons\weapons\data\AR\ui\icon_hvap1_ca.paa";
     initSpeed = -1; // use the magazine's bullet speed
     scope = 1;
     scopeArsenal = 1;
@@ -159,10 +160,10 @@ class OCI_HVAP1: OCI_MA37K
     };
     hiddenSelectionsTextures[]=
     {
-        "\z\OCI\addons\weapons\data\AR\testweapon_co.paa"
+        "\z\OCI\addons\weapons\data\AR\hvap1_co.paa"
     };
     hiddenSelectionsMaterials[]=
     {
-        "\z\OCI\addons\weapons\data\AR\hvap1_rv.rvmat"
+        "\z\OCI\addons\weapons\data\AR\hvap1.rvmat"
     };
 };
