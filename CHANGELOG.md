@@ -54,7 +54,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.2.2] - 2026-10-04
 ### Fixed
 
-- Some infantry, mechanized and motorized groups had lost their AT and AA units
+- Some infantry, mechanized and motorized groups no longer have AT or AA soldiers
 
 ## [1.2.1] - 2026-10-02
 ### Added
