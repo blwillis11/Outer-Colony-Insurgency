@@ -12,6 +12,7 @@
         }; \
         class EventHandlers \
         { \
+            class CBA_Extended_EventHandlers: CBA_Extended_EventHandlers_base {}; \
             init = "_this call OCI_fnc_intelInit"; \
         }
 
@@ -69,6 +70,8 @@
                     }; \
                 }; \
             }
+
+class CBA_Extended_EventHandlers_base;
 
 class CfgVehicles
 {
