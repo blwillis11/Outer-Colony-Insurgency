@@ -18,6 +18,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- 23rd Marines: Riflemen, Team Leads and Grenadiers spawn with their frag grenades again, and carry rifle magazines that fit the MA40
+- 23rd Marines: the Rifleman (AT) carries a rocket that fits the launcher
+- Grenadiers (Marines, OCLF Army, Blackhorse) and the OCLF and Blackhorse Team Leaders carry 40 mm grenades for their launcher
+- Peacekeepers: the Medic no longer carries pistol magazines without a pistol
+- The hidden M6G variant with sight and flashlight is a working weapon
+- OCLF radio sets and command tables and the Militia intel items support CBA event handlers
 - HVAP-1: shots and casings leave from the right places, the charging handle has a full slide path, and it no longer asks for a magazine that does not exist
 
 ## [1.3.0] - 2026-12-25

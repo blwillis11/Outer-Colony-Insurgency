@@ -303,7 +303,7 @@ class DOUBLES(PCLASSTYPE,Soldier_GL): DOUBLES(PCLASSTYPE,Soldier_Base_04)
 	magazines[] = 
 	{
 		MAG_6(RIFLE_MAG),
-		MAG_3(RIFLE_GL_MAG),
+		MAG_6(RIFLE_GL_40),
 		MAG_2(PISTOL_MAG),
 		MAG_1(FRAG),
 		MAG_1(SMOKE),
@@ -312,7 +312,7 @@ class DOUBLES(PCLASSTYPE,Soldier_GL): DOUBLES(PCLASSTYPE,Soldier_Base_04)
 	respawnMagazines[] = 
 	{
 		MAG_6(RIFLE_MAG),
-		MAG_3(RIFLE_GL_MAG),
+		MAG_6(RIFLE_GL_40),
 		MAG_2(PISTOL_MAG),
 		MAG_1(FRAG),
 		MAG_1(SMOKE),
@@ -725,7 +725,7 @@ class DOUBLES(PCLASSTYPE,Soldier_TL): DOUBLES(PCLASSTYPE,Soldier_SL)
 	magazines[] = 
 	{
 		MAG_6(RIFLE_MAG),
-		MAG_3(RIFLE_GL_MAG),
+		MAG_6(RIFLE_GL_40),
 		MAG_2(PISTOL_MAG),
 		MAG_1(FRAG),
 		MAG_1(SMOKE),
@@ -734,7 +734,7 @@ class DOUBLES(PCLASSTYPE,Soldier_TL): DOUBLES(PCLASSTYPE,Soldier_SL)
 	respawnMagazines[] = 
 	{
 		MAG_6(RIFLE_MAG),
-		MAG_3(RIFLE_GL_MAG),
+		MAG_6(RIFLE_GL_40),
 		MAG_2(PISTOL_MAG),
 		MAG_1(FRAG),
 		MAG_1(SMOKE),
