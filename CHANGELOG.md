@@ -9,8 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - HVAP-1: new look to match the Hannibal AUG A7, with a solid stock, cheek rest, full top rail, flip-up sights, an under-barrel magazine, the Hannibal logo, and its own markings on separate decal planes
-- HVAP-1: fires .45 ACP from a new 36-round magazine
-- HVAP-1: 11,500 triangles up close instead of 21,000, with five simpler versions for distance
+- HVAP-1: now a submachine gun with an 8 inch barrel, firing .45 ACP from a new 25-round magazine
+- HVAP-1 (No Stock): a second, shorter version
+- HVAP-1: 11,200 triangles up close instead of 21,000, with five simpler versions for distance
 - HVAP-1: new textures, inventory picture, shadow and collision shapes, and an unused 2 MB texture removed
 
 ### Fixed

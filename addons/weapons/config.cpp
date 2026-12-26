@@ -128,9 +128,9 @@ class cfgMagazineWells{
 			"OCI_36Rnd_127x30_SAP_Mag"
 		};
 	};
-	class OCI_36Rnd_45ACP_MagWell{
+	class OCI_25Rnd_45ACP_MagWell{
 		OCI_Magazines[] = {
-			"OCI_36Rnd_45ACP_Mag"
+			"OCI_25Rnd_45ACP_Mag"
 		};
 	};
 	class OCI_4Rnd_127x99_MagWell{

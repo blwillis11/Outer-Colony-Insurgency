@@ -129,12 +129,16 @@ class OCI_HVAP1: OCI_MA37K
     author= AUTHOR;
     displayName="[OCI] HVAP-1";
     baseWeapon="OCI_HVAP1";
-    descriptionShort="A High Velocity Assault Platform by Hannibal Weapon Systems, chambered in .45 ACP.";
+    descriptionShort="A High Velocity Assault Platform submachine gun by Hannibal Weapon Systems, chambered in .45 ACP.";
     model = "\z\OCI\addons\weapons\data\AR\HVAP1.p3d";
-    magazines[] = {"OCI_36Rnd_45ACP_Mag"};
-    magazineWell[]={"OCI_36Rnd_45ACP_MagWell"};
+    magazines[] = {"OCI_25Rnd_45ACP_Mag"};
+    magazineWell[]={"OCI_25Rnd_45ACP_MagWell"};
     picture = "\z\OCI\addons\weapons\data\AR\ui\icon_hvap1_ca.paa";
     initSpeed = -1; // use the magazine's bullet speed
+    dexterity = 1.7;
+    inertia = 0.4;
+    ACE_barrelLength = 203; // 8 inches
+    ACE_barrelTwist = 406.4;
     scope = 1;
     scopeArsenal = 1;
     ace_Overheating_mrbs=200000;
@@ -169,4 +173,15 @@ class OCI_HVAP1: OCI_MA37K
         "\z\OCI\addons\weapons\data\AR\hvap1.rvmat",
         "\z\OCI\addons\weapons\data\AR\hvap1_decals.rvmat"
     };
+};
+
+class OCI_HVAP1_NoStock: OCI_HVAP1
+{
+    author= AUTHOR;
+    displayName="[OCI] HVAP-1 (No Stock)";
+    baseWeapon="OCI_HVAP1_NoStock";
+    model = "\z\OCI\addons\weapons\data\AR\HVAP1_NS.p3d";
+    picture = "\z\OCI\addons\weapons\data\AR\ui\icon_hvap1_ns_ca.paa";
+    dexterity = 1.8;
+    inertia = 0.3;
 };
