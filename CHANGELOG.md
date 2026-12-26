@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Changed
+
+- HVAP-1: new look to match the Hannibal AUG A7, with a compact stock, cheek rest, full top rail, flip-up sights, an under-barrel magazine, the Hannibal logo, and its own markings on separate decal planes
+- HVAP-1: now a submachine gun with an 11 inch barrel and a short stock, firing .45 ACP from a new 32-round magazine
+- HVAP-1 (No Stock): a second, shorter version
+- HVAP-1: a bigger fire selector above the grip with S, 1 and A marks around it, which turns when you switch between single and auto
+- HVAP-1: 12,000 triangles up close instead of 21,000, with five simpler versions for distance
+- HVAP-1: new textures, inventory picture, shadow and collision shapes, and an unused 2 MB texture removed
+
+### Fixed
+
+- HVAP-1: shots and casings leave from the right places, the charging handle has a full slide path, and it no longer asks for a magazine that does not exist
 
 ## [1.3.0] - 2026-12-25
 ### Added

@@ -122,16 +122,23 @@ class OCI_MA37K: OPTRE_MA37K
 };
 
 //"HVAP-1" (https://skfb.ly/ouIYY) by valterjherson1 is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+//Changed for Arma 3: new stock, handguard, rail, sights, magazine and textures; distance versions, shadow and collision shapes, memory points.
 
 class OCI_HVAP1: OCI_MA37K
 {
     author= AUTHOR;
     displayName="[OCI] HVAP-1";
     baseWeapon="OCI_HVAP1";
-    descriptionShort="A High Velocity Assault Platform chambered in 7.62x51mm.";
+    descriptionShort="A High Velocity Assault Platform submachine gun by Hannibal Weapon Systems, chambered in .45 ACP.";
     model = "\z\OCI\addons\weapons\data\AR\HVAP1.p3d";
-    magazines[] = {"OCI_30Rnd_762x51_Mag"};
-    magazineWell[]={"OCI_32Rnd_762x51_MagWell","OCI_15Rnd_762x51_MagWell"};
+    magazines[] = {"OCI_32Rnd_45ACP_Mag"};
+    magazineWell[]={"OCI_32Rnd_45ACP_MagWell"};
+    picture = "\z\OCI\addons\weapons\data\AR\ui\icon_hvap1_ca.paa";
+    initSpeed = -1; // use the magazine's bullet speed
+    dexterity = 1.7;
+    inertia = 0.4;
+    ACE_barrelLength = 275; // 11 inches
+    ACE_barrelTwist = 406.4;
     scope = 1;
     scopeArsenal = 1;
     ace_Overheating_mrbs=200000;
@@ -153,14 +160,28 @@ class OCI_HVAP1: OCI_MA37K
     };
     hiddenSelections[]=
     {
-        "camo"
+        "camo",
+        "decals"
     };
     hiddenSelectionsTextures[]=
     {
-        "\z\OCI\addons\weapons\data\AR\testweapon_co.paa"
+        "\z\OCI\addons\weapons\data\AR\hvap1_co.paa",
+        "\z\OCI\addons\weapons\data\AR\hvap1_decals_ca.paa"
     };
     hiddenSelectionsMaterials[]=
     {
-        "\z\OCI\addons\weapons\data\AR\hvap1_rv.rvmat"
+        "\z\OCI\addons\weapons\data\AR\hvap1.rvmat",
+        "\z\OCI\addons\weapons\data\AR\hvap1_decals.rvmat"
     };
+};
+
+class OCI_HVAP1_NoStock: OCI_HVAP1
+{
+    author= AUTHOR;
+    displayName="[OCI] HVAP-1 (No Stock)";
+    baseWeapon="OCI_HVAP1_NoStock";
+    model = "\z\OCI\addons\weapons\data\AR\HVAP1_NS.p3d";
+    picture = "\z\OCI\addons\weapons\data\AR\ui\icon_hvap1_ns_ca.paa";
+    dexterity = 1.8;
+    inertia = 0.3;
 };
