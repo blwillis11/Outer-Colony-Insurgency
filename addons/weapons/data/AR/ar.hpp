@@ -131,13 +131,13 @@ class OCI_HVAP1: OCI_MA37K
     baseWeapon="OCI_HVAP1";
     descriptionShort="A High Velocity Assault Platform submachine gun by Hannibal Weapon Systems, chambered in .45 ACP.";
     model = "\z\OCI\addons\weapons\data\AR\HVAP1.p3d";
-    magazines[] = {"OCI_25Rnd_45ACP_Mag"};
-    magazineWell[]={"OCI_25Rnd_45ACP_MagWell"};
+    magazines[] = {"OCI_32Rnd_45ACP_Mag"};
+    magazineWell[]={"OCI_32Rnd_45ACP_MagWell"};
     picture = "\z\OCI\addons\weapons\data\AR\ui\icon_hvap1_ca.paa";
     initSpeed = -1; // use the magazine's bullet speed
     dexterity = 1.7;
     inertia = 0.4;
-    ACE_barrelLength = 203; // 8 inches
+    ACE_barrelLength = 275; // 11 inches
     ACE_barrelTwist = 406.4;
     scope = 1;
     scopeArsenal = 1;

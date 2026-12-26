@@ -183,13 +183,13 @@ class OCI_36Rnd_127x30_SAP_Mag: TCP_36Rnd_127x30_Mag
 
 class 30Rnd_45ACP_Mag_SMG_01;
 
-class OCI_25Rnd_45ACP_Mag: 30Rnd_45ACP_Mag_SMG_01
+class OCI_32Rnd_45ACP_Mag: 30Rnd_45ACP_Mag_SMG_01
 {
     author=AUTHOR;
-    displayName="[OCI] 25Rnd .45 ACP Magazine";
-    descriptionShort="Caliber: .45 ACP<br/>Rounds: 25<br/>Used in: HVAP-1";
+    displayName="[OCI] 32Rnd .45 ACP Magazine";
+    descriptionShort="Caliber: .45 ACP<br/>Rounds: 32<br/>Used in: HVAP-1";
     ammo="OCI_B_45ACP_Ball";
-    count=25;
+    count=32;
 };
 
 // 5x23mm Caseless magazines
