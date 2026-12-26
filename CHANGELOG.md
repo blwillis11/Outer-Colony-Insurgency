@@ -12,9 +12,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - HVAP-1: now a submachine gun with an 11 inch barrel and a short stock, firing .45 ACP from a new 32-round magazine
 - HVAP-1 (No Stock): a second, shorter version
 - HVAP-1: both versions and their magazine are in the arsenal
-- HVAP-1: a bigger fire selector above the grip with S, 1 and A marks around it, which turns when you switch between single and auto
-- HVAP-1: 12,000 triangles up close instead of 21,000, with five simpler versions for distance
-- HVAP-1: new textures, inventory picture, shadow and collision shapes, and an unused 2 MB texture removed
+- HVAP-1: a bigger fire selector with S, 1 and A marks around it, which turns when you switch between single and auto; it sits on the receiver, above your thumb
+- HVAP-1: a window in both sides of the magazine shows the rounds, lined up with the count marks, and they go one by one as you shoot
+- HVAP-1: white see-through icons on the weapon HUD, like the other guns
+- HVAP-1: its own .45 ACP sounds, cut from real M1911 recordings: near, far, indoors and suppressed, plus a reload sound timed to the new reload
+- HVAP-1: a faster reload (2.4 seconds instead of 3.6): the thumb presses the magazine release, the old magazine drops free and a new one goes in; prone has its own version
+- HVAP-1: 14,000 triangles up close instead of 21,000, with five simpler versions for distance
+- HVAP-1: new textures and surface settings in the style of the AUG A7's, inventory picture, shadow and collision shapes, and an unused 2 MB texture removed
 
 ### Fixed
 
