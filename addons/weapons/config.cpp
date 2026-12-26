@@ -18,6 +18,8 @@ class CfgPatches {
             "OCI_MA40GL",
             "OCI_MA40",
             "OCI_MA37K",
+            "OCI_HVAP1",
+            "OCI_HVAP1_NoStock",
             "OCI_M41_SSR",
             "OCI_Fang2",
 			"OCI_HMG_M250",
