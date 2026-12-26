@@ -29,7 +29,7 @@ Colonists with whatever they could find.
 [list]
 [*]18 soldier types, from checkpoint guards to medics and pilots
 [*]Riot control team with shields
-[*]White and blue Warthogs, Stallion trucks and a transport Falcon, plus a white patrol boat
+[*]White and blue Warthogs, Stallion trucks and a transport Falcon, plus a matching patrol boat
 [*]Checkpoint teams, relief convoys, medical and air teams
 [/list]
 

@@ -29,7 +29,9 @@ class CfgPatches {
         };
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {
-			"OCI_Main"
+			"OCI_Main",
+			"OPTRE_Riot_Shield",
+			"OPTRE_Riot_Shield_Pistols"
         };
         authors[] = {"Salmon"}; // sub array of authors, considered for the specific addon, can be removed or left empty {}
         author = AUTHOR; // primary author name, either yours or your team's, considered for the whole mod
