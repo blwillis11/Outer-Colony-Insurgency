@@ -1,4 +1,5 @@
-// OCLF field gear. Every model is from Arma 3 or The Cole Protocol, only the textures are ours.
+// OCLF field gear. Every model is from Arma 3 or The Cole Protocol.
+// Crates, radios and tables keep the colors those already have; only the nets are in the region camos.
 #include "CrateContents.hpp"
 
 #define DATA_PATH(var1) QUOTE(\z\OCI\addons\fieldgear\data\var1)
@@ -57,48 +58,40 @@ class CfgVehicles
     class CamoNet_BLUFOR_F;
     class CamoNet_BLUFOR_open_F;
     class CamoNet_BLUFOR_big_F;
-    class Land_TCP_Radio_Large_01_Base;
-    class Land_TCP_Radio_Small_01_Base;
     class Land_PortableDesk_01_olive_F;
-    class Land_BatteryPack_01_open_olive_F;
-    class OmniDirectionalAntenna_01_olive_F;
+    class Land_PortableDesk_01_sand_F;
+    class Land_PortableDesk_01_black_F;
     class Land_Map_blank_F;
 
     CRATE_BASE(OCI_OCLF_Crate_Ammo_Base,Land_TCP_Crate_01_Base,CONTENTS_AMMO);
-    GEAR(OCI_OCLF_Crate_Ammo_Woodland,OCI_OCLF_Crate_Ammo_Base,"OCLF Ammo Crate (Woodland)","OCI_FieldGear_Crates_EdSubCat",Crate_Ammo_Woodland_CO.paa);
-    GEAR(OCI_OCLF_Crate_Ammo_Desert,OCI_OCLF_Crate_Ammo_Base,"OCLF Ammo Crate (Desert)","OCI_FieldGear_Crates_EdSubCat",Crate_Ammo_Desert_CO.paa);
-    GEAR(OCI_OCLF_Crate_Ammo_Arctic,OCI_OCLF_Crate_Ammo_Base,"OCLF Ammo Crate (Arctic)","OCI_FieldGear_Crates_EdSubCat",Crate_Ammo_Arctic_CO.paa);
-    GEAR(OCI_OCLF_Crate_Ammo_Tropic,OCI_OCLF_Crate_Ammo_Base,"OCLF Ammo Crate (Tropic)","OCI_FieldGear_Crates_EdSubCat",Crate_Ammo_Tropic_CO.paa);
+    GEAR(OCI_OCLF_Crate_Ammo_Olive,OCI_OCLF_Crate_Ammo_Base,"OCLF Ammo Crate (Olive)","OCI_FieldGear_Crates_EdSubCat",Crate_Ammo_Olive_CO.paa);
+    GEAR(OCI_OCLF_Crate_Ammo_Tan,OCI_OCLF_Crate_Ammo_Base,"OCLF Ammo Crate (Tan)","OCI_FieldGear_Crates_EdSubCat",Crate_Ammo_Tan_CO.paa);
+    GEAR(OCI_OCLF_Crate_Ammo_White,OCI_OCLF_Crate_Ammo_Base,"OCLF Ammo Crate (White)","OCI_FieldGear_Crates_EdSubCat",Crate_Ammo_White_CO.paa);
 
     CRATE_BASE(OCI_OCLF_Crate_Weapons_Base,Land_TCP_Crate_Long_01_Base,CONTENTS_WEAPONS);
-    GEAR(OCI_OCLF_Crate_Weapons_Woodland,OCI_OCLF_Crate_Weapons_Base,"OCLF Weapons Crate (Woodland)","OCI_FieldGear_Crates_EdSubCat",Crate_Weapons_Woodland_CO.paa);
-    GEAR(OCI_OCLF_Crate_Weapons_Desert,OCI_OCLF_Crate_Weapons_Base,"OCLF Weapons Crate (Desert)","OCI_FieldGear_Crates_EdSubCat",Crate_Weapons_Desert_CO.paa);
-    GEAR(OCI_OCLF_Crate_Weapons_Arctic,OCI_OCLF_Crate_Weapons_Base,"OCLF Weapons Crate (Arctic)","OCI_FieldGear_Crates_EdSubCat",Crate_Weapons_Arctic_CO.paa);
-    GEAR(OCI_OCLF_Crate_Weapons_Tropic,OCI_OCLF_Crate_Weapons_Base,"OCLF Weapons Crate (Tropic)","OCI_FieldGear_Crates_EdSubCat",Crate_Weapons_Tropic_CO.paa);
+    GEAR(OCI_OCLF_Crate_Weapons_Olive,OCI_OCLF_Crate_Weapons_Base,"OCLF Weapons Crate (Olive)","OCI_FieldGear_Crates_EdSubCat",Crate_Weapons_Olive_CO.paa);
+    GEAR(OCI_OCLF_Crate_Weapons_Tan,OCI_OCLF_Crate_Weapons_Base,"OCLF Weapons Crate (Tan)","OCI_FieldGear_Crates_EdSubCat",Crate_Weapons_Tan_CO.paa);
+    GEAR(OCI_OCLF_Crate_Weapons_White,OCI_OCLF_Crate_Weapons_Base,"OCLF Weapons Crate (White)","OCI_FieldGear_Crates_EdSubCat",Crate_Weapons_White_CO.paa);
 
     CRATE_BASE(OCI_OCLF_Crate_Launchers_Base,Land_TCP_Crate_Long_01_Base,CONTENTS_LAUNCHERS);
-    GEAR(OCI_OCLF_Crate_Launchers_Woodland,OCI_OCLF_Crate_Launchers_Base,"OCLF Launcher Crate (Woodland)","OCI_FieldGear_Crates_EdSubCat",Crate_Launchers_Woodland_CO.paa);
-    GEAR(OCI_OCLF_Crate_Launchers_Desert,OCI_OCLF_Crate_Launchers_Base,"OCLF Launcher Crate (Desert)","OCI_FieldGear_Crates_EdSubCat",Crate_Launchers_Desert_CO.paa);
-    GEAR(OCI_OCLF_Crate_Launchers_Arctic,OCI_OCLF_Crate_Launchers_Base,"OCLF Launcher Crate (Arctic)","OCI_FieldGear_Crates_EdSubCat",Crate_Launchers_Arctic_CO.paa);
-    GEAR(OCI_OCLF_Crate_Launchers_Tropic,OCI_OCLF_Crate_Launchers_Base,"OCLF Launcher Crate (Tropic)","OCI_FieldGear_Crates_EdSubCat",Crate_Launchers_Tropic_CO.paa);
+    GEAR(OCI_OCLF_Crate_Launchers_Olive,OCI_OCLF_Crate_Launchers_Base,"OCLF Launcher Crate (Olive)","OCI_FieldGear_Crates_EdSubCat",Crate_Launchers_Olive_CO.paa);
+    GEAR(OCI_OCLF_Crate_Launchers_Tan,OCI_OCLF_Crate_Launchers_Base,"OCLF Launcher Crate (Tan)","OCI_FieldGear_Crates_EdSubCat",Crate_Launchers_Tan_CO.paa);
+    GEAR(OCI_OCLF_Crate_Launchers_White,OCI_OCLF_Crate_Launchers_Base,"OCLF Launcher Crate (White)","OCI_FieldGear_Crates_EdSubCat",Crate_Launchers_White_CO.paa);
 
     CRATE_BASE(OCI_OCLF_Crate_Grenades_Base,Land_TCP_Crate_Small_01_Base,CONTENTS_GRENADES);
-    GEAR(OCI_OCLF_Crate_Grenades_Woodland,OCI_OCLF_Crate_Grenades_Base,"OCLF Grenade Crate (Woodland)","OCI_FieldGear_Crates_EdSubCat",Crate_Grenades_Woodland_CO.paa);
-    GEAR(OCI_OCLF_Crate_Grenades_Desert,OCI_OCLF_Crate_Grenades_Base,"OCLF Grenade Crate (Desert)","OCI_FieldGear_Crates_EdSubCat",Crate_Grenades_Desert_CO.paa);
-    GEAR(OCI_OCLF_Crate_Grenades_Arctic,OCI_OCLF_Crate_Grenades_Base,"OCLF Grenade Crate (Arctic)","OCI_FieldGear_Crates_EdSubCat",Crate_Grenades_Arctic_CO.paa);
-    GEAR(OCI_OCLF_Crate_Grenades_Tropic,OCI_OCLF_Crate_Grenades_Base,"OCLF Grenade Crate (Tropic)","OCI_FieldGear_Crates_EdSubCat",Crate_Grenades_Tropic_CO.paa);
+    GEAR(OCI_OCLF_Crate_Grenades_Olive,OCI_OCLF_Crate_Grenades_Base,"OCLF Grenade Crate (Olive)","OCI_FieldGear_Crates_EdSubCat",Crate_Grenades_Olive_CO.paa);
+    GEAR(OCI_OCLF_Crate_Grenades_Tan,OCI_OCLF_Crate_Grenades_Base,"OCLF Grenade Crate (Tan)","OCI_FieldGear_Crates_EdSubCat",Crate_Grenades_Tan_CO.paa);
+    GEAR(OCI_OCLF_Crate_Grenades_White,OCI_OCLF_Crate_Grenades_Base,"OCLF Grenade Crate (White)","OCI_FieldGear_Crates_EdSubCat",Crate_Grenades_White_CO.paa);
 
     CRATE_BASE(OCI_OCLF_Crate_Explosives_Base,Land_TCP_Crate_03_Base,CONTENTS_EXPLOSIVES);
-    GEAR(OCI_OCLF_Crate_Explosives_Woodland,OCI_OCLF_Crate_Explosives_Base,"OCLF Explosives Crate (Woodland)","OCI_FieldGear_Crates_EdSubCat",Crate_Explosives_Woodland_CO.paa);
-    GEAR(OCI_OCLF_Crate_Explosives_Desert,OCI_OCLF_Crate_Explosives_Base,"OCLF Explosives Crate (Desert)","OCI_FieldGear_Crates_EdSubCat",Crate_Explosives_Desert_CO.paa);
-    GEAR(OCI_OCLF_Crate_Explosives_Arctic,OCI_OCLF_Crate_Explosives_Base,"OCLF Explosives Crate (Arctic)","OCI_FieldGear_Crates_EdSubCat",Crate_Explosives_Arctic_CO.paa);
-    GEAR(OCI_OCLF_Crate_Explosives_Tropic,OCI_OCLF_Crate_Explosives_Base,"OCLF Explosives Crate (Tropic)","OCI_FieldGear_Crates_EdSubCat",Crate_Explosives_Tropic_CO.paa);
+    GEAR(OCI_OCLF_Crate_Explosives_Olive,OCI_OCLF_Crate_Explosives_Base,"OCLF Explosives Crate (Olive)","OCI_FieldGear_Crates_EdSubCat",Crate_Explosives_Olive_CO.paa);
+    GEAR(OCI_OCLF_Crate_Explosives_Tan,OCI_OCLF_Crate_Explosives_Base,"OCLF Explosives Crate (Tan)","OCI_FieldGear_Crates_EdSubCat",Crate_Explosives_Tan_CO.paa);
+    GEAR(OCI_OCLF_Crate_Explosives_White,OCI_OCLF_Crate_Explosives_Base,"OCLF Explosives Crate (White)","OCI_FieldGear_Crates_EdSubCat",Crate_Explosives_White_CO.paa);
 
     CRATE_BASE(OCI_OCLF_Crate_Medical_Base,Land_TCP_Crate_02_Base,CONTENTS_MEDICAL);
-    GEAR(OCI_OCLF_Crate_Medical_Woodland,OCI_OCLF_Crate_Medical_Base,"OCLF Medical Crate (Woodland)","OCI_FieldGear_Crates_EdSubCat",Crate_Medical_Woodland_CO.paa);
-    GEAR(OCI_OCLF_Crate_Medical_Desert,OCI_OCLF_Crate_Medical_Base,"OCLF Medical Crate (Desert)","OCI_FieldGear_Crates_EdSubCat",Crate_Medical_Desert_CO.paa);
-    GEAR(OCI_OCLF_Crate_Medical_Arctic,OCI_OCLF_Crate_Medical_Base,"OCLF Medical Crate (Arctic)","OCI_FieldGear_Crates_EdSubCat",Crate_Medical_Arctic_CO.paa);
-    GEAR(OCI_OCLF_Crate_Medical_Tropic,OCI_OCLF_Crate_Medical_Base,"OCLF Medical Crate (Tropic)","OCI_FieldGear_Crates_EdSubCat",Crate_Medical_Tropic_CO.paa);
+    GEAR(OCI_OCLF_Crate_Medical_Olive,OCI_OCLF_Crate_Medical_Base,"OCLF Medical Crate (Olive)","OCI_FieldGear_Crates_EdSubCat",Crate_Medical_Olive_CO.paa);
+    GEAR(OCI_OCLF_Crate_Medical_Tan,OCI_OCLF_Crate_Medical_Base,"OCLF Medical Crate (Tan)","OCI_FieldGear_Crates_EdSubCat",Crate_Medical_Tan_CO.paa);
+    GEAR(OCI_OCLF_Crate_Medical_White,OCI_OCLF_Crate_Medical_Base,"OCLF Medical Crate (White)","OCI_FieldGear_Crates_EdSubCat",Crate_Medical_White_CO.paa);
 
     class OCI_OCLF_CamoNet_Woodland: CamoNet_BLUFOR_F
     {
@@ -175,140 +168,84 @@ class CfgVehicles
         hiddenSelectionsTextures[] = {DATA_PATH(CamoNet_Tropic_CA.paa)};
     };
 
-    GEAR(OCI_OCLF_Radio_Large_Woodland,Land_TCP_Radio_Large_01_Base,"OCLF Field Radio (Woodland)","OCI_FieldGear_Command_EdSubCat",Radio_Large_Woodland_CO.paa);
-    GEAR(OCI_OCLF_Radio_Large_Desert,Land_TCP_Radio_Large_01_Base,"OCLF Field Radio (Desert)","OCI_FieldGear_Command_EdSubCat",Radio_Large_Desert_CO.paa);
-    GEAR(OCI_OCLF_Radio_Large_Arctic,Land_TCP_Radio_Large_01_Base,"OCLF Field Radio (Arctic)","OCI_FieldGear_Command_EdSubCat",Radio_Large_Arctic_CO.paa);
-    GEAR(OCI_OCLF_Radio_Large_Tropic,Land_TCP_Radio_Large_01_Base,"OCLF Field Radio (Tropic)","OCI_FieldGear_Command_EdSubCat",Radio_Large_Tropic_CO.paa);
-
-    GEAR(OCI_OCLF_Radio_Small_Woodland,Land_TCP_Radio_Small_01_Base,"OCLF Radio (Small) (Woodland)","OCI_FieldGear_Command_EdSubCat",Radio_Small_Woodland_CO.paa);
-    GEAR(OCI_OCLF_Radio_Small_Desert,Land_TCP_Radio_Small_01_Base,"OCLF Radio (Small) (Desert)","OCI_FieldGear_Command_EdSubCat",Radio_Small_Desert_CO.paa);
-    GEAR(OCI_OCLF_Radio_Small_Arctic,Land_TCP_Radio_Small_01_Base,"OCLF Radio (Small) (Arctic)","OCI_FieldGear_Command_EdSubCat",Radio_Small_Arctic_CO.paa);
-    GEAR(OCI_OCLF_Radio_Small_Tropic,Land_TCP_Radio_Small_01_Base,"OCLF Radio (Small) (Tropic)","OCI_FieldGear_Command_EdSubCat",Radio_Small_Tropic_CO.paa);
-
-    GEAR(OCI_OCLF_Desk_Woodland,Land_PortableDesk_01_olive_F,"OCLF Field Desk (Woodland)","OCI_FieldGear_Command_EdSubCat",Desk_Woodland_CO.paa);
-    GEAR(OCI_OCLF_Desk_Desert,Land_PortableDesk_01_olive_F,"OCLF Field Desk (Desert)","OCI_FieldGear_Command_EdSubCat",Desk_Desert_CO.paa);
-    GEAR(OCI_OCLF_Desk_Arctic,Land_PortableDesk_01_olive_F,"OCLF Field Desk (Arctic)","OCI_FieldGear_Command_EdSubCat",Desk_Arctic_CO.paa);
-    GEAR(OCI_OCLF_Desk_Tropic,Land_PortableDesk_01_olive_F,"OCLF Field Desk (Tropic)","OCI_FieldGear_Command_EdSubCat",Desk_Tropic_CO.paa);
-
-    GEAR(OCI_OCLF_Battery_Woodland,Land_BatteryPack_01_open_olive_F,"OCLF Battery Pack (Woodland)","OCI_FieldGear_Command_EdSubCat",Battery_Woodland_CO.paa);
-    GEAR(OCI_OCLF_Battery_Desert,Land_BatteryPack_01_open_olive_F,"OCLF Battery Pack (Desert)","OCI_FieldGear_Command_EdSubCat",Battery_Desert_CO.paa);
-    GEAR(OCI_OCLF_Battery_Arctic,Land_BatteryPack_01_open_olive_F,"OCLF Battery Pack (Arctic)","OCI_FieldGear_Command_EdSubCat",Battery_Arctic_CO.paa);
-    GEAR(OCI_OCLF_Battery_Tropic,Land_BatteryPack_01_open_olive_F,"OCLF Battery Pack (Tropic)","OCI_FieldGear_Command_EdSubCat",Battery_Tropic_CO.paa);
-
-    GEAR(OCI_OCLF_Antenna_Woodland,OmniDirectionalAntenna_01_olive_F,"OCLF Antenna (Woodland)","OCI_FieldGear_Command_EdSubCat",Antenna_Woodland_CO.paa);
-    GEAR(OCI_OCLF_Antenna_Desert,OmniDirectionalAntenna_01_olive_F,"OCLF Antenna (Desert)","OCI_FieldGear_Command_EdSubCat",Antenna_Desert_CO.paa);
-    GEAR(OCI_OCLF_Antenna_Arctic,OmniDirectionalAntenna_01_olive_F,"OCLF Antenna (Arctic)","OCI_FieldGear_Command_EdSubCat",Antenna_Arctic_CO.paa);
-    GEAR(OCI_OCLF_Antenna_Tropic,OmniDirectionalAntenna_01_olive_F,"OCLF Antenna (Tropic)","OCI_FieldGear_Command_EdSubCat",Antenna_Tropic_CO.paa);
-
     GEAR(OCI_OCLF_Map_01,Land_Map_blank_F,"OCLF Field Map","OCI_FieldGear_Command_EdSubCat",Map_01_CO.paa);
 
-    class OCI_OCLF_RadioSet_Woodland: Land_TCP_Crate_Small_01_Base
+    class OCI_OCLF_RadioSet_Olive: Land_TCP_Crate_Small_01_Base
     {
-        GEAR_COMMON(OCI_OCLF_RadioSet_Woodland,"OCLF Radio Set (Woodland)","OCI_FieldGear_Command_EdSubCat");
-        hiddenSelectionsTextures[] = {DATA_PATH(Crate_Signals_Woodland_CO.paa)};
+        GEAR_COMMON(OCI_OCLF_RadioSet_Olive,"OCLF Radio Set (Olive)","OCI_FieldGear_Command_EdSubCat");
+        hiddenSelectionsTextures[] = {DATA_PATH(Crate_Signals_Olive_CO.paa)};
         ASSEMBLED;
         oci_parts[] =
         {
-            {"OCI_OCLF_Radio_Large_Woodland", {0, 0, 0.452}, 0},
-            {"OCI_OCLF_Antenna_Woodland", {0, 0.95, 1.771}, 0},
-            {"OCI_OCLF_Battery_Woodland", {0.72, -0.05, -0.057}, 180}
+            {"Land_TCP_Radio_Large_01_Olive", {0, 0, 0.452}, 0},
+            {"OmniDirectionalAntenna_01_olive_F", {0, 0.95, 1.771}, 0},
+            {"Land_BatteryPack_01_open_olive_F", {0.72, -0.05, -0.057}, 180}
         };
     };
 
-    class OCI_OCLF_RadioSet_Desert: Land_TCP_Crate_Small_01_Base
+    class OCI_OCLF_RadioSet_Tan: Land_TCP_Crate_Small_01_Base
     {
-        GEAR_COMMON(OCI_OCLF_RadioSet_Desert,"OCLF Radio Set (Desert)","OCI_FieldGear_Command_EdSubCat");
-        hiddenSelectionsTextures[] = {DATA_PATH(Crate_Signals_Desert_CO.paa)};
+        GEAR_COMMON(OCI_OCLF_RadioSet_Tan,"OCLF Radio Set (Tan)","OCI_FieldGear_Command_EdSubCat");
+        hiddenSelectionsTextures[] = {DATA_PATH(Crate_Signals_Tan_CO.paa)};
         ASSEMBLED;
         oci_parts[] =
         {
-            {"OCI_OCLF_Radio_Large_Desert", {0, 0, 0.452}, 0},
-            {"OCI_OCLF_Antenna_Desert", {0, 0.95, 1.771}, 0},
-            {"OCI_OCLF_Battery_Desert", {0.72, -0.05, -0.057}, 180}
+            {"Land_TCP_Radio_Large_01_Tan", {0, 0, 0.452}, 0},
+            {"OmniDirectionalAntenna_01_sand_F", {0, 0.95, 1.771}, 0},
+            {"Land_BatteryPack_01_open_sand_F", {0.72, -0.05, -0.057}, 180}
         };
     };
 
-    class OCI_OCLF_RadioSet_Arctic: Land_TCP_Crate_Small_01_Base
+    class OCI_OCLF_RadioSet_White: Land_TCP_Crate_Small_01_Base
     {
-        GEAR_COMMON(OCI_OCLF_RadioSet_Arctic,"OCLF Radio Set (Arctic)","OCI_FieldGear_Command_EdSubCat");
-        hiddenSelectionsTextures[] = {DATA_PATH(Crate_Signals_Arctic_CO.paa)};
+        GEAR_COMMON(OCI_OCLF_RadioSet_White,"OCLF Radio Set (White)","OCI_FieldGear_Command_EdSubCat");
+        hiddenSelectionsTextures[] = {DATA_PATH(Crate_Signals_White_CO.paa)};
         ASSEMBLED;
         oci_parts[] =
         {
-            {"OCI_OCLF_Radio_Large_Arctic", {0, 0, 0.452}, 0},
-            {"OCI_OCLF_Antenna_Arctic", {0, 0.95, 1.771}, 0},
-            {"OCI_OCLF_Battery_Arctic", {0.72, -0.05, -0.057}, 180}
+            {"Land_TCP_Radio_Large_01_White", {0, 0, 0.452}, 0},
+            {"OmniDirectionalAntenna_01_black_F", {0, 0.95, 1.771}, 0},
+            {"Land_BatteryPack_01_open_black_F", {0.72, -0.05, -0.057}, 180}
         };
     };
 
-    class OCI_OCLF_RadioSet_Tropic: Land_TCP_Crate_Small_01_Base
+    class OCI_OCLF_CommandTable_Olive: Land_PortableDesk_01_olive_F
     {
-        GEAR_COMMON(OCI_OCLF_RadioSet_Tropic,"OCLF Radio Set (Tropic)","OCI_FieldGear_Command_EdSubCat");
-        hiddenSelectionsTextures[] = {DATA_PATH(Crate_Signals_Tropic_CO.paa)};
-        ASSEMBLED;
-        oci_parts[] =
-        {
-            {"OCI_OCLF_Radio_Large_Tropic", {0, 0, 0.452}, 0},
-            {"OCI_OCLF_Antenna_Tropic", {0, 0.95, 1.771}, 0},
-            {"OCI_OCLF_Battery_Tropic", {0.72, -0.05, -0.057}, 180}
-        };
-    };
-
-    class OCI_OCLF_CommandTable_Woodland: Land_PortableDesk_01_olive_F
-    {
-        GEAR_COMMON(OCI_OCLF_CommandTable_Woodland,"OCLF Command Table (Woodland)","OCI_FieldGear_Command_EdSubCat");
-        hiddenSelectionsTextures[] = {DATA_PATH(Desk_Woodland_CO.paa)};
+        GEAR_COMMON(OCI_OCLF_CommandTable_Olive,"OCLF Command Table (Olive)","OCI_FieldGear_Command_EdSubCat");
         ASSEMBLED;
         oci_parts[] =
         {
             {"OCI_OCLF_Map_01", {0, 0, 0.454}, 90},
-            {"OCI_OCLF_Radio_Small_Woodland", {-0.82, 0, 0.567}, 0},
+            {"Land_TCP_Radio_Small_01_Olive", {-0.82, 0, 0.567}, 0},
             {"Land_TCP_Datapad_01_Olive", {0.72, -0.08, 0.461}, -10},
             {"Land_File2_F", {1.02, 0.02, 0.448}, 12},
             {"Land_FilePhotos_F", {0.75, 0.24, 0.449}, 80}
         };
     };
 
-    class OCI_OCLF_CommandTable_Desert: Land_PortableDesk_01_olive_F
+    class OCI_OCLF_CommandTable_Tan: Land_PortableDesk_01_sand_F
     {
-        GEAR_COMMON(OCI_OCLF_CommandTable_Desert,"OCLF Command Table (Desert)","OCI_FieldGear_Command_EdSubCat");
-        hiddenSelectionsTextures[] = {DATA_PATH(Desk_Desert_CO.paa)};
+        GEAR_COMMON(OCI_OCLF_CommandTable_Tan,"OCLF Command Table (Tan)","OCI_FieldGear_Command_EdSubCat");
         ASSEMBLED;
         oci_parts[] =
         {
             {"OCI_OCLF_Map_01", {0, 0, 0.454}, 90},
-            {"OCI_OCLF_Radio_Small_Desert", {-0.82, 0, 0.567}, 0},
+            {"Land_TCP_Radio_Small_01_Tan", {-0.82, 0, 0.567}, 0},
             {"Land_TCP_Datapad_01_Tan", {0.72, -0.08, 0.461}, -10},
             {"Land_File2_F", {1.02, 0.02, 0.448}, 12},
             {"Land_FilePhotos_F", {0.75, 0.24, 0.449}, 80}
         };
     };
 
-    class OCI_OCLF_CommandTable_Arctic: Land_PortableDesk_01_olive_F
+    class OCI_OCLF_CommandTable_White: Land_PortableDesk_01_black_F
     {
-        GEAR_COMMON(OCI_OCLF_CommandTable_Arctic,"OCLF Command Table (Arctic)","OCI_FieldGear_Command_EdSubCat");
-        hiddenSelectionsTextures[] = {DATA_PATH(Desk_Arctic_CO.paa)};
+        GEAR_COMMON(OCI_OCLF_CommandTable_White,"OCLF Command Table (White)","OCI_FieldGear_Command_EdSubCat");
         ASSEMBLED;
         oci_parts[] =
         {
             {"OCI_OCLF_Map_01", {0, 0, 0.454}, 90},
-            {"OCI_OCLF_Radio_Small_Arctic", {-0.82, 0, 0.567}, 0},
+            {"Land_TCP_Radio_Small_01_White", {-0.82, 0, 0.567}, 0},
             {"Land_TCP_Datapad_01_White", {0.72, -0.08, 0.461}, -10},
-            {"Land_File2_F", {1.02, 0.02, 0.448}, 12},
-            {"Land_FilePhotos_F", {0.75, 0.24, 0.449}, 80}
-        };
-    };
-
-    class OCI_OCLF_CommandTable_Tropic: Land_PortableDesk_01_olive_F
-    {
-        GEAR_COMMON(OCI_OCLF_CommandTable_Tropic,"OCLF Command Table (Tropic)","OCI_FieldGear_Command_EdSubCat");
-        hiddenSelectionsTextures[] = {DATA_PATH(Desk_Tropic_CO.paa)};
-        ASSEMBLED;
-        oci_parts[] =
-        {
-            {"OCI_OCLF_Map_01", {0, 0, 0.454}, 90},
-            {"OCI_OCLF_Radio_Small_Tropic", {-0.82, 0, 0.567}, 0},
-            {"Land_TCP_Datapad_01_Olive", {0.72, -0.08, 0.461}, -10},
             {"Land_File2_F", {1.02, 0.02, 0.448}, 12},
             {"Land_FilePhotos_F", {0.75, 0.24, 0.449}, 80}
         };
