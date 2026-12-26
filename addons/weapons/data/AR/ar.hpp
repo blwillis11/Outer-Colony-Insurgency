@@ -156,14 +156,17 @@ class OCI_HVAP1: OCI_MA37K
     };
     hiddenSelections[]=
     {
-        "camo"
+        "camo",
+        "decals"
     };
     hiddenSelectionsTextures[]=
     {
-        "\z\OCI\addons\weapons\data\AR\hvap1_co.paa"
+        "\z\OCI\addons\weapons\data\AR\hvap1_co.paa",
+        "\z\OCI\addons\weapons\data\AR\hvap1_decals_ca.paa"
     };
     hiddenSelectionsMaterials[]=
     {
-        "\z\OCI\addons\weapons\data\AR\hvap1.rvmat"
+        "\z\OCI\addons\weapons\data\AR\hvap1.rvmat",
+        "\z\OCI\addons\weapons\data\AR\hvap1_decals.rvmat"
     };
 };
