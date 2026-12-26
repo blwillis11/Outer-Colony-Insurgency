@@ -139,8 +139,8 @@ class OCI_HVAP1: OCI_MA37K
     inertia = 0.4;
     ACE_barrelLength = 275; // 11 inches
     ACE_barrelTwist = 406.4;
-    scope = 1;
-    scopeArsenal = 1;
+    scope = 2;
+    scopeArsenal = 2;
     ace_Overheating_mrbs=200000;
     ace_Overheating_slowdownFactor=0;
     ace_Overheating_dispersion=0;
