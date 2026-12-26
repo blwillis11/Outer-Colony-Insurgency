@@ -208,7 +208,7 @@ class cfgVehicles
         typicalCargo[] = {"OCI_Peacekeeper_Rifleman"};
         hiddenSelectionsTextures[] =
         {
-            "\OPTRE_Vehicles\catfish\data\optre_catfish_boat_co.paa"
+            "\z\OCI\addons\peacekeepers\data\vehicles\catfish\catfish_boat_CO.paa"
         };
         textureList[] = {};
     };
@@ -227,7 +227,7 @@ class cfgVehicles
         typicalCargo[] = {"OCI_Peacekeeper_Rifleman"};
         hiddenSelectionsTextures[] =
         {
-            "\OPTRE_Vehicles\catfish\data\optre_catfish_boat_co.paa",
+            "\z\OCI\addons\peacekeepers\data\vehicles\catfish\catfish_boat_CO.paa",
             "\OPTRE_Vehicles\catfish\data\optre_catfish_interior_co.paa",
             "\OPTRE_Vehicles\catfish\data\optre_catfish_seats_co.paa",
             "\OPTRE_Vehicles\catfish\data\optre_catfish_windscreen_ca.paa",
