@@ -43,6 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Blackhorse: VIP protection team in plain clothes and light armor, with an unarmed client
 - 23rd Marine Battalion: recon team, scout sniper team and combat engineer team
 - OCLF Air Assault Corps: pathfinders with parachutes. Players can mark a landing zone with smoke, an infrared strobe and a map marker
+- OCLF field gear for Eden and Zeus ([OCI] Objects): six stocked crates (ammo, weapons, launchers, grenades, explosives, medical), a radio set with antenna and battery, and a command table with map, radio, data pad and files, each in olive, tan and white; three sizes of camo net in Woodland, Desert, Arctic and Tropic camo; and the field map on its own
 
 ### Fixed
 
