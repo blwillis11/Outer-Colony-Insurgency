@@ -3,7 +3,7 @@
 
 #define RIFLE_GL                OCI_MA37GL_TCP_optic_M11VERO
 #define RIFLE_GL_MAG            OCI_32Rnd_762x51_Mag
-#define RIFLE_GL_40             TCP_1Rnd_40_Shell_HE
+#define RIFLE_GL_40             OCI_1Rnd_40mm_Shell_HE
 
 #define PISTOL                  OCI_M6C
 #define PISTOL_MAG              OCI_12Rnd_127x30_SAP_Mag

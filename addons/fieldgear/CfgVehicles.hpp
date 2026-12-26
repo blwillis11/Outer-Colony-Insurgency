@@ -40,6 +40,7 @@
         }; \
         class EventHandlers \
         { \
+            class CBA_Extended_EventHandlers: CBA_Extended_EventHandlers_base {}; \
             init = "_this call OCI_fnc_partsPlace"; \
             AttributesChanged3DEN = "_this call OCI_fnc_partsPlace"; \
             Dragged3DEN = "_this call OCI_fnc_partsPlace"; \
@@ -47,6 +48,8 @@
             UnregisteredFromWorld3DEN = "_this call OCI_fnc_partsDelete"; \
             Deleted = "_this call OCI_fnc_partsDelete"; \
         }
+
+class CBA_Extended_EventHandlers_base;
 
 class CfgVehicles
 {

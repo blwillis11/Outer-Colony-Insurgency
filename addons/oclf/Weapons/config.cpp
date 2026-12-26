@@ -81,8 +81,8 @@ class CfgWeapons
         };
     };
 
-    class OCI_M6G;
-    class OCI_M6G_TCP_acc_flashlight_M6G_TCP_optic_KFA_M6G_TCP_bipod_handGuard_M6G: OCI_M6G
+    class TCP_hgun_Pistol_M6G;
+    class OCI_M6G_TCP_acc_flashlight_M6G_TCP_optic_KFA_M6G_TCP_bipod_handGuard_M6G: TCP_hgun_Pistol_M6G
     {
         scope = 1;
         class LinkedItems
