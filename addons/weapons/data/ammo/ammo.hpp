@@ -68,7 +68,8 @@ class OCI_B_45ACP_Ball: B_45ACP_Ball
 class TCP_B_5x23_Ball;
 class OCI_5x23_Caseless:TCP_B_5x23_Ball
 {
-    hit = 4.75;
+    hit = 5.35; // speed scales damage: this ends up 5% below the vanilla 9mm SMG
+    airFriction = -0.00211; // same as vanilla 9mm, the TCP round has no drag
 };
 
 // 12.7x40mm
