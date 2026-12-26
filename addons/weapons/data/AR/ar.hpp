@@ -150,6 +150,109 @@ class OCI_HVAP1: OCI_MA37K
     ace_clearJamAction="GestureReloadHVAP1";
     reloadAction="GestureReloadHVAP1";
     magazineReloadSwitchPhase = 0.36; // the old magazine is out of sight, the new one not in yet
+    drySound[] = {"z\OCI\addons\weapons\sounds\hvap1\dry.ogg",0.5,1,10};
+    reloadMagazineSound[] = {"z\OCI\addons\weapons\sounds\hvap1\reload.ogg",1,1,10}; // timed to GestureReloadHVAP1
+    // Own fire modes, so the player and the AI both use the .45 sounds. Fire rate, spread and recoil are the MA37K's.
+    // The order matters: the fire selector in the model turns with the mode's number (0 single, 1 full auto).
+    modes[] = {"Single","FullAuto","fullauto_medium","single_medium_optics1","single_far_optics2"};
+    class Single: Mode_SemiAuto
+    {
+        sounds[] = {"StandardSound","SilencedSound"};
+        class BaseSoundModeType
+        {
+            weaponSoundEffect = "DefaultRifle";
+            closure1[] = {};
+            closure2[] = {};
+            soundClosure[] = {"closure1",0.5,"closure2",0.5};
+        };
+        class StandardSound: BaseSoundModeType
+        {
+            soundSetShot[] = {"OCI_HVAP1_Shot_SoundSet","OCI_HVAP1_Tail_SoundSet"};
+        };
+        class SilencedSound: BaseSoundModeType
+        {
+            soundSetShot[] = {"OCI_HVAP1_SilencerShot_SoundSet","OCI_HVAP1_SilencerTail_SoundSet"};
+        };
+        reloadTime = 0.042;
+        dispersion = 0.001;
+        recoil = "recoil_single_mk20";
+        recoilProne = "recoil_single_prone_mk20";
+        minRange = 2;
+        minRangeProbab = 0.5;
+        midRange = 100;
+        midRangeProbab = 0.7;
+        maxRange = 200;
+        maxRangeProbab = 0.3;
+    };
+    class FullAuto: Mode_FullAuto
+    {
+        sounds[] = {"StandardSound","SilencedSound"};
+        class BaseSoundModeType
+        {
+            weaponSoundEffect = "DefaultRifle";
+            closure1[] = {};
+            closure2[] = {};
+            soundClosure[] = {"closure1",0.5,"closure2",0.5};
+        };
+        class StandardSound: BaseSoundModeType
+        {
+            soundSetShot[] = {"OCI_HVAP1_Shot_SoundSet","OCI_HVAP1_Tail_SoundSet"};
+        };
+        class SilencedSound: BaseSoundModeType
+        {
+            soundSetShot[] = {"OCI_HVAP1_SilencerShot_SoundSet","OCI_HVAP1_SilencerTail_SoundSet"};
+        };
+        reloadTime = 0.07;
+        dispersion = 0.00116;
+        recoil = "recoil_auto_mk20";
+        recoilProne = "recoil_auto_prone_mk20";
+        minRange = 0;
+        minRangeProbab = 0.9;
+        midRange = 15;
+        midRangeProbab = 0.7;
+        maxRange = 30;
+        maxRangeProbab = 0.1;
+    };
+    // AI only
+    class fullauto_medium: FullAuto
+    {
+        showToPlayer = 0;
+        burst = 3;
+        aiBurstTerminable = 1;
+        aiRateOfFire = 2;
+        aiRateOfFireDistance = 150;
+        minRange = 2;
+        minRangeProbab = 0.5;
+        midRange = 60;
+        midRangeProbab = 0.7;
+        maxRange = 120;
+        maxRangeProbab = 0.05;
+    };
+    class single_medium_optics1: Single
+    {
+        showToPlayer = 0;
+        requiredOpticType = 1;
+        aiRateOfFire = 3;
+        aiRateOfFireDistance = 300;
+        minRange = 2;
+        minRangeProbab = 0.2;
+        midRange = 200;
+        midRangeProbab = 0.7;
+        maxRange = 300;
+        maxRangeProbab = 0.2;
+    };
+    class single_far_optics2: single_medium_optics1
+    {
+        requiredOpticType = 2;
+        aiRateOfFire = 5;
+        aiRateOfFireDistance = 400;
+        minRange = 100;
+        minRangeProbab = 0.1;
+        midRange = 300;
+        midRangeProbab = 0.6;
+        maxRange = 400;
+        maxRangeProbab = 0.05;
+    };
     handAnim[] = {"OFP2_ManSkeleton","\z\OCI\addons\weapons\anims\hvap1aim.rtm"};
     class GunParticles
     {

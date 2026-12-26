@@ -35,7 +35,10 @@ class CfgPatches {
     };
 };
 class Single;
+class Mode_SemiAuto;
+class Mode_FullAuto;
 // configs go here
+#include "data\AR\hvap1_sounds.hpp"
 #include "CfgWeapons.hpp"
 #include "CfgVehicles.hpp"
 
