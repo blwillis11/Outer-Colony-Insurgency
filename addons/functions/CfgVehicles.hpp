@@ -453,21 +453,6 @@ class CfgVehicles
                         name="Blackhorse Pelican";
                         value="Blackhorse";
                     };
-                    class n6
-                    {
-                        name="OCLF Desert Pelican";
-                        value="OCLF_Desert";
-                    };
-                    class n7
-                    {
-                        name="OCLF Arctic Pelican";
-                        value="OCLF_Arctic";
-                    };
-                    class n8
-                    {
-                        name="OCLF Tropic Pelican";
-                        value="OCLF_Tropic";
-                    };
                 };
             };
             class spawnDir

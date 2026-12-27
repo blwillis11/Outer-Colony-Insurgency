@@ -10,9 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Colonists: a new civilian faction with 11 unarmed people in random clothing (Townsperson, a cold weather version, Dock Worker, Dock Foreman, Miner, Farmer, Mechanic, Medic, Reporter, Scientist and Colony Official) and 9 groups, for Eden and Zeus. Some townspeople wear the same shirts as Militia fighters
 - Blackhorse polo: a black shirt with orange trim, the Blackhorse Group logo on the chest and the name across the back, also in the arsenal
-- Pelicans in each faction's own paint: white and blue for the Peacekeepers, black and M81 camo with the Blackhorse Group logo for Blackhorse, and Woodland, Desert, Arctic and Tropic camo for the OCLF Army
+- Pelicans in each faction's own paint: white and blue for the Peacekeepers, black and M81 camo with the Blackhorse Group logo for Blackhorse, and plain dark green with small blue-green markings for the OCLF
 - Pelican squads for the Peacekeepers and Blackhorse
-- Pelican Air Assault module: Peacekeepers, Blackhorse and OCLF Desert, Arctic and Tropic can be picked as the Pelican style and as the squads
+- Pelican Air Assault module: Peacekeepers and Blackhorse can be picked as the Pelican style and as the squads, and OCLF Desert, Arctic and Tropic as the squads
 
 ### Changed
 

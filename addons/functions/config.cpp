@@ -149,7 +149,7 @@ class OCI_ZeusDisplay_PelicanAirAssault:OPTRE_ZeusDisplay_PelicanAirAssault
 		class OPTRE_Zeus_RscCombo_2103: OPTRE_Zeus_RscCombo
 		{
 			idc=2103;
-			OnLoad="{_i = (_this select 0) lbAdd (_x select 0); _i = (_this select 0) lbSetData [_i, (_x select 1)];} forEach [['OCLF','OCLF'],['ORCS','ORCS'],['23rd Marines','10th MEB'],['Peacekeepers','Peacekeepers'],['Blackhorse','Blackhorse'],['OCLF Desert','OCLF_Desert'],['OCLF Arctic','OCLF_Arctic'],['OCLF Tropic','OCLF_Tropic']]; (_this select 0) lbSetCurSel ((profileNamespace getVariable ['OPTRE_Zeus_PelicanAirAssault',[0,3,5,0,5,0,0,0,0,0,1,1,0,0,0,0] ]) select 3);";
+			OnLoad="{_i = (_this select 0) lbAdd (_x select 0); _i = (_this select 0) lbSetData [_i, (_x select 1)];} forEach [['OCLF','OCLF'],['ORCS','ORCS'],['23rd Marines','10th MEB'],['Peacekeepers','Peacekeepers'],['Blackhorse','Blackhorse']]; (_this select 0) lbSetCurSel ((profileNamespace getVariable ['OPTRE_Zeus_PelicanAirAssault',[0,3,5,0,5,0,0,0,0,0,1,1,0,0,0,0] ]) select 3);";
 			x="0.438125 * safezoneW + safezoneX";
 			y="0.467 * safezoneH + safezoneY";
 			w="0.0670312 * safezoneW";
