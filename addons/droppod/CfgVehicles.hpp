@@ -96,6 +96,8 @@ class CfgVehicles
 			OUTSIDE(4);	// the horizon ahead
 		};
 
+		class HitPoints {};
+
 		// The assemble and disassemble of the machine gun this is based on
 		class assembleInfo
 		{

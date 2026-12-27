@@ -42,7 +42,7 @@ if (hasInterface) then {
 
 [{
     params ["_state", "_handle"];
-    _state params ["_pod", "_ground", "_effects", "_phase", "_brake", "_timeOut"];
+    _state params ["_pod", "_ground", "_effects", "_phase", "_brake", "_timeOut", "_checked", "_last"];
 
     private _over = !alive _pod || {!(_pod getVariable ["OCI_DropPod_falling", false])};
     if (_over || {time > _timeOut}) exitWith {
@@ -76,7 +76,18 @@ if (hasInterface) then {
                 ((_ground select 1) - (_position select 1)) * 2,
                 -_speed
             ];
-            _pod setVectorUp [0, 0, 1];
+            // Only when it tips over: done every frame it stops the pod in the air
+            if ((vectorUp _pod) select 2 < 0.97) then {
+                _pod setVectorUp [0, 0, 1];
+            };
+            // And if it stops anyway, move it on
+            if (time > _checked + 0.5) then {
+                if (_last - _height < _speed * 0.1) then {
+                    _pod setPosASL (_position vectorAdd [0, 0, -_speed * (time - _checked)]);
+                };
+                _state set [6, time];
+                _state set [7, _height];
+            };
         };
     };
 
@@ -104,9 +115,9 @@ if (hasInterface) then {
             _state set [4, objNull];
             [_brake] spawn {
                 params ["_brake"];
-                sleep 60;
+                sleep 8;
                 deleteVehicle _brake;
             };
         };
     };
-}, 0, [_pod, _ground, _effects, 0, objNull, time + 120]] call CBA_fnc_addPerFrameHandler;
+}, 0, [_pod, _ground, _effects, 0, objNull, time + 120, time + 1, 1e6]] call CBA_fnc_addPerFrameHandler;

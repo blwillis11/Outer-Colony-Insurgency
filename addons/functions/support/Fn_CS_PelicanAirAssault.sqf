@@ -162,8 +162,19 @@ if (!isNull _vehicle) then {
     private _landed = !isNull _pelican && {isTouchingGround _pelican || {(getPosATL _pelican) select 2 < 3}};
 
     if (!isNull _vehicle && {_vehicle in attachedObjects _pelican}) then {
+        // It touches down right under the Pelican, and a bump there must not blow both of them up
+        private _bumped = [_pelican, _vehicle] + units _crew;
+        {
+            _x allowDamage false;
+        } forEach _bumped;
         detach _vehicle;
         _vehicle setVelocity [0, 0, 0];
+        _bumped spawn {
+            sleep 20;
+            {
+                _x allowDamage true;
+            } forEach _this;
+        };
     };
     if (_landed) then {
         private _soldiers = [];
