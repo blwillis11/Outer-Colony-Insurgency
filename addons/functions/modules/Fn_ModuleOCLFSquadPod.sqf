@@ -1,32 +1,27 @@
-if !isServer exitWith {};
+/*
+    The "OCLF Squad Drop" module, in Eden and for Zeus. Runs on the server.
+*/
+params ["_logic", ["_units", []], ["_activated", true]];
 
-_logic = _this select 0;
-_units = [];
+if (!isServer || {!_activated}) exitWith {};
+if (!canSuspend) exitWith {_this spawn OCI_fnc_ModuleOCLFSquadPod};
+if !([_logic] call OCI_fnc_moduleReady) exitWith {};
 
-// In Zeus, wait until "Drop!" is pressed in the module's window. Eden modules start right away.
-if (typeOf _logic == "OCI_OCLFSquadDrop") then {
-	waitUntil {
-		!isNil {
-			_logic getVariable "finalWaypoint"
-		} || isNull _logic
-	};
-};
-
-if (isNull _logic) exitWith {}; // exit if module is deleted during wait
-
-// Capture required data from the module into locals before deleting the object.
-private _dropPos = getPos _logic;
-private _dropWaypoints = ((_logic getVariable ["waypoints", ""]) call OPTRE_fnc_StringToArrayOfString);
-private _dropFinalWP = (_logic getVariable ["finalWaypoint", ""]);
-
-[
-	_dropPos,
-	_dropWaypoints,
-	_dropFinalWP,
-	east
+// Missions from before the squad could be picked got Tropic soldiers
+private _squad = _logic getVariable ["squad", "OCLF_Tropic"];
+private _group = [
+    getPosATL _logic,
+    (_logic getVariable ["waypoints", ""]) call OPTRE_fnc_StringToArrayOfString,
+    _logic getVariable ["finalWaypoint", ""],
+    [_logic getVariable ["side", "EAST"]] call OCI_fnc_moduleSide,
+    _squad
 ] call OCI_fnc_CS_OCLFSquadPod;
 
-// Only delete the module object if it still exists
-if (!isNull _logic) then {
-	deleteVehicle _logic
+if (isNull _group) then {
+    [_logic, "there is no land to drop on here."] call OCI_fnc_moduleMessage;
+};
+
+// Zeus modules are used up. Eden modules stay for repeatable triggers.
+if (!isNil {_logic getVariable "OCI_zeusSettings"}) then {
+    deleteVehicle _logic;
 };

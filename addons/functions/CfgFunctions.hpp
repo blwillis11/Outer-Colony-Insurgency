@@ -8,6 +8,10 @@ class CfgFunctions{
             class CS_ORCSHEV {};
             class CS_OCLFSquadPod {};
             class CS_PelicanAirAssault {};
+            class dropPods {};
+            class findLandingZone {};
+            class squadPodEffects {};
+            class squadTask {};
         };
         class Modules
         {
@@ -17,6 +21,11 @@ class CfgFunctions{
             class ModuleORCSHEV {};
             class ModuleOCLFSquadPod {};
             class ModulePelicanAirAssault {};
+            class moduleFaction {};
+            class moduleMessage {};
+            class moduleReady {};
+            class moduleSide {};
+            class zeusWindow {};
         };
         class hev
         {

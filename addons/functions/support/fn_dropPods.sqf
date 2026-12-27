@@ -1,0 +1,50 @@
+/*
+    Drops new soldiers in Operation TREBUCHET's HEV pods, one each, in a ring around a position. They need about a minute to land.
+
+    0: ARRAY  - classes of the soldiers, the leader first
+    1: ARRAY  - position
+    2: ARRAY  - names of map markers to follow once they are down
+    3: STRING - what to do at the end, see fn_squadTask.sqf
+    4: SIDE
+
+    Returns the group, or grpNull if there is no land here. Server only.
+*/
+params ["_classes", "_position", ["_markers", []], ["_task", ""], ["_side", east]];
+
+if (!isServer) exitWith {grpNull};
+_position = [_position, 100, 5] call OCI_fnc_findLandingZone;
+if (_position isEqualTo [] || {_classes isEqualTo []}) exitWith {grpNull};
+
+private _group = [[0, 0, 0], _side, _classes] call BIS_fnc_spawnGroup;
+_group deleteGroupWhenEmpty true;
+private _soldiers = units _group;
+
+// The pods appear above the soldiers. Far enough apart that they don't hit each other.
+{
+    private _place = _position;
+    if (_forEachIndex > 0) then {
+        _place = _position getPos [25 + random 10, 360 / ((count _soldiers - 1) max 1) * _forEachIndex];
+        if (surfaceIsWater _place) then {
+            _place = _position getPos [6 + _forEachIndex, 45 * _forEachIndex];
+        };
+    };
+    _x setPosATL [_place select 0, _place select 1, 5000];
+} forEach _soldiers;
+
+[{_this call OPTRE_fnc_HEV}, [_position, _soldiers, "No Ship", 5, 2, -1, 3500, 3000, 2000, 1000, 500, true, true, 300, true]] call CBA_fnc_directCall;
+
+{
+    _x addCuratorEditableObjects [_soldiers, true];
+} forEach allCurators;
+
+[_group, _position, _markers, _task] spawn {
+    params ["_group", "_position", "_markers", "_task"];
+    private _end = time + 180;
+    waitUntil {
+        sleep 1;
+        time > _end || {units _group findIf {alive _x && {!isNull objectParent _x || {(getPosATL _x) select 2 > 3}}} < 0}
+    };
+    [_group, _position, _markers, _task] call OCI_fnc_squadTask;
+};
+
+_group
