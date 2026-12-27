@@ -1,0 +1,112 @@
+/*
+    Flies one pod down. Runs on every machine, because the pod belongs to the machine of the player inside it:
+    the machine that owns the pod moves it, the server puts the air brake on and takes it off, and every player sees smoke and hears it.
+
+    0: OBJECT - the pod
+    1: ARRAY  - where it lands, ASL
+*/
+params ["_pod", "_ground"];
+if (isNull _pod) exitWith {};
+
+#define BRAKE_OPEN 420
+#define BRAKE_GONE 55
+
+private _effects = [];
+if (hasInterface) then {
+    // Rocket flame and smoke from the four fins on the way down
+    {
+        private _smoke = "#particlesource" createVehicleLocal [0, 0, 0];
+        _smoke setParticleParams [
+            ["\A3\data_f\ParticleEffects\Universal\Universal", 16, 7, 48, 1], "", "Billboard", 1, 4, [0, 0, 0],
+            [0, 0, 4], 0, 1.28, 1, 0.02, [0.9, 3, 6], [[0.35, 0.35, 0.35, 0.35], [0.5, 0.5, 0.5, 0.18], [0.6, 0.6, 0.6, 0]],
+            [1], 0.1, 0.2, "", "", ""
+        ];
+        _smoke setParticleRandom [1, [0.1, 0.1, 0.1], [0.6, 0.6, 1], 1, 0.3, [0, 0, 0, 0.05], 0, 0];
+        _smoke setDropInterval 0.03;
+        _smoke attachTo [_pod, _pod selectionPosition [_x, "Memory"]];
+        _effects pushBack _smoke;
+
+        private _flame = "#particlesource" createVehicleLocal [0, 0, 0];
+        _flame setParticleParams [
+            ["\A3\data_f\ParticleEffects\Universal\Universal", 16, 10, 32, 1], "", "Billboard", 1, 0.25, [0, 0, 0],
+            [0, 0, 6], 0, 1.2, 1, 0, [0.9, 0.5, 0.1], [[0.6, 0.75, 1, -3], [1, 0.7, 0.4, -2], [1, 0.4, 0.2, 0]],
+            [1.5], 0, 0, "", "", ""
+        ];
+        _flame setParticleRandom [0.05, [0.05, 0.05, 0.05], [0.4, 0.4, 0.5], 3, 0.1, [0, 0, 0, 0], 0, 0];
+        _flame setDropInterval 0.015;
+        _flame attachTo [_pod, _pod selectionPosition [_x, "Memory"]];
+        _effects pushBack _flame;
+    } forEach ["booster_1", "booster_2", "booster_3", "booster_4"];
+    _effects pushBack (_pod say3D ["OCI_DropPod_fall", 900]);
+};
+
+[{
+    params ["_state", "_handle"];
+    _state params ["_pod", "_ground", "_effects", "_phase", "_brake", "_timeOut"];
+
+    private _over = !alive _pod || {!(_pod getVariable ["OCI_DropPod_falling", false])};
+    if (_over || {time > _timeOut}) exitWith {
+        [_handle] call CBA_fnc_removePerFrameHandler;
+        {deleteVehicle _x} forEach _effects;
+        if (isServer && {!isNull _brake}) then {deleteVehicle _brake};
+        if (!_over && {isServer}) then {[_pod] call OCI_DropPod_fnc_land};
+    };
+
+    private _height = ((getPosASLVisual _pod) select 2) - (_ground select 2);
+
+    // Fast until the air brake is out, then slower and slower, and a hard landing at the end
+    if (local _pod) then {
+        private _speed = if (_height > BRAKE_GONE) then {
+            linearConversion [BRAKE_OPEN - 40, BRAKE_GONE, _height, 160, 30, true]
+        } else {
+            linearConversion [BRAKE_GONE, 8, _height, 30, 14, true]
+        };
+        if (_height < _speed * diag_deltaTime * 1.5 + 0.2 || {_height < 6 && {isTouchingGround _pod}}) then {
+            _pod setVelocity [0, 0, 0];
+            _pod setPosASL _ground;
+            if !(_pod getVariable ["OCI_DropPod_reported", false]) then {
+                _pod setVariable ["OCI_DropPod_reported", true];
+                [_pod] remoteExecCall ["OCI_DropPod_fnc_land", 2];
+            };
+        } else {
+            // Stay over the landing spot
+            private _position = getPosASL _pod;
+            _pod setVelocity [
+                ((_ground select 0) - (_position select 0)) * 2,
+                ((_ground select 1) - (_position select 1)) * 2,
+                -_speed
+            ];
+            _pod setVectorUp [0, 0, 1];
+        };
+    };
+
+    if (_phase == 0 && {_height < BRAKE_OPEN}) then {
+        _state set [3, 1];
+        if (isServer) then {
+            _brake = createVehicle ["OCI_DropPod_Brake", [0, 0, 500], [], 0, "CAN_COLLIDE"];
+            _brake attachTo [_pod, [0, 0, 0]];
+            _brake animateSource ["brake_deploy", 1];
+            _state set [4, _brake];
+        };
+        if (hasInterface) then {
+            _pod say3D ["OCI_DropPod_brake", 700];
+            if (player in _pod) then {addCamShake [6, 2.5, 18]};
+        };
+    };
+
+    if (_phase == 1 && {_height < BRAKE_GONE}) then {
+        _state set [3, 2];
+        if (isServer && {!isNull _brake}) then {
+            // Torn off and thrown up and to the side
+            detach _brake;
+            _brake setVelocity [random 8 - 4, random 8 - 4, 14];
+            _brake addTorque [random 200 - 100, random 200 - 100, 0];
+            _state set [4, objNull];
+            [_brake] spawn {
+                params ["_brake"];
+                sleep 60;
+                deleteVehicle _brake;
+            };
+        };
+    };
+}, 0, [_pod, _ground, _effects, 0, objNull, time + 120]] call CBA_fnc_addPerFrameHandler;
