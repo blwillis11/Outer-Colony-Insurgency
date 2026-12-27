@@ -77,7 +77,8 @@ class OCI_5x23_Caseless:TCP_B_5x23_Ball
 class TCP_B_127x30_Ball;
 class OCI_B_127x30_Ball:TCP_B_127x30_Ball
 {
-    hit = 4.75;
+    hit = 5.45; // speed scales damage: this ends up about 5% below vanilla 9mm
+    airFriction = -0.00211; // same as vanilla 9mm
 };
 
 // 14.5x114mm
