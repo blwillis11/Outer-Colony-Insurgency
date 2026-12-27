@@ -14,7 +14,7 @@ The main insurrectionist force, the Outer Colony Liberation Front.
 [*]Wren drones in every region's colors
 [*][b]ORCS[/b], the Orbital Recon Commando Shocktroops, with breachers, marksmen and suppressed weapons
 [*][b]Air Assault Corps[/b] raiders with their own groups, and pathfinders who jump in first and mark landing zones
-[*]Shared OCI vehicles: Pelican, Falcons, Dragonfly, Mallard, Duckling, patrol boats, anti-air and missile systems, radars and static weapons
+[*]Shared OCI vehicles: a dark green Pelican with OCLF markings, Falcons, Dragonfly, Mallard, Duckling, patrol boats, anti-air and missile systems, radars and static weapons
 [/list]
 
 [h2]Outer Colony Militia (Independent and OPFOR)[/h2]
@@ -30,15 +30,15 @@ Colonists with whatever they could find.
 [list]
 [*]18 soldier types, from checkpoint guards to medics and pilots
 [*]Riot control team with shields
-[*]White and blue Warthogs, Stallion trucks and a transport Falcon, plus matching patrol boats
+[*]White and blue Warthogs, Stallion trucks, a transport Falcon and a Pelican, plus matching patrol boats
 [*]Checkpoint teams, relief convoys, medical and air teams
 [/list]
 
 [h2]Blackhorse Paramilitary Group (Independent)[/h2]
 [list]
 [*]17 soldier types in M81 camo
-[*]VIP protection team in plain clothes, with a client to guard
-[*]MRAP, armed and unarmed LSV, M411 APC and two Falcons in black and M81 with the white horse head
+[*]VIP protection team in Blackhorse polo shirts, with a client to guard
+[*]MRAP, armed and unarmed LSV, M411 APC, two Falcons and a Pelican in black and M81 camo
 [*]Infantry, motorized, mechanized and air groups
 [/list]
 
@@ -57,7 +57,7 @@ Colonists with whatever they could find.
 [/list]
 
 [h1]The HVAP-1[/h1]
-A compact .45 ACP submachine gun by Hannibal, with or without a stock. It has its own reload and sounds, a fire selector that turns, and a window in the magazine that shows how many rounds are left. You will find both versions in the arsenal.
+A compact .45 ACP submachine gun by Hannibal, with or without a stock. It has its own reload and sounds, a fire selector that turns, and a window in the magazine that shows how many rounds are left. It takes optics, suppressors, lasers and flashlights. You will find both versions in the arsenal.
 
 [h1]For mission makers[/h1]
 [list]
@@ -65,7 +65,7 @@ A compact .45 ACP submachine gun by Hannibal, with or without a stock. It has it
 [*][b]Militia intel items[/b]: a laptop, map, documents and radio that players can pick up, each with its own title and text in Eden, and usable as objectives
 [*][b]Militia roadside bombs[/b] hidden next to garbage, junk or tires, which players can find and defuse
 [*][b]Militia radio chatter[/b]: ten conversations in synthetic voices with subtitles, played by the radio item or a module
-[*][b]Modules[/b]: Pelican air assault, ORCS drop, OCLF squad drop and HEV drop
+[*][b]Modules[/b]: Pelican air assault with a choice of faction for the Pelican and its squads, ORCS drop, OCLF squad drop and HEV drop
 [*][b]OCLF field gear[/b]: stocked crates, a radio set, a command table and camo nets
 [*][b]Over 150 props[/b]: propaganda posters, graffiti, banners, checkpoint signs, wanted posters, and shop and street signs for colony towns, many with damaged versions
 [*][b]Flags and spray logos[/b] for dressing up a map

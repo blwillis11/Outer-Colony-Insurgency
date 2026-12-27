@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [1.4.0] - 2026-12-27
 ### Added
 
 - Colonists: a new civilian faction with 11 unarmed people in random clothing (Townsperson, a cold weather version, Dock Worker, Dock Foreman, Miner, Farmer, Mechanic, Medic, Reporter, Scientist and Colony Official) and 9 groups, for Eden and Zeus. Some townspeople wear the same shirts as Militia fighters

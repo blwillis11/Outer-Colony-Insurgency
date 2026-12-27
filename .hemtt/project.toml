@@ -31,6 +31,9 @@ additional_previews = [
     { type = "image", path = "workshop/images/08-riot-team.jpg" },
     { type = "image", path = "workshop/images/09-propaganda.jpg" },
     { type = "image", path = "workshop/images/10-hvap1.jpg" },
+    { type = "image", path = "workshop/images/11-pelicans.jpg" },
+    { type = "image", path = "workshop/images/12-colonists.jpg" },
+    { type = "image", path = "workshop/images/13-blackhorse-protection.jpg" },
 ]
 
 [hemtt.launch.default]
