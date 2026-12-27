@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Added
 
-- Blackhorse polo: a black shirt with orange trim and the Blackhorse Group logo on the chest and back, also in the arsenal
+- Blackhorse polo: a black shirt with orange trim, the Blackhorse Group logo on the chest and the name across the back, also in the arsenal
 
 ### Changed
 
