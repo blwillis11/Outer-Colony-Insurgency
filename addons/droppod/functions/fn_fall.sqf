@@ -13,6 +13,7 @@ if (isNull _pod) exitWith {};
 #define SMOKE_START 4.6     // above the pod's foot, inside the flames
 #define PUFFS 0.35          // meters from one puff of smoke to the next
 #define PUFFS_AFAR 0.7
+#define BURNS 3             // flames of the entry fire in each picture
 
 private _effects = [];
 private _smokeFrom = [];    // where the last puff was, empty without a screen
@@ -25,7 +26,7 @@ if (hasInterface) then {
 
 [{
     params ["_state", "_handle"];
-    _state params ["_pod", "_ground", "_effects", "_phase", "_timeOut", "_checked", "_last", "_smokeFrom", "_flamesNow"];
+    _state params ["_pod", "_ground", "_effects", "_phase", "_timeOut", "_checked", "_last", "_smokeFrom", "_flamesNow", "_fire", "_glow", "_shakeAt", "_started"];
 
     private _over = !alive _pod || {!(_pod getVariable ["OCI_DropPod_falling", false])};
     if (_over || {time > _timeOut}) exitWith {
@@ -86,6 +87,45 @@ if (hasInterface) then {
         _state set [7, _smokeFrom];
     };
 
+    // Entry fire: flames that start under the pod with its own speed and stream up around it. Anything attached would trail behind.
+    if (hasInterface && {_phase == 0} && {_fire isNotEqualTo []}) then {
+        private _burns = _height < (_fire select 0) && {_height > (_fire select 1)};
+        if (_burns) then {
+            if (isNull _glow) then {
+                _glow = "#lightpoint" createVehicleLocal [0, 0, 0];
+                _glow setLightColor [1, 0.45, 0.15];
+                _glow setLightAmbient [0.5, 0.2, 0.06];
+                _glow setLightAttenuation [2, 4, 4, 0, 9, 60];
+                _glow setLightDayLight true;
+                _glow lightAttachObject [_pod, [0, 1.5, 1]];
+                _effects pushBack _glow;
+                _state set [10, _glow];
+            };
+            // Weaker at both ends
+            private _strength = linearConversion [0, 250, ((_fire select 0) - _height) min (_height - (_fire select 1)), 0.15, 1, true];
+            _glow setLightBrightness (_strength * (2.2 + random 0.8));
+            private _speed = velocity _pod;
+            private _foot = getPosASLVisual _pod;
+            for "_i" from 1 to BURNS do {
+                private _angle = random 360;
+                private _out = [sin _angle, cos _angle, 0];
+                drop [
+                    ["\A3\data_f\ParticleEffects\Universal\Universal", 16, 10, 32, 1], "", "Billboard", 1, 0.3 + random 0.15,
+                    ASLToAGL (_foot vectorAdd (_out vectorMultiply random 0.8) vectorAdd [0, 0, -0.6 - random 0.5]),
+                    _speed vectorAdd (_out vectorMultiply 4) vectorAdd [0, 0, 14 + random 6], random 2, 1.275, 1, 0, [1.4, 2.6, 2],
+                    [[1, 0.75, 0.5, -3 * _strength], [1, 0.5, 0.22, -2 * _strength], [0.8, 0.25, 0.08, 0]],
+                    [1.5 + random 1], 0, 0, "", "", "", random 360
+                ];
+            };
+            if (player in _pod && {time > _shakeAt}) then {
+                addCamShake [3 * _strength, 1, 22];
+                _state set [11, time + 0.6];
+            };
+        } else {
+            if (!isNull _glow) then {_glow setLightBrightness 0};
+        };
+    };
+
     // Fast until the air brake is out, then slower and slower, and a hard landing at the end
     if (local _pod) then {
         private _speed = if (_height > BRAKE_GONE) then {
@@ -93,6 +133,8 @@ if (hasInterface) then {
         } else {
             linearConversion [BRAKE_GONE, 8, _height, 30, 14, true]
         };
+        // From standing still to full speed in two seconds
+        _speed = _speed min (20 + 70 * (time - _started));
         if (_height < _speed * diag_deltaTime * 1.5 + 0.2 || {_height < 6 && {isTouchingGround _pod}}) then {
             _pod setVelocity [0, 0, 0];
             _pod setPosASL _ground;
@@ -101,11 +143,12 @@ if (hasInterface) then {
                 [_pod] remoteExecCall ["OCI_DropPod_fnc_land", 2];
             };
         } else {
-            // Stay over the landing spot
+            // Over to the landing spot: gently from high up, as pods from a ship start well beside it
             private _position = getPosASL _pod;
+            private _pull = 2 min (3 * _speed / (_height max 1));
             _pod setVelocity [
-                ((_ground select 0) - (_position select 0)) * 2,
-                ((_ground select 1) - (_position select 1)) * 2,
+                ((_ground select 0) - (_position select 0)) * _pull,
+                ((_ground select 1) - (_position select 1)) * _pull,
                 -_speed
             ];
             // Only when it tips over: done every frame it stops the pod in the air
@@ -160,4 +203,4 @@ if (hasInterface) then {
             }, [_pod], 0.05] call CBA_fnc_waitAndExecute;
         };
     };
-}, 0, [_pod, _ground, _effects, 0, time + 120, time + 1, 1e6, _smokeFrom, "none"]] call CBA_fnc_addPerFrameHandler;
+}, 0, [_pod, _ground, _effects, 0, time + 120, time + 1, 1e6, _smokeFrom, "none", _pod getVariable ["OCI_DropPod_fire", []], objNull, 0, time]] call CBA_fnc_addPerFrameHandler;

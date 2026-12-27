@@ -2,6 +2,18 @@
 
 class CfgVehicles
 {
+	class Logic;
+	class Module_F: Logic
+	{
+		class AttributesBase
+		{
+			class Edit;
+			class Combo;
+			class Checkbox;
+			class ModuleDescription;
+		};
+		class ModuleDescription;
+	};
 	class ThingX;
 	class GroundWeaponHolder_Scripted;
 	class LandVehicle;
@@ -272,5 +284,99 @@ class CfgVehicles
 		icon = "iconObject_1x1";
 		armor = 200;
 		destrType = "DestructNo";
+	};
+
+	// Missions save the names and values of the attributes, so never rename them
+	class OCI_DropPod_Console: Module_F
+	{
+		scope = 2;
+		scopeCurator = 2;
+		curatorCanAttach = 1;
+		author = "OCI Dev Team";
+		displayName = "Drop Pod Console";
+		icon = "\a3\ui_f\data\map\vehicleicons\iconparachute_ca.paa";
+		portrait = "\a3\ui_f\data\map\vehicleicons\iconparachute_ca.paa";
+		category = "OCI_Modules";
+		function = "OCI_DropPod_fnc_consoleModule";
+		functionPriority = 1;
+		isGlobal = 0;
+		isTriggerActivated = 0;
+		isDisposable = 0;
+		is3DEN = 0;
+		class Attributes: AttributesBase
+		{
+			class pods: Edit
+			{
+				property = "OCI_DropPod_Console_pods";
+				displayName = "Drop pods";
+				tooltip = "Variable names of the drop pods, with commas between them, such as pod_1, pod_2, pod_3. Empty: the synced ones, or all within 50 m of the console.";
+				typeName = "STRING";
+				defaultValue = """""";
+			};
+			class side: Combo
+			{
+				property = "OCI_DropPod_Console_side";
+				displayName = "Who can use it";
+				tooltip = "The side of the players who get the drop menu.";
+				typeName = "STRING";
+				defaultValue = """ANY""";
+				class Values
+				{
+					class Any {name = "Everyone"; value = "ANY";};
+					class West {name = "BLUFOR"; value = "WEST";};
+					class East {name = "OPFOR"; value = "EAST";};
+					class Independent {name = "Independent"; value = "INDEPENDENT";};
+				};
+			};
+			class ship: Combo
+			{
+				property = "OCI_DropPod_Console_ship";
+				displayName = "Drop from";
+				tooltip = "Where the pods hang before the drop. A fixed choice leaves the players no other one.";
+				typeName = "STRING";
+				defaultValue = """""";
+				class Values
+				{
+					class Players {name = "Players choose"; value = "";};
+					class Frigate {name = "Frigate"; value = "Frigate";};
+					class Corvette {name = "Corvette"; value = "Corvette";};
+					class None {name = "No ship"; value = "None";};
+				};
+			};
+			class height: Edit
+			{
+				property = "OCI_DropPod_Console_height";
+				displayName = "Drop height (m)";
+				tooltip = "Where the slider in the menu starts, from 1000 to 6000.";
+				typeName = "NUMBER";
+				defaultValue = "3000";
+			};
+			class refill: Checkbox
+			{
+				property = "OCI_DropPod_Console_refill";
+				displayName = "Refill the pods";
+				tooltip = "A fresh pod, with the same name and the same stored weapons, takes the place of each one that dropped.";
+				typeName = "BOOL";
+				defaultValue = "true";
+			};
+			class cleanUp: Edit
+			{
+				property = "OCI_DropPod_Console_cleanUp";
+				displayName = "Remove used pods (min)";
+				tooltip = "Minutes after the drop until an empty pod with nobody near it goes away. 0: never.";
+				typeName = "NUMBER";
+				defaultValue = "10";
+			};
+			class ModuleDescription: ModuleDescription {};
+		};
+		class ModuleDescription: ModuleDescription
+		{
+			description[] =
+			{
+				"Players who use the synced object, such as a terminal, get the drop menu: who is in which pod, a map for the landing spot, ship, height, spread, countdown and entry fire.",
+				"Enter the variable names of the drop pods below. Sync triggers to allow landing only inside them.",
+				"Zeus: drop it on an object. It gets all drop pods within 50 m."
+			};
+		};
 	};
 };

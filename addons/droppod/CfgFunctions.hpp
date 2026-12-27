@@ -14,6 +14,14 @@ class CfgFunctions
 			class leaderCamera {postInit = 1;};	// every player: films the team leader for that screen
 			class nameTag {};	// a name for those screens
 			class rack {postInit = 1;};	// every player: shows the stored weapons on the racks
+			class start {};		// server: lets one pod go
+			class console {};	// server: makes an object the console of some pods
+			class consoleModule {};	// server: the module that does it
+			class menu {};		// one player: the drop menu
+			class launch {};	// server: countdown, ship, and the drop picked in the menu
+			class ship {};		// server: puts a ship into the sky with the pods in its bays
+			class seat {};		// players in the pods: countdown and shaking before the drop
+			class stock {};		// server: notes what is stored in a pod, or puts it into another
 			class placeFor {};	// server: a free spot of ground for one pod
 		};
 	};

@@ -48,7 +48,11 @@ _crater setPosASL _ground;
 _pod lock 0;
 
 private _soldier = _pod getVariable ["OCI_DropPod_soldier", objNull];
-if (isNull _soldier || {isPlayer _soldier}) exitWith {
+if (isNull _soldier) exitWith {
+    // Sent down with supplies only: open for everyone
+    [_pod, "blow"] call OCI_DropPod_fnc_door;
+};
+if (isPlayer _soldier) exitWith {
     // Players blow the door themselves
     [_soldier, true] remoteExecCall ["allowDamage", _soldier];
 };
