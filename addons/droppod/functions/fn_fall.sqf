@@ -122,8 +122,9 @@ if (hasInterface) then {
                 _effects pushBack _glow;
                 _state set [10, _glow];
             };
-            // Weaker at both ends
-            private _strength = linearConversion [0, 250, ((_fire select 0) - _height) min (_height - (_fire select 1)), 0.15, 1, true];
+            // Atmospheric reentry: a faint glow as the pod hits the air, the peak halfway, and it dies away before the air brake
+            private _way = linearConversion [_fire select 0, _fire select 1, _height, 0, 1, true];
+            private _strength = (linearConversion [0, 0.45, _way, 0.05, 1, true]) min (linearConversion [0.65, 1, _way, 1, 0, true]);
             _glow setLightBrightness (_strength * (2.2 + random 0.8));
             private _speed = velocity _pod;
             private _foot = getPosASLVisual _pod;
@@ -133,7 +134,7 @@ if (hasInterface) then {
                 drop [
                     ["\A3\data_f\ParticleEffects\Universal\Universal", 16, 10, 32, 1], "", "Billboard", 1, 0.3 + random 0.15,
                     ASLToAGL (_foot vectorAdd (_out vectorMultiply random 0.8) vectorAdd [0, 0, -0.6 - random 0.5]),
-                    _speed vectorAdd (_out vectorMultiply 4) vectorAdd [0, 0, 14 + random 6], random 2, 1.275, 1, 0, [1.4, 2.6, 2],
+                    _speed vectorAdd (_out vectorMultiply 4) vectorAdd [0, 0, 14 + random 6], random 2, 1.275, 1, 0, [1.4, 2.6, 2] apply {_x * (0.4 + 0.6 * _strength)},
                     [[1, 0.75, 0.5, -3 * _strength], [1, 0.5, 0.22, -2 * _strength], [0.8, 0.25, 0.08, 0]],
                     [1.5 + random 1], 0, 0, "", "", "", random 360
                 ];
