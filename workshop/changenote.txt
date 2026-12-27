@@ -2,4 +2,5 @@
 [b]Changed[/b]
 [list]
 [*]Weapons: the M6C and M6J are no longer much weaker than vanilla. They now do about 5% less damage than similar vanilla 9mm guns at every range
+[*]Militia (both sides): about 1 in 3 standard fighters wear a light vest, and winter and desert team leads and machine gunners wear light vests instead of heavy armor
 [/list]

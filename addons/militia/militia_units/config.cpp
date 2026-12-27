@@ -294,7 +294,10 @@ class CfgVehicles
         vestList[] = {
             "V_LegStrapBag_black_F",0.5,
             "V_LegStrapBag_olive_F",0.5,
-            "V_LegStrapBag_coyote_F",0.5
+            "V_LegStrapBag_coyote_F",0.5,
+            "V_TacVest_khk",0.25,
+            "V_TacVest_oli",0.25,
+            "V_TacVest_brn",0.25
         };
         class EventHandlers: EventHandlers
 		{
@@ -347,7 +350,10 @@ class CfgVehicles
         vestList[] = {
             "V_LegStrapBag_black_F",0.5,
             "V_LegStrapBag_olive_F",0.5,
-            "V_LegStrapBag_coyote_F",0.5
+            "V_LegStrapBag_coyote_F",0.5,
+            "V_TacVest_khk",0.25,
+            "V_TacVest_oli",0.25,
+            "V_TacVest_brn",0.25
         };
         class EventHandlers: EventHandlers
 		{
@@ -399,7 +405,10 @@ class CfgVehicles
         vestList[] = {
             "V_Pocketed_coyote_F",0.5,
             "V_Pocketed_olive_F",0.5,
-            "V_Pocketed_black_F",0.5
+            "V_Pocketed_black_F",0.5,
+            "V_TacVest_khk",0.25,
+            "V_TacVest_oli",0.25,
+            "V_TacVest_brn",0.25
         };
         class EventHandlers: EventHandlers
 		{
@@ -453,7 +462,10 @@ class CfgVehicles
             "V_BandollierB_rgr",0.5,
             "V_BandollierB_khk",0.5,
             "V_BandollierB_cbr",0.5,
-            "V_BandollierB_blk",0.5
+            "V_BandollierB_blk",0.5,
+            "V_TacVest_khk",0.35,
+            "V_TacVest_oli",0.35,
+            "V_TacVest_brn",0.3
         };
         class EventHandlers: EventHandlers
 		{
@@ -490,7 +502,10 @@ class CfgVehicles
         vestList[] = {
             "V_Chestrig_khk",0.5,
             "V_Chestrig_oli",0.5,
-            "V_Chestrig_blk",0.5
+            "V_Chestrig_blk",0.5,
+            "V_TacVest_khk",0.25,
+            "V_TacVest_oli",0.25,
+            "V_TacVest_brn",0.25
         };
         class EventHandlers: EventHandlers
 		{
@@ -521,7 +536,10 @@ class CfgVehicles
         vestList[] = {
             "V_LegStrapBag_black_F",0.5,
             "V_LegStrapBag_olive_F",0.5,
-            "V_LegStrapBag_coyote_F",0.5
+            "V_LegStrapBag_coyote_F",0.5,
+            "V_TacVest_khk",0.25,
+            "V_TacVest_oli",0.25,
+            "V_TacVest_brn",0.25
         };
         class EventHandlers: EventHandlers
 		{
@@ -546,7 +564,10 @@ class CfgVehicles
             "V_BandollierB_rgr",0.5,
             "V_BandollierB_khk",0.5,
             "V_BandollierB_cbr",0.5,
-            "V_BandollierB_blk",0.5
+            "V_BandollierB_blk",0.5,
+            "V_TacVest_khk",0.35,
+            "V_TacVest_oli",0.35,
+            "V_TacVest_brn",0.3
         };
         class EventHandlers: EventHandlers
 		{
@@ -571,7 +592,10 @@ class CfgVehicles
             "V_BandollierB_rgr",0.5,
             "V_BandollierB_khk",0.5,
             "V_BandollierB_cbr",0.5,
-            "V_BandollierB_blk",0.5
+            "V_BandollierB_blk",0.5,
+            "V_TacVest_khk",0.35,
+            "V_TacVest_oli",0.35,
+            "V_TacVest_brn",0.3
         };
         class EventHandlers: EventHandlers
 		{
@@ -604,7 +628,10 @@ class CfgVehicles
         vestList[] = {
             "V_LegStrapBag_black_F",0.5,
             "V_LegStrapBag_olive_F",0.5,
-            "V_LegStrapBag_coyote_F",0.5
+            "V_LegStrapBag_coyote_F",0.5,
+            "V_TacVest_khk",0.25,
+            "V_TacVest_oli",0.25,
+            "V_TacVest_brn",0.25
         };
         class EventHandlers: EventHandlers
 		{
@@ -636,7 +663,10 @@ class CfgVehicles
         vestList[] = {
             "V_LegStrapBag_black_F",0.5,
             "V_LegStrapBag_olive_F",0.5,
-            "V_LegStrapBag_coyote_F",0.5
+            "V_LegStrapBag_coyote_F",0.5,
+            "V_TacVest_khk",0.25,
+            "V_TacVest_oli",0.25,
+            "V_TacVest_brn",0.25
         };
         class EventHandlers: EventHandlers
 		{
@@ -968,7 +998,10 @@ class CfgVehicles
         vestList[] = {
             "V_LegStrapBag_black_F",0.5,
             "V_LegStrapBag_olive_F",0.5,
-            "V_LegStrapBag_coyote_F",0.5
+            "V_LegStrapBag_coyote_F",0.5,
+            "V_TacVest_khk",0.25,
+            "V_TacVest_oli",0.25,
+            "V_TacVest_brn",0.25
         };
         class EventHandlers: EventHandlers
 		{
@@ -1021,7 +1054,10 @@ class CfgVehicles
         vestList[] = {
             "V_LegStrapBag_black_F",0.5,
             "V_LegStrapBag_olive_F",0.5,
-            "V_LegStrapBag_coyote_F",0.5
+            "V_LegStrapBag_coyote_F",0.5,
+            "V_TacVest_khk",0.25,
+            "V_TacVest_oli",0.25,
+            "V_TacVest_brn",0.25
         };
         class EventHandlers: EventHandlers
 		{
@@ -1073,7 +1109,10 @@ class CfgVehicles
         vestList[] = {
             "V_Pocketed_coyote_F",0.5,
             "V_Pocketed_olive_F",0.5,
-            "V_Pocketed_black_F",0.5
+            "V_Pocketed_black_F",0.5,
+            "V_TacVest_khk",0.25,
+            "V_TacVest_oli",0.25,
+            "V_TacVest_brn",0.25
         };
         class EventHandlers: EventHandlers
 		{
@@ -1127,7 +1166,10 @@ class CfgVehicles
             "V_BandollierB_rgr",0.5,
             "V_BandollierB_khk",0.5,
             "V_BandollierB_cbr",0.5,
-            "V_BandollierB_blk",0.5
+            "V_BandollierB_blk",0.5,
+            "V_TacVest_khk",0.35,
+            "V_TacVest_oli",0.35,
+            "V_TacVest_brn",0.3
         };
         class EventHandlers: EventHandlers
 		{
@@ -1164,7 +1206,10 @@ class CfgVehicles
         vestList[] = {
             "V_Chestrig_khk",0.5,
             "V_Chestrig_oli",0.5,
-            "V_Chestrig_blk",0.5
+            "V_Chestrig_blk",0.5,
+            "V_TacVest_khk",0.25,
+            "V_TacVest_oli",0.25,
+            "V_TacVest_brn",0.25
         };
         class EventHandlers: EventHandlers
 		{
@@ -1195,7 +1240,10 @@ class CfgVehicles
         vestList[] = {
             "V_LegStrapBag_black_F",0.5,
             "V_LegStrapBag_olive_F",0.5,
-            "V_LegStrapBag_coyote_F",0.5
+            "V_LegStrapBag_coyote_F",0.5,
+            "V_TacVest_khk",0.25,
+            "V_TacVest_oli",0.25,
+            "V_TacVest_brn",0.25
         };
         class EventHandlers: EventHandlers
 		{
@@ -1220,7 +1268,10 @@ class CfgVehicles
             "V_BandollierB_rgr",0.5,
             "V_BandollierB_khk",0.5,
             "V_BandollierB_cbr",0.5,
-            "V_BandollierB_blk",0.5
+            "V_BandollierB_blk",0.5,
+            "V_TacVest_khk",0.35,
+            "V_TacVest_oli",0.35,
+            "V_TacVest_brn",0.3
         };
         class EventHandlers: EventHandlers
 		{
@@ -1245,7 +1296,10 @@ class CfgVehicles
             "V_BandollierB_rgr",0.5,
             "V_BandollierB_khk",0.5,
             "V_BandollierB_cbr",0.5,
-            "V_BandollierB_blk",0.5
+            "V_BandollierB_blk",0.5,
+            "V_TacVest_khk",0.35,
+            "V_TacVest_oli",0.35,
+            "V_TacVest_brn",0.3
         };
         class EventHandlers: EventHandlers
 		{
@@ -1278,7 +1332,10 @@ class CfgVehicles
         vestList[] = {
             "V_LegStrapBag_black_F",0.5,
             "V_LegStrapBag_olive_F",0.5,
-            "V_LegStrapBag_coyote_F",0.5
+            "V_LegStrapBag_coyote_F",0.5,
+            "V_TacVest_khk",0.25,
+            "V_TacVest_oli",0.25,
+            "V_TacVest_brn",0.25
         };
         class EventHandlers: EventHandlers
 		{
@@ -1310,7 +1367,10 @@ class CfgVehicles
         vestList[] = {
             "V_LegStrapBag_black_F",0.5,
             "V_LegStrapBag_olive_F",0.5,
-            "V_LegStrapBag_coyote_F",0.5
+            "V_LegStrapBag_coyote_F",0.5,
+            "V_TacVest_khk",0.25,
+            "V_TacVest_oli",0.25,
+            "V_TacVest_brn",0.25
         };
         class EventHandlers: EventHandlers
 		{
@@ -1469,10 +1529,10 @@ class CfgVehicles
         displayName = "[OCI] Militiaman (TL, Winter)";
         editorSubcategory = "OCI_Militia_Winter_EdSubCat";
         uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
-        linkedItems[] = {"OPTRE_Ins_URF_Snow_Armor1","OPTRE_Ins_URF_Helmet1_White","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
-        respawnLinkedItems[] = {"OPTRE_Ins_URF_Snow_Armor1","OPTRE_Ins_URF_Helmet1_White","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        linkedItems[] = {"V_TacVest_blk","OPTRE_Ins_URF_Helmet1_White","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_TacVest_blk","OPTRE_Ins_URF_Helmet1_White","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
         uniformList[] = {"OPTRE_Ins_URF_Combat_Snow_Uniform", 0.4, "OPTRE_Ins_URF_Combat_Snow_Flat_Uniform", 0.3, "OPTRE_Ins_URF_Combat_Tundra_Uniform", 0.3};
-        vestList[] = {"OPTRE_Ins_URF_Snow_Armor1", 0.5, "OPTRE_Ins_URF_Snow_Armor1_Flat", 0.5};
+        vestList[] = {"V_TacVest_blk", 1};
         headgearList[] = {"OPTRE_Ins_URF_Helmet1_White", 0.5, "OPTRE_Ins_URF_Helmet2_White", 0.5};
         facewearList[] = {"G_Balaclava_blk", 0.5, "G_Balaclava_lowprofile", 0.3, "G_Bandanna_blk", 0.2};
     };
@@ -1494,11 +1554,11 @@ class CfgVehicles
         displayName = "[OCI] Militiaman (MG, Winter)";
         editorSubcategory = "OCI_Militia_Winter_EdSubCat";
         uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
-        linkedItems[] = {"OPTRE_Ins_URF_Snow_Armor1","OPTRE_Ins_URF_Helmet1_White","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
-        respawnLinkedItems[] = {"OPTRE_Ins_URF_Snow_Armor1","OPTRE_Ins_URF_Helmet1_White","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        linkedItems[] = {"V_TacVest_blk","OPTRE_Ins_URF_Helmet1_White","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_TacVest_blk","OPTRE_Ins_URF_Helmet1_White","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
         backpack = "OCI_Militia_Backpack_MG_Winter";
         uniformList[] = {"OPTRE_Ins_URF_Combat_Snow_Uniform", 0.4, "OPTRE_Ins_URF_Combat_Snow_Flat_Uniform", 0.3, "OPTRE_Ins_URF_Combat_Tundra_Uniform", 0.3};
-        vestList[] = {"OPTRE_Ins_URF_Snow_Armor1", 0.5, "OPTRE_Ins_URF_Snow_Armor1_Flat", 0.5};
+        vestList[] = {"V_TacVest_blk", 1};
         headgearList[] = {"OPTRE_Ins_URF_Helmet1_White", 0.5, "OPTRE_Ins_URF_Helmet2_White", 0.5};
         facewearList[] = {"G_Balaclava_blk", 0.5, "G_Balaclava_lowprofile", 0.3, "G_Bandanna_blk", 0.2};
     };
@@ -1634,10 +1694,10 @@ class CfgVehicles
         displayName = "[OCI] Militiaman (TL, Desert)";
         editorSubcategory = "OCI_Militia_Desert_EdSubCat";
         uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
-        linkedItems[] = {"OPTRE_Ins_URF_Desert_Armor1","OPTRE_Ins_URF_Helmet1_Brown","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
-        respawnLinkedItems[] = {"OPTRE_Ins_URF_Desert_Armor1","OPTRE_Ins_URF_Helmet1_Brown","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        linkedItems[] = {"V_TacVest_khk","OPTRE_Ins_URF_Helmet1_Brown","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_TacVest_khk","OPTRE_Ins_URF_Helmet1_Brown","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
         uniformList[] = {"OPTRE_Ins_URF_Combat_Desert_Uniform", 0.35, "OPTRE_Ins_URF_Combat_Desert_Flat_Uniform", 0.35, "OPTRE_Ins_ER_uniform_GAtan", 0.3};
-        vestList[] = {"OPTRE_Ins_URF_Desert_Armor1", 0.5, "OPTRE_Ins_URF_Desert_Armor1_Flat", 0.5};
+        vestList[] = {"V_TacVest_khk", 0.5, "V_TacVest_brn", 0.5};
         headgearList[] = {"OPTRE_Ins_URF_Helmet1_Brown", 0.5, "OPTRE_Ins_URF_Helmet2_Brown", 0.5};
         facewearList[] = {"G_Bandanna_tan", 0.35, "G_Bandanna_khk", 0.25, "G_Combat", 0.2, "G_Shades_Black", 0.1, "None", 0.1};
     };
@@ -1659,11 +1719,11 @@ class CfgVehicles
         displayName = "[OCI] Militiaman (MG, Desert)";
         editorSubcategory = "OCI_Militia_Desert_EdSubCat";
         uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
-        linkedItems[] = {"OPTRE_Ins_URF_Desert_Armor1","OPTRE_Ins_URF_Helmet1_Brown","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
-        respawnLinkedItems[] = {"OPTRE_Ins_URF_Desert_Armor1","OPTRE_Ins_URF_Helmet1_Brown","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        linkedItems[] = {"V_TacVest_khk","OPTRE_Ins_URF_Helmet1_Brown","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_TacVest_khk","OPTRE_Ins_URF_Helmet1_Brown","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
         backpack = "OCI_Militia_Backpack_MG";
         uniformList[] = {"OPTRE_Ins_URF_Combat_Desert_Uniform", 0.35, "OPTRE_Ins_URF_Combat_Desert_Flat_Uniform", 0.35, "OPTRE_Ins_ER_uniform_GAtan", 0.3};
-        vestList[] = {"OPTRE_Ins_URF_Desert_Armor1", 0.5, "OPTRE_Ins_URF_Desert_Armor1_Flat", 0.5};
+        vestList[] = {"V_TacVest_khk", 0.5, "V_TacVest_brn", 0.5};
         headgearList[] = {"OPTRE_Ins_URF_Helmet1_Brown", 0.5, "OPTRE_Ins_URF_Helmet2_Brown", 0.5};
         facewearList[] = {"G_Bandanna_tan", 0.35, "G_Bandanna_khk", 0.25, "G_Combat", 0.2, "G_Shades_Black", 0.1, "None", 0.1};
     };
@@ -1799,10 +1859,10 @@ class CfgVehicles
         displayName = "[OCI] Militiaman (TL, Winter)";
         editorSubcategory = "OCI_Militia_Winter_EdSubCat";
         uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
-        linkedItems[] = {"OPTRE_Ins_URF_Snow_Armor1","OPTRE_Ins_URF_Helmet1_White","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
-        respawnLinkedItems[] = {"OPTRE_Ins_URF_Snow_Armor1","OPTRE_Ins_URF_Helmet1_White","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        linkedItems[] = {"V_TacVest_blk","OPTRE_Ins_URF_Helmet1_White","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_TacVest_blk","OPTRE_Ins_URF_Helmet1_White","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
         uniformList[] = {"OPTRE_Ins_URF_Combat_Snow_Uniform", 0.4, "OPTRE_Ins_URF_Combat_Snow_Flat_Uniform", 0.3, "OPTRE_Ins_URF_Combat_Tundra_Uniform", 0.3};
-        vestList[] = {"OPTRE_Ins_URF_Snow_Armor1", 0.5, "OPTRE_Ins_URF_Snow_Armor1_Flat", 0.5};
+        vestList[] = {"V_TacVest_blk", 1};
         headgearList[] = {"OPTRE_Ins_URF_Helmet1_White", 0.5, "OPTRE_Ins_URF_Helmet2_White", 0.5};
         facewearList[] = {"G_Balaclava_blk", 0.5, "G_Balaclava_lowprofile", 0.3, "G_Bandanna_blk", 0.2};
     };
@@ -1824,11 +1884,11 @@ class CfgVehicles
         displayName = "[OCI] Militiaman (MG, Winter)";
         editorSubcategory = "OCI_Militia_Winter_EdSubCat";
         uniformClass = "OPTRE_Ins_URF_Combat_Snow_Uniform";
-        linkedItems[] = {"OPTRE_Ins_URF_Snow_Armor1","OPTRE_Ins_URF_Helmet1_White","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
-        respawnLinkedItems[] = {"OPTRE_Ins_URF_Snow_Armor1","OPTRE_Ins_URF_Helmet1_White","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        linkedItems[] = {"V_TacVest_blk","OPTRE_Ins_URF_Helmet1_White","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_TacVest_blk","OPTRE_Ins_URF_Helmet1_White","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
         backpack = "OCI_Militia_Backpack_MG_Winter";
         uniformList[] = {"OPTRE_Ins_URF_Combat_Snow_Uniform", 0.4, "OPTRE_Ins_URF_Combat_Snow_Flat_Uniform", 0.3, "OPTRE_Ins_URF_Combat_Tundra_Uniform", 0.3};
-        vestList[] = {"OPTRE_Ins_URF_Snow_Armor1", 0.5, "OPTRE_Ins_URF_Snow_Armor1_Flat", 0.5};
+        vestList[] = {"V_TacVest_blk", 1};
         headgearList[] = {"OPTRE_Ins_URF_Helmet1_White", 0.5, "OPTRE_Ins_URF_Helmet2_White", 0.5};
         facewearList[] = {"G_Balaclava_blk", 0.5, "G_Balaclava_lowprofile", 0.3, "G_Bandanna_blk", 0.2};
     };
@@ -1964,10 +2024,10 @@ class CfgVehicles
         displayName = "[OCI] Militiaman (TL, Desert)";
         editorSubcategory = "OCI_Militia_Desert_EdSubCat";
         uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
-        linkedItems[] = {"OPTRE_Ins_URF_Desert_Armor1","OPTRE_Ins_URF_Helmet1_Brown","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
-        respawnLinkedItems[] = {"OPTRE_Ins_URF_Desert_Armor1","OPTRE_Ins_URF_Helmet1_Brown","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        linkedItems[] = {"V_TacVest_khk","OPTRE_Ins_URF_Helmet1_Brown","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_TacVest_khk","OPTRE_Ins_URF_Helmet1_Brown","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
         uniformList[] = {"OPTRE_Ins_URF_Combat_Desert_Uniform", 0.35, "OPTRE_Ins_URF_Combat_Desert_Flat_Uniform", 0.35, "OPTRE_Ins_ER_uniform_GAtan", 0.3};
-        vestList[] = {"OPTRE_Ins_URF_Desert_Armor1", 0.5, "OPTRE_Ins_URF_Desert_Armor1_Flat", 0.5};
+        vestList[] = {"V_TacVest_khk", 0.5, "V_TacVest_brn", 0.5};
         headgearList[] = {"OPTRE_Ins_URF_Helmet1_Brown", 0.5, "OPTRE_Ins_URF_Helmet2_Brown", 0.5};
         facewearList[] = {"G_Bandanna_tan", 0.35, "G_Bandanna_khk", 0.25, "G_Combat", 0.2, "G_Shades_Black", 0.1, "None", 0.1};
     };
@@ -1989,11 +2049,11 @@ class CfgVehicles
         displayName = "[OCI] Militiaman (MG, Desert)";
         editorSubcategory = "OCI_Militia_Desert_EdSubCat";
         uniformClass = "OPTRE_Ins_URF_Combat_Desert_Uniform";
-        linkedItems[] = {"OPTRE_Ins_URF_Desert_Armor1","OPTRE_Ins_URF_Helmet1_Brown","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
-        respawnLinkedItems[] = {"OPTRE_Ins_URF_Desert_Armor1","OPTRE_Ins_URF_Helmet1_Brown","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        linkedItems[] = {"V_TacVest_khk","OPTRE_Ins_URF_Helmet1_Brown","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_TacVest_khk","OPTRE_Ins_URF_Helmet1_Brown","ItemMap","ItemRadio","ItemCompass","ItemWatch"};
         backpack = "OCI_Militia_Backpack_MG";
         uniformList[] = {"OPTRE_Ins_URF_Combat_Desert_Uniform", 0.35, "OPTRE_Ins_URF_Combat_Desert_Flat_Uniform", 0.35, "OPTRE_Ins_ER_uniform_GAtan", 0.3};
-        vestList[] = {"OPTRE_Ins_URF_Desert_Armor1", 0.5, "OPTRE_Ins_URF_Desert_Armor1_Flat", 0.5};
+        vestList[] = {"V_TacVest_khk", 0.5, "V_TacVest_brn", 0.5};
         headgearList[] = {"OPTRE_Ins_URF_Helmet1_Brown", 0.5, "OPTRE_Ins_URF_Helmet2_Brown", 0.5};
         facewearList[] = {"G_Bandanna_tan", 0.35, "G_Bandanna_khk", 0.25, "G_Combat", 0.2, "G_Shades_Black", 0.1, "None", 0.1};
     };
