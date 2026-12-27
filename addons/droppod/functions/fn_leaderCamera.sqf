@@ -16,14 +16,14 @@ if (!hasInterface) exitWith {};
         _camera cameraEffect ["Internal", "Back", "oci_droppod_leader"];
 
         // Placed anew for every picture. Attached to a pod that falls this fast, it would trail meters behind.
-        private _follow = addMissionEventHandler ["Draw3D", {
+        private _follow = addMissionEventHandler ["EachFrame", {
             _thisArgs params ["_camera", "_pod"];
             private _filmed = _pod getVariable ["OCI_DropPod_filmed", objNull];  // cameras can't hold variables
             if (isNull _filmed) exitWith {};
             // The same place as that pod's own face camera
             private _from = _filmed modelToWorldVisualWorld (_filmed selectionPosition ["cam_face_pos", "Memory"]);
             private _to = _filmed modelToWorldVisualWorld (_filmed selectionPosition ["cam_face_dir", "Memory"]);
-            // The picture is taken one frame from now, and by then a falling pod is meters further down
+            // The pod still moves before the picture of this frame is taken, meters when it falls
             _camera setPosWorld (_from vectorAdd (velocity _filmed vectorMultiply diag_deltaTime));
             _camera setVectorDirAndUp [_from vectorFromTo _to, vectorUpVisual _filmed];
         }, [_camera, _pod]];
@@ -56,7 +56,7 @@ if (!hasInterface) exitWith {};
         _pod setVariable ["OCI_DropPod_leaderLive", false];
         [_pod, 1] call OCI_DropPod_fnc_nextCamera;
         _camera cameraEffect ["Terminate", "Back", "oci_droppod_leader"];
-        removeMissionEventHandler ["Draw3D", _follow];
+        removeMissionEventHandler ["EachFrame", _follow];
         camDestroy _camera;
     };
 }, true] call CBA_fnc_addPlayerEventHandler;

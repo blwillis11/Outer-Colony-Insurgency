@@ -16,8 +16,8 @@ OCI_DropPod_rackLong = [
     [[0.43, -0.15, 1.14], [0, -0.44, 0.898], [0, 0.898, 0.44]]
 ];
 OCI_DropPod_rackShort = [
-    [[-0.655, -0.43, 1.52], [0, 0, 1], [0, 1, 0]],
-    [[0.655, -0.43, 1.52], [0, 0, 1], [0, 1, 0]]
+    [[-0.655, -0.43, 1.48], [0, 0, 1], [0, 1, 0]],
+    [[0.655, -0.43, 1.48], [0, 0, 1], [0, 1, 0]]
 ];
 OCI_DropPod_racked = [];    // [pod, stored weapons, [[model, slot, butt of the model], ...]]
 
@@ -66,6 +66,9 @@ OCI_DropPod_fnc_rackPlace = {
                 if !(".p3d" in toLower _file) then {_file = _file + ".p3d"};
                 private _model = createSimpleObject [_file, getPosWorld _pod, true];
                 if (!isNull _model) then {
+                    // The bare model doesn't know the weapon's own paint
+                    {_model setObjectTexture [_forEachIndex, _x]} forEach getArray (_config >> "hiddenSelectionsTextures");
+                    {_model setObjectMaterial [_forEachIndex, _x]} forEach getArray (_config >> "hiddenSelectionsMaterials");
                     {_model hideSelection [_x, true]} forEach ["zasleh", "zasleh2", getText (_config >> "selectionFireAnim")];
                     (0 boundingBoxReal _model) params ["_low", "_high"];
                     private _length = (_high select 0) - (_low select 0);
