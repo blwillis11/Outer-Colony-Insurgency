@@ -894,6 +894,79 @@ class CfgGroups
                         vehicle = "OCI_Peacekeeper_Rifleman";
                     };
                 };
+
+                class OCI_Peacekeeper_Pelican_Squad
+                {
+                    name = "[OCI] Peacekeeper Pelican Squad";
+                    side = 2;
+                    faction = "OCI_Peacekeepers_Fac";
+                    icon = "\A3\ui_f\data\map\markers\nato\n_air.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 2;
+                        vehicle = "PK_OPTRE_Pelican";
+                    };
+                    class Unit1
+                    {
+                        position[] = {15,0,0};
+                        rank = "SERGEANT";
+                        side = 2;
+                        vehicle = "OCI_Peacekeeper_Squad_Lead";
+                    };
+                    class Unit2
+                    {
+                        position[] = {19,0,0};
+                        rank = "CORPORAL";
+                        side = 2;
+                        vehicle = "OCI_Peacekeeper_RTO_Operator";
+                    };
+                    class Unit3
+                    {
+                        position[] = {15,-4,0};
+                        rank = "CORPORAL";
+                        side = 2;
+                        vehicle = "OCI_Peacekeeper_Medic";
+                    };
+                    class Unit4
+                    {
+                        position[] = {19,-4,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_Peacekeeper_Autorifleman";
+                    };
+                    class Unit5
+                    {
+                        position[] = {15,-8,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_Peacekeeper_Grenadier";
+                    };
+                    class Unit6
+                    {
+                        position[] = {19,-8,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_Peacekeeper_Rifleman_AT";
+                    };
+                    class Unit7
+                    {
+                        position[] = {15,-12,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_Peacekeeper_Marksman";
+                    };
+                    class Unit8
+                    {
+                        position[] = {19,-12,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_Peacekeeper_Rifleman";
+                    };
+                };
             };
         };
     };
