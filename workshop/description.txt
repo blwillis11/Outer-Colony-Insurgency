@@ -50,6 +50,12 @@ Colonists with whatever they could find.
 [*]Infantry, motorized, mechanized and air groups
 [/list]
 
+[h2]Colonists (Civilian)[/h2]
+[list]
+[*]11 kinds of unarmed colonists in random clothing: townspeople, dock workers, miners, farmers, mechanics, medics, reporters, scientists and officials
+[*]Ready-made groups, from a dock crew to a mixed crowd
+[/list]
+
 [h1]The HVAP-1[/h1]
 A compact .45 ACP submachine gun by Hannibal, with or without a stock. It has its own reload and sounds, a fire selector that turns, and a window in the magazine that shows how many rounds are left. You will find both versions in the arsenal.
 
