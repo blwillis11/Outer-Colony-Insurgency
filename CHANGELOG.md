@@ -27,7 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - ORCS drop, OCLF squad drop and HEV drop: they needed UNSC Foundries or Sci-fi Support Plus and did little or nothing without them. They now work with only the required mods
 - OCLF squads from the modules no longer arrive on the BLUFOR side by default, and always have a leader
-- Pelican Air Assault: the Pelican lands on the chosen spot, waits until everyone is out and leaves
+- Pelican Air Assault: the Pelican lands on the chosen spot, waits until everyone is out and leaves. The vehicle it carries no longer drives over its own squad
 - Cancelling a Zeus module window no longer leaves the module behind
 - The Blackhorse headset no longer needs another mod (O&T Expansion Eden). Without that mod it filled the log with errors
 - HVAP-1 (both versions): optics clamp onto the rail instead of floating above it, suppressors join the barrel instead of leaving a gap, and lasers and flashlights now show, on the left side of the handguard

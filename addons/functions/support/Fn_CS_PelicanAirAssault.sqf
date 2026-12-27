@@ -115,6 +115,9 @@ if (_vehicleClass != "" && {isClass (configFile >> "CfgVehicles" >> _vehicleClas
     if (isNull objectParent _gunner) then {
         deleteVehicle _gunner;
     };
+    {
+        _x disableAI "PATH";
+    } forEach units _crew;
     _vehicle call compile _code;
 };
 
@@ -210,8 +213,20 @@ if (!isNull _vehicle) then {
         [_x, _place, _markers, _task, [40 * _side, 0]] call OCI_fnc_squadTask;
     } forEach _groups;
     if (!isNull _crew) then {
-        // A vehicle can't garrison a house
-        [_crew, _zone getPos [60, getDir _pad], _markers, [_task, ""] select (_task == "garrison"), [0, -30]] call OCI_fnc_squadTask;
+        // The crew wait until the squads are out of the way, or they drive over them
+        [_crew, _vehicle, _groups, _zone getPos [60, getDir _pad], _markers, _task] spawn {
+            params ["_crew", "_vehicle", "_groups", "_place", "_markers", "_task"];
+            private _end = time + 40;
+            waitUntil {
+                sleep 1;
+                time > _end || {(flatten (_groups apply {units _x})) findIf {alive _x && {_x distance _vehicle < 25}} < 0}
+            };
+            {
+                _x enableAI "PATH";
+            } forEach units _crew;
+            // A vehicle can't garrison a house
+            [_crew, _place, _markers, [_task, ""] select (_task == "garrison"), [0, -30]] call OCI_fnc_squadTask;
+        };
     };
 
     // And out
