@@ -61,7 +61,7 @@ class CfgVehicles
 		ace_dragging_canDrag = 0;
 		ace_cargo_canLoad = 0;
 
-		// Live pictures on the two big screens in the door: the occupant on the left, outside on the right.
+		// Live pictures on the two big screens in the door: the occupant on the left, the team leader or outside on the right.
 		// Players need Picture in Picture turned on in their video options.
 		class RenderTargets
 		{
@@ -179,7 +179,7 @@ class CfgVehicles
 			};
 			class NextCamera: BlowDoor
 			{
-				displayName = "Next outside camera";
+				displayName = "Change right screen";
 				displayNameDefault = "";
 				priority = 4;
 				showWindow = 0;
