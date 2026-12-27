@@ -76,6 +76,8 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + _countdown + 1
     for "_left" from _countdown to 1 step -1 do {
         _stopped = _console getVariable ["OCI_DropPod_stop", false];
         if (_stopped) exitWith {};
+        // 24 seconds long, and OPTRE has it run about 20 seconds before the launch
+        if (_left == (_countdown min 14)) then {["engine"] call _fnc_tell};
         ["tick", _left] call _fnc_tell;
         sleep 1;
     };
@@ -97,6 +99,7 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + _countdown + 1
 
     // Black while they are moved up. They hang there in the dark, and see the ship and the ground once they are let go
     ["dark"] call _fnc_tell;
+    if (_countdown < 1) then {["engine"] call _fnc_tell};
     sleep 0.6;
     private _vessel = [];
     if (_hasShip) then {

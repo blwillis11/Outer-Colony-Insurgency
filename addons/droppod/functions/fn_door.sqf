@@ -2,33 +2,45 @@
     Works the doors of a pod.
 
     0: OBJECT - the pod
-    1: STRING - "open": all three swing open, "close": they swing shut, "blow": the front one is thrown off and the side ones open
+    1: STRING - "open": all three swing open, "close": they swing shut,
+                "blow": the bolts go, and 1.5 seconds later the front one flies off and the side ones open
 
     Server only.
 */
 params ["_pod", ["_what", "open"]];
 if (!isServer || {isNull _pod}) exitWith {};
 
+if (_what == "blow" && {_pod animationSourcePhase "main_door_hide" < 0.5}) exitWith {
+    if (_pod getVariable ["OCI_DropPod_blowing", false]) exitWith {};
+    _pod setVariable ["OCI_DropPod_blowing", true];
+    // The sounds of OPTRE's HEV door
+    private _place = getPosASL _pod;
+    playSound3D ["OPTRE_FunctionsLibrary\sound\OPTRE_HEV_DoorBolts.ogg", _pod, false, _place, 1.5, 1, 350];
+    playSound3D [
+        selectRandom ["OPTRE_FunctionsLibrary\sound\OPTRE_HEV_SteamVent_01.ogg", "OPTRE_FunctionsLibrary\sound\OPTRE_HEV_SteamVent_02.ogg"],
+        _pod, false, _place, 1, 1, 250
+    ];
+    [{
+        params ["_pod"];
+        if (isNull _pod) exitWith {};
+        // Swap the door for a loose one in the same place. The numbers are the middle of the door in the pod.
+        private _door = createVehicle ["OCI_DropPod_Door", [0, 0, 500], [], 0, "CAN_COLLIDE"];
+        _door disableCollisionWith _pod;
+        _door setVectorDirAndUp [vectorDir _pod, vectorUp _pod];
+        _door setPosWorld (_pod modelToWorldVisualWorld [0, 0.24, 1.912]);
+        _pod animateSource ["main_door_hide", 1, true];
+        _pod animateSource ["left_door_rotation", 1];
+        _pod animateSource ["right_door_rotation", 1];
+        _door setVelocityModelSpace [random 2 - 1, 11, 4];
+        _door addTorque (_pod vectorModelToWorld [-150 - random 150, 0, random 60 - 30]);
+        playSound3D ["OPTRE_core\data\sounds\OPTRE_Sounds_HEV_Pop.ogg", _pod, false, getPosASL _pod, 5, 1, 250];
+        _pod lock 0;
+        [{deleteVehicle _this}, _door, 300] call CBA_fnc_waitAndExecute;
+    }, [_pod], 1.5] call CBA_fnc_waitAndExecute;
+};
+
 private _open = parseNumber (_what != "close");
 _pod animateSource ["left_door_rotation", _open];
 _pod animateSource ["right_door_rotation", _open];
-
-if (_what == "blow" && {_pod animationSourcePhase "main_door_hide" < 0.5}) then {
-    // Swap the door for a loose one in the same place. The numbers are the middle of the door in the pod.
-    private _door = createVehicle ["OCI_DropPod_Door", [0, 0, 500], [], 0, "CAN_COLLIDE"];
-    _door disableCollisionWith _pod;
-    _door setVectorDirAndUp [vectorDir _pod, vectorUp _pod];
-    _door setPosWorld (_pod modelToWorldVisualWorld [0, 0.24, 1.912]);
-    _pod animateSource ["main_door_hide", 1, true];
-    _door setVelocityModelSpace [random 2 - 1, 11, 4];
-    _door addTorque (_pod vectorModelToWorld [-150 - random 150, 0, random 60 - 30]);
-    [_pod, ["OCI_DropPod_door", 400]] remoteExecCall ["say3D", 0];
-    [_door] spawn {
-        params ["_door"];
-        sleep 300;
-        deleteVehicle _door;
-    };
-} else {
-    _pod animateSource ["main_door_rotation", _open];
-};
+_pod animateSource ["main_door_rotation", _open];
 _pod lock 0;

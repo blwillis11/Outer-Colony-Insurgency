@@ -90,15 +90,16 @@ if (hasInterface) then {
     // Inside: the sounds of OPTRE's HEV drop instead of the one from outside
     if (hasInterface && {player in _pod}) then {
         private _fnc_once = {
-            params ["_sound"];
-            if (_sound in _heard) exitWith {};
-            _heard pushBack _sound;
+            params ["_sound", ["_which", ""]];
+            if (_sound + _which in _heard) exitWith {};
+            _heard pushBack (_sound + _which);
             _effects pushBack (playSound _sound);
         };
         if (_heard isEqualTo []) then {
             {deleteVehicle _x} forEach (_effects select {typeOf _x != "#lightpoint"});
         };
         ["OPTRE_Sounds_WindLoopNewLong"] call _fnc_once;
+        if (time > _started + 21) then {["OPTRE_Sounds_WindLoopNewLong", "again"] call _fnc_once};   // it lasts 22 seconds
         if (_fire isNotEqualTo [] && {_height < _fire select 0}) then {["OPTRE_Sounds_ReEntryBuildUp"] call _fnc_once};
         if (_phase > 0) then {["OPTRE_Sounds_HEV_Chute"] call _fnc_once};
         if (_height < 250) then {["OPTRE_Sounds_HEV_GroundAlarm"] call _fnc_once};

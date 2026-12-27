@@ -28,7 +28,6 @@ _crater setPosASL _ground;
 [[_pod], {
     params ["_pod"];
     if (!hasInterface || {isNull _pod}) exitWith {};
-    _pod say3D ["OCI_DropPod_impact", 1500];
     private _distance = player distance _pod;
     if (_distance < 150) then {addCamShake [linearConversion [0, 150, _distance, 14, 1, true], 1.5, 20]};
 
@@ -43,6 +42,10 @@ _crater setPosASL _ground;
     _dust setDropInterval 0.006;
     [{deleteVehicle _this}, _dust, 0.5] call CBA_fnc_waitAndExecute;
 }] remoteExec ["call", 0];
+
+// The sounds of OPTRE's HEV landing
+playSound3D ["A3\Sounds_F\sfx\missions\vehicle_collision.wss", _pod, false, _ground, 2, 1, 1000];
+playSound3D ["OPTRE_FunctionsLibrary\sound\OPTRE_HEV_ImpactDebris.ogg", _pod, false, _ground, 1.5, 1, 450];
 
 // Its inventory can be reached from now on
 _pod lock 0;
@@ -61,7 +64,7 @@ if (isPlayer _soldier) exitWith {
     params ["_pod", "_soldier"];
     sleep (1 + random 1.5);
     [_pod, "blow"] call OCI_DropPod_fnc_door;
-    sleep 1.2;
+    sleep 2.7;  // the bolts first, then the door
     private _out = _pod modelToWorld [0, 2.6, 0];
     _out set [2, 0];
     moveOut _soldier;
