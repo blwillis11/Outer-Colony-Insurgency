@@ -12,6 +12,7 @@ class CfgPatches
 		// Used for forcing load order
 		requiredAddons[] = {
             QUOTE(ADDON), 
+            "A3_Characters_F",
             "OPTRE_FC_Units_Marines"
         };
 		skipWhenMissingDependencies = 1;
