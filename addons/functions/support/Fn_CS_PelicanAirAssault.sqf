@@ -1,441 +1,258 @@
 /*
-	OPTRE_fnc_CS_PelicanAirAssault
-	
-	Author: Big_Wilk
-	
-	Description: Creates a pelican that will drop supply pods or vehicles at the requested location. Our module: Module_OPTRE_PelicanSupplyDrop also uses this script. 
-	
-	Command: call
-	Return: array (of (objects) supply pods dropped by pelicans.)   
-	Syntax: _spawnedPod = [Parameters] call OPTRE_fnc_CS_PelicanAirAssault;
-	
-	Parameters: 
-	0: Position, STRING OR OBJECT: (Can be Object, World Position or Map Marker. Example, 1. Car1, 2. [0, 0, 0], 3. "MyMapMarker")
-	1: Array: of ground units that will be spawned:
-	[
-	"OPTRE_M12_LRV_black", // className of a vehicle 
-	"ODST", // Unit Faction Options Are: "ODST", "Army Arid", "Army Desert", "Army Snow", "Army Tropic", "Army Woodland", "Marines", "Eridanus Rebels", "United Rebel Front"
-	["marker1", "marker2"] // waypoint to folow must be map markers. 
-	]
-	or 
-	[
-	OPTRE_M12_LRV_black, // className of a vehicle 
-	["unit_className", "unit_className", "unit_className", "unit_className", "unit_className", "unit_className"], // do not add more than 6 units to this array or you will cause problems. 
-	["marker1", "marker2"] // waypoints to follow must be map markers. 
-	]
-	2: Number: (The direction from the position defined in 0 that the pelican will spawn. default is: random 360)
-	3: Number: (The distance in M that in the direction of 2 that the pelican will spawn. default is: 3000m)
-	4: String: (How the pelican is painted options: "marine", "tan", "green", "black", "insurrection". Default is: "marine".)
-	5: Number: (The Height the Pelican flys at. default is: 100) 
-	5: side: (side the pelican is on options: west, east, civilian, independent. default is: west)
-	6: Number: (The direction the pelican flys of to de-spawns after dropping its supplys. default is: default is Direciton of Aproach -180)
-	7: String: (This string will be turned into code and call on each "EMPTY" drop pod or any vehicle spawned. Inside the script _THIS refers to the vehicle / pod been spawned. Example: "_this addMagazineCargoGlobal ['Laserbatteries', 2]; _this addWeaponCargoGlobal ['Laserdesignator', 1];". Default is: "")
-	
-	Demo Mission: None
-	Media: None
-	Notes: All parameters are optional apart from 0. Code entered into 7 will be run on server only, commands such as addMagazineCargoGlobal should be used (not addMagazineCargo) in 7. 
-	
-// Examples with Just Postions: 
-	Example 1A:
-	_podsDroped = [player] call OPTRE_fnc_CS_PelicanAirAssault;
-	Result: Pods dropped close to players location
-	
-	Example 1B:
-	_podsDroped = ["NameOfMapMarker"] call OPTRE_fnc_CS_PelicanAirAssault;
-	Result: Pods dropped close to a map marker called "NameOfMapMarker" location
-	
-	Example 1C:
-	_podsDroped = [[0, 0, 0]] call OPTRE_fnc_CS_PelicanAirAssault;
-	Result: Pods dropped close to position: [0, 0, 0]
-	
-// Examples with custom weapons pods
-	Example 2A:
-	_podsDroped = [player, ["OPTRE_M12_LRV_black", "ODST", ["a1", "a2", "a3"]]] call OPTRE_fnc_CS_PelicanAirAssault;
-	Result: 
-	
-	Example 2B:
-	_podsDroped = [player, ["OPTRE_M12_LRV_black", ["unit_className", "unit_className", "unit_className", "unit_className", "unit_className", "unit_className"], ["a1", "a2", "a3"]]] call OPTRE_fnc_CS_PelicanAirAssault;
-	Result: 
-	
-// More Examples
-	Example3:
-	_podsDroped = [MyCar, ["OPTRE_M12_LRV_black", "ODST", ["a1", "a2", "a3"]], 180] call OPTRE_fnc_CS_PelicanAirAssault;
-	Result: The pelican will spawn to the south the of MyCar. 
-	
-	Example4:
-	_podsDroped = [player, ["OPTRE_M12_LRV_black", "ODST", ["a1", "a2", "a3"]], 0, 1000] call OPTRE_fnc_CS_PelicanAirAssault;
-	Result: The pelican will spawn 1000m to the north the of MyCar.
-	
-	Example5:
-	_podsDroped = [player, ["OPTRE_M12_LRV_black", "ODST", ["a1", "a2", "a3"]], 0, 1000] call OPTRE_fnc_CS_PelicanAirAssault;
-	Result: The pelican will spawn 1000m to the north the of MyCar.
-	
-	Example6:
-	_podsDroped = [player, ["OPTRE_M12_LRV_black", "ODST", ["a1", "a2", "a3"]], 0, 1000, "black"] call OPTRE_fnc_CS_PelicanAirAssault;
-	Result: The pelican spawned will be have a "black" paint job.
-	
-	Example7:
-	_podsDroped = [player, ["OPTRE_M12_LRV_black", "ODST", ["a1", "a2", "a3"]], 0, 1000, "black", 125] call OPTRE_fnc_CS_PelicanAirAssault;
-	Result: The pelican flying height will 125m
-	
-	Example8:
-	_podsDroped = [player, ["OPTRE_M12_LRV_black", "ODST", ["a1", "a2", "a3"]], 0, 1000, "black", 125, west] call OPTRE_fnc_CS_PelicanAirAssault;
-	Result: The pelican spawned is on side west.
-	
-	Example9:
-	_podsDroped = [player, ["OPTRE_M12_LRV_black", "ODST", ["a1", "a2", "a3"]], 0, 1000, "black", 125, west, 45] call OPTRE_fnc_CS_PelicanAirAssault;
-	Result: The pelican fly's out to east to despawn after droping its boxes.
-	
-	Example10: 
-	_podsDroped = [player, ["OPTRE_M12_LRV_black", "ODST", ["a1", "a2", "a3"]], 0, 1000, "black", 125, west, 45, "_this addMagazineCargoGlobal ['Laserbatteries', 2]; _this addWeaponCargoGlobal ['Laserdesignator', 1];"] call OPTRE_fnc_CS_PelicanAirAssault;
-	Result: the "empty" box(s) spawned has custom code executed on it. in this example 2 Laserbatteries and one 1 Laserdesignator ().
-	
-	MP: Server 
+    A Pelican lands, drops off one or two squads and perhaps a vehicle, and leaves. After Big_Wilk's OPTRE_fnc_CS_PelicanAirAssault.
+
+    0: ARRAY, STRING or OBJECT - position, map marker or object to land at
+    1: ARRAY:
+        0: STRING - class of a vehicle to carry, "" for none
+        1: STRING or ARRAY - first squad: a class in OCI_ModuleFactions, such as "OCLF_Desert", or up to six classes of soldiers
+        2: ARRAY  - names of map markers to follow
+        3: STRING or ARRAY - second squad, "SAME" or "NONE"
+    2: NUMBER - direction it comes from
+    3: NUMBER - distance it comes from and leaves to
+    4: STRING - whose Pelican, a class in OCI_ModuleFactions
+    5: NUMBER - flying height
+    6: SIDE
+    7: NUMBER - direction it leaves to
+    8: STRING - code to run on the carried vehicle; _this is the vehicle
+    9: STRING - what the squads do at the end: "", "garrison", "patrol" or "cycle"
+
+    [player, ["OCI_M12A_LAAG_Innie", "OCLF", ["M1", "M2"], "NONE"], 180, 3000, "OCLF", 100, east] call OCI_fnc_CS_PelicanAirAssault;
+    Returns the groups it brings, the crew of the vehicle first, or [] if there is no land here. Server only.
 */
+params [
+    ["_target", [0, 0, 0], [[], "", objNull]],
+    ["_load", ["", "OCLF", []], [[]]],
+    ["_direction", random 360, [0]],
+    ["_distance", 3000, [0]],
+    ["_style", "OCLF", [""]],
+    ["_height", 100, [0]],
+    ["_side", west, [west]],
+    ["_exitDirection", nil],
+    ["_code", "", [""]],
+    ["_task", "patrol", [""]]
+];
+_load params [["_vehicleClass", ""], ["_squad1", "OCLF"], ["_markers", []], ["_squad2", "SAME"]];
 
-// if !isServer exitWith {};
-
-private ["_pos", "_crew", "_crewGroup", "_group1", "_group2"];
-
-// Variables 
-_pos = switch (typeName (_this select 0)) do {
-	case "ARRAY": {
-		(_this select 0)
-	};
-	case "STRING": {
-		(getMarkerPos (_this select 0))
-	};
-	case "OBJECT": {
-		getPos (_this select 0)
-	};
-	default {
-		[0, 0, 0]
-	};
+if (!isServer) exitWith {[]};
+if (isNil "_exitDirection") then {
+    _exitDirection = _direction + 180;
 };
-_posFinal = _pos;
-_AssaultTroopsArray = [_this, 1, ["OCI_M12A_Innie", "OCLF", []]] call BIS_fnc_param;
+private _position = switch true do {
+    case (_target isEqualType ""): {getMarkerPos _target};
+    case (_target isEqualType objNull): {getPosATL _target};
+    default {_target};
+};
+if (_position isEqualTo [0, 0, 0]) exitWith {[]};
 
-_vehicleMagLiftedClassname = [_AssaultTroopsArray, 0, ""] call BIS_fnc_param;// _podArrayString select 0;
-_squadsFactions =  [_AssaultTroopsArray, 1, "OCLF"] call BIS_fnc_param;// _podArrayString select 1;
-_waypointsMapMarkers = [_AssaultTroopsArray, 2, []] call BIS_fnc_param; // _podArrayString select 2;
-_squadTwoFaction = [_AssaultTroopsArray, 3, 0] call BIS_fnc_param;
-/*if (_groupOneNumberOf > 6) then {
-		_groupOneNumberOf = 6;
-	};
-_groupSpeciality =  [_AssaultTroopsArray, 2, "AT"] call BIS_fnc_param// _groupSpeciality = _podArrayString select 3;*/
-	
-	_dir = [_this, 2, (random 360)] call BIS_fnc_param;
-	_dis = [_this, 3, 3000] call BIS_fnc_param;
-	_style = [_this, 4, "OCLF"] call BIS_fnc_param;
-	_flyInHeight = [_this, 5, 100] call BIS_fnc_param;
-	_side = [_this, 6, west] call BIS_fnc_param;
-	_exitDir = [_this, 7, (_dir - 180)] call BIS_fnc_param;
-	_code = compile ([_this, 8, ""] call BIS_fnc_param);
-	_endWaypoint = trim ([_this, 9, "patrol"] call BIS_fnc_param);
-	
-	_VehWPPosArray = [];
-	
-// spawn Pelican. 
-	_className = switch _style do {
-		// "10th" and "10th MEB" are the values that older missions saved for the 23rd Marines
-		case "Marines";
-		case "10th";
-		case "10th MEB": {
-			"OPTRE_Pelican_unarmed_marine"
-		};
-		case "Peacekeepers": {
-			"PK_OPTRE_Pelican"
-		};
-		case "Blackhorse": {
-			"OCI_Blackhorse_Pelican"
-		};
-		// OCLF and ORCS
-		default {
-			"OCI_Pelican_Innie"
-		};
-	};
-	
-	_pelicanArray = [([[(_pos select 0), (_pos select 1), _flyInHeight], _dis, _dir] call OPTRE_fnc_MathsTriangulatePos), (_dir - 180), _className, _side] call BIS_fnc_spawnVehicle;
-	_pelican = _pelicanArray select 0;
-// _pelicanCrewArray = _pelicanArray select 1;
-	_pelicanGroup = _pelicanArray select 2;
-// _everyThingSpawned = units _pelicanGroup + [_pelican]; 
-	{
-		_x setVariable ["OPTRE_AllSpawned", (units _pelicanGroup + [_pelican]), false]
-	} forEach [_pelican, driver _pelican];
-	_pelican flyInHeight _flyInHeight;
-	_pelican setVehicleLock "LOCKEDPLAYER";
-	
-	
-// End if Event Handlers Pelican. 
-	{
-		_x addEventHandler ["Killed", {
-			if isServer then {
-				_veh = ((_this select 0) getVariable ["OPTRE_CS_SupPods", objNull]);
-				(_this select 0) setVariable ["OPTRE_CS_SupPods", objNull];
-				if (!isNull _veh) then {
-					detach _veh;
-				}; 
-				{
-					(_this select 0) removeAllEventHandlers _x;
-				} forEach ["GetOut", "HandleDamage", "Killed"];
-				{
-					_x addCuratorEditableObjects [(( (_this select 0) getVariable ["OPTRE_AllSpawned", []] ) + [_veh]), true];
-				} forEach allCurators;
-			};
-		}];
-	} forEach [_pelican, driver _pelican];
-	_pelican addEventHandler ["GetOut", {
-		if isServer then {
-			if ((_this select 1) == "driver") then {
-				if isServer then {
-					_veh = ((_this select 0) getVariable ["OPTRE_CS_SupPods", objNull]);
-					(_this select 0) setVariable ["OPTRE_CS_SupPods", objNull];
-					if (!isNull _veh) then {
-						detach _veh;
-					};
-					{
-						(_this select 0) removeAllEventHandlers _x;
-					} forEach ["GetOut", "HandleDamage", "Killed"];
-					{
-						_x addCuratorEditableObjects [(( (_this select 0) getVariable ["OPTRE_AllSpawned", []] ) + [_veh]), true];
-					} forEach allCurators;
-				};
-			};
-		};
-	}];
-	
-	
-// spawn group and vehicle in / attachTo Pelican 
-	private _fnc_squadUnits = {
-		params ["_faction"];
-		if (_faction isEqualType []) exitWith {
-			_faction
-		};
-		switch _faction do {
-			case "ORCS": {
-				["OCI_O_OCLF_A_O_Soldier_TL", "OCI_O_OCLF_A_O_Soldier_Medic", "OCI_O_OCLF_A_O_Soldier", "OCI_O_OCLF_A_O_Soldier_GL", "OCI_O_OCLF_A_O_Soldier_AR"]
-			};
-			// "10th MEB" is the value that older missions saved for the 23rd Marines
-			case "Marines";
-			case "10th MEB": {
-				["OCI_Marine_Team_Lead", "OCI_Marine_Medic", "OCI_Marine_Rifleman", "OCI_Marine_Grenadier", "OCI_Marine_Autorifleman"]
-			};
-			case "Peacekeepers": {
-				["OCI_Peacekeeper_Team_Lead", "OCI_Peacekeeper_Medic", "OCI_Peacekeeper_Rifleman", "OCI_Peacekeeper_Grenadier", "OCI_Peacekeeper_Autorifleman"]
-			};
-			case "Blackhorse": {
-				["OCI_O_BH_PMG_S_Soldier_TL", "OCI_O_BH_PMG_S_Soldier_Medic", "OCI_O_BH_PMG_S_Soldier", "OCI_O_BH_PMG_S_Soldier_GL", "OCI_O_BH_PMG_S_Soldier_AR"]
-			};
-			case "OCLF_Desert": {
-				["OCI_O_OCLF_A_D_Soldier_TL", "OCI_O_OCLF_A_D_Soldier_Medic", "OCI_O_OCLF_A_D_Soldier", "OCI_O_OCLF_A_D_Soldier_GL", "OCI_O_OCLF_A_D_Soldier_AR"]
-			};
-			case "OCLF_Arctic": {
-				["OCI_O_OCLF_A_A_Soldier_TL", "OCI_O_OCLF_A_A_Soldier_Medic", "OCI_O_OCLF_A_A_Soldier", "OCI_O_OCLF_A_A_Soldier_GL", "OCI_O_OCLF_A_A_Soldier_AR"]
-			};
-			case "OCLF_Tropic": {
-				["OCI_O_OCLF_A_T_Soldier_TL", "OCI_O_OCLF_A_T_Soldier_Medic", "OCI_O_OCLF_A_T_Soldier", "OCI_O_OCLF_A_T_Soldier_GL", "OCI_O_OCLF_A_T_Soldier_AR"]
-			};
-			default {
-				["OCI_O_OCLF_A_W_Soldier_TL", "OCI_O_OCLF_A_W_Soldier_Medic", "OCI_O_OCLF_A_W_Soldier", "OCI_O_OCLF_A_W_Soldier_GL", "OCI_O_OCLF_A_W_Soldier_AR"]
-			};
-		}
-	};
-	_squad = [_squadsFactions] call _fnc_squadUnits;
-	// Zeus picks a faction for each squad. The Eden module sends a number here, so both squads match.
-	_squad2 = if (_squadTwoFaction isEqualType "") then {
-		[_squadTwoFaction] call _fnc_squadUnits
-	} else {
-		_squad
-	};
-	
-	_isVehicleDrop = (_vehicleMagLiftedClassname != ""); 
-	if _isVehicleDrop then {
-		_veh = createVehicle [_vehicleMagLiftedClassname, [(_pos select 0), (_pos select 1), 10000], [], 0, "FLY"];
-		_pelican setVariable ["OPTRE_CS_SupPods", _veh, false];
-		_crewGroup = [[0, 0, 0], _side, [(_squad call BIS_fnc_selectRandom), (_squad call BIS_fnc_selectRandom)]] call BIS_fnc_spawnGroup;
-		_crew = units _crewGroup;
-		(_crew select 0) assignAsDriver _veh; 
-		(_crew select 0) moveInDriver _veh;
-		(_crew select 1) assignAsGunner _veh; 
-		(_crew select 1) moveInGunner _veh;
-		if (vehicle (_crew select 1) == (_crew select 1)) then {
-			deleteVehicle (_crew select 1);
-		};
-		_veh call _code;
-		_veh disableCollisionWith _pelican;
-	// _veh enableSimulation false;
-		_veh attachTo [_pelican, ([_vehicleMagLiftedClassname] call OPTRE_fnc_PelicanAttachToPoints)]; 
-		_VehWPPosArray pushBack ([_pos, 70, 180] call OPTRE_fnc_MathsTriangulatePos);
-	/*_exitRearWP = _crewGroup addWaypoint [([_pos, 70, 180] call OPTRE_fnc_MathsTriangulatePos), 0];
-		_exitRearWP setWaypointType "MOVE";
-	_exitRearWP setWaypointCompletionRadius 200;*/
+// A helipad close by wins. Otherwise flat, open ground, with an invisible helipad so that the pilot lands exactly there.
+private _pad = (nearestObjects [_position, ["HeliH"], 30, true]) param [0, objNull];
+private _ownPad = isNull _pad;
+private _zone = if (_ownPad) then {[_position, 150, 18] call OCI_fnc_findLandingZone} else {getPosATL _pad};
+if (_zone isEqualTo []) exitWith {[]};
+if (_ownPad) then {
+    _pad = createVehicle ["Land_HelipadEmpty_F", _zone, [], 0, "CAN_COLLIDE"];
+    _pad setDir (_direction + 180);
+};
+
+// The Pelican
+private _start = _zone getPos [_distance, _direction];
+_start set [2, _height + 50];
+private _pelicanClass = getText (([_style] call OCI_fnc_moduleFaction) >> "pelican");
+([_start, _direction + 180, _pelicanClass, _side] call BIS_fnc_spawnVehicle) params ["_pelican", "", "_pilots"];
+_pelican flyInHeight _height;
+_pelican setVehicleLock "LOCKEDPLAYER";
+_pilots setBehaviourStrong "CARELESS";
+_pilots setCombatMode "BLUE";
+_pilots deleteGroupWhenEmpty true;
+private _waypoint = _pilots addWaypoint [_zone, 0];
+_waypoint setWaypointType "MOVE";
+_waypoint setWaypointSpeed "NORMAL";
+
+// The squads
+private _fnc_classes = {
+    params ["_squad"];
+    if (_squad isEqualType []) then {_squad} else {getArray (([_squad] call OCI_fnc_moduleFaction) >> "squad")}
+};
+private _squads = [[_squad1] call _fnc_classes];
+// Missions from before the second squad could be picked send a number here
+if (_squad2 isEqualType 0 || {_squad2 isEqualTo "SAME"}) then {
+    _squads pushBack (_squads select 0);
 } else {
-	_pelican setVariable ["OPTRE_CS_SupPods", objNull, false];
+    if (_squad2 isNotEqualTo "NONE") then {
+        _squads pushBack ([_squad2] call _fnc_classes);
+    };
+};
+private _groups = _squads apply {
+    private _group = [[0, 0, 0], _side, _x] call BIS_fnc_spawnGroup;
+    _group deleteGroupWhenEmpty true;
+    {
+        _x assignAsCargo _pelican;
+        _x moveInCargo _pelican;
+        _x setSkill (0.5 + random 0.5);
+    } forEach units _group;
+    // No room
+    {
+        deleteVehicle _x;
+    } forEach (units _group select {isNull objectParent _x});
+    _group
 };
 
-_group1 = [[0, 0, 0], _side, _squad] call BIS_fnc_spawnGroup;
-{
-	_x assignAsCargo _pelican;
-	_x moveInCargo _pelican;
-} forEach units _group1;
-
-_exitLeftWP = _group1 addWaypoint [([_pos, 75, 270] call OPTRE_fnc_MathsTriangulatePos), 0];
-_exitLeftWP setWaypointFormation "LINE";
-// _exitLeftWP setWaypointCompletionRadius 0;
-_exitLeftWP setWaypointTimeout [20, 20, 20];
-_exitLeftWP setWaypointType "MOVE";
-_exitLeftWP setWaypointBehaviour "COMBAT";
-_exitLeftWP setWaypointCombatMode "RED";
-_exitLeftWP setWaypointSpeed "FULL";
-
-/*_exitLeftWP1 = _group1 addWaypoint [([_pos, 75, 270] call OPTRE_fnc_MathsTriangulatePos), 0];
-	_exitLeftWP1 setWaypointBehaviour "AWARE";
-_exitLeftWP1 setWaypointTimeout [0, 0, 0];*/
-
-_group2 = [[0, 0, 0], _side, _squad2] call BIS_fnc_spawnGroup;
-{
-	_x assignAsCargo _pelican;
-	_x moveInCargo _pelican;
-} forEach units _group2;
-
-_exitRightWP = _group2 addWaypoint [([_pos, 75, 90] call OPTRE_fnc_MathsTriangulatePos), 0];
-_exitRightWP setWaypointFormation "LINE";
-// _exitRightWP setWaypointCompletionRadius 0;
-_exitRightWP setWaypointTimeout [20, 20, 20];
-_exitRightWP setWaypointType "MOVE";
-_exitRightWP setWaypointBehaviour "COMBAT";
-_exitRightWP setWaypointCombatMode "RED";
-_exitRightWP setWaypointSpeed "FULL";
-
-/*_exitRightWP1 = _group2 addWaypoint [([_pos, 75, 90] call OPTRE_fnc_MathsTriangulatePos), 0];
-	_exitRightWP1 setWaypointBehaviour "AWARE";
-_exitRightWP1 setWaypointTimeout [0, 0, 0];*/
-
-{
-	_x setUnitAbility (0.5 + (random 0.5));
-} forEach (units _group2 + units _group1);
-
-{
-	private ["_MarkerPos"];
-	_MarkerPos = getMarkerPos _x;
-	if (_MarkerPos isNotEqualTo [0, 0, 0]) then {
-		_x1 = _group1 addWaypoint [([_MarkerPos, 50, 90 ] call OPTRE_fnc_MathsTriangulatePos), 0];
-		_x1 setWaypointBehaviour "COMBAT";
-		_x1 setWaypointCombatMode "RED";
-		_x2 = _group2 addWaypoint [([_MarkerPos, 50, 270] call OPTRE_fnc_MathsTriangulatePos), 0];
-		_x2 setWaypointBehaviour "COMBAT";
-		_x2 setWaypointCombatMode "RED";
-		if _isVehicleDrop then {
-			_VehWPPosArray pushBack ([_MarkerPos, 100, 270] call OPTRE_fnc_MathsTriangulatePos);
-		};
-	};
-} forEach _waypointsMapMarkers;
-
-// The final task happens at the last waypoint, so it needs at least one marker that exists.
-_finalMarkers = _waypointsMapMarkers select {
-	getMarkerPos _x isNotEqualTo [0, 0, 0]
-};
-if (_finalMarkers isEqualTo []) then {
-	_endWaypoint = "";
+// The vehicle under the tail
+private _vehicle = objNull;
+private _crew = grpNull;
+if (_vehicleClass != "" && {isClass (configFile >> "CfgVehicles" >> _vehicleClass)}) then {
+    _vehicle = createVehicle [_vehicleClass, _start vectorAdd [0, 0, 200], [], 0, "CAN_COLLIDE"];
+    _vehicle disableCollisionWith _pelican;
+    _vehicle attachTo [_pelican, [_vehicleClass] call OPTRE_fnc_PelicanAttachToPoints];
+    private _soldier = (_squads select 0) param [2, (_squads select 0) select 0];
+    _crew = [[0, 0, 0], _side, [_soldier, _soldier]] call BIS_fnc_spawnGroup;
+    _crew deleteGroupWhenEmpty true;
+    units _crew params ["_driver", "_gunner"];
+    _driver assignAsDriver _vehicle;
+    _driver moveInDriver _vehicle;
+    _gunner assignAsGunner _vehicle;
+    _gunner moveInGunner _vehicle;
+    if (isNull objectParent _gunner) then {
+        deleteVehicle _gunner;
+    };
+    {
+        _x disableAI "PATH";
+    } forEach units _crew;
+    _vehicle call compile _code;
 };
 
-switch (_endWaypoint) do {
-	case "cycle": {
-		{
-			_wpX = _x addWaypoint [_pos, 0];
-			_wpX setWaypointType "CYCLE";
-		} forEach [_group1, _group2];
-	};
-	case "garrison": {
-		{
-			_wpX = _x addWaypoint [(getMarkerPos (_finalMarkers select (count _finalMarkers - 1))), 0];
-			_wpX setWaypointType "MOVE";
-			_wpX setWaypointStatements ["true", "0 = [(group this), (getPos this), 100, 2, true] call CBA_fnc_taskDefend"];
-		} forEach [_group1, _group2];
-	};
-	case "patrol": {
-		{
-			_wpX = _x addWaypoint [(getMarkerPos (_finalMarkers select (count _finalMarkers - 1))), 0];
-			_wpX setWaypointType "MOVE";
-			_wpX setWaypointStatements ["true", "[(group this), (getPos this), 300, 7, 'MOVE', 'AWARE', 'YELLOW', 'LIMITED', 'STAG COLUMN', 'this spawn CBA_fnc_searchNearby', [3, 6, 9]] call CBA_fnc_taskPatrol;
-			"];
-		} forEach [_group1, _group2];
-	};
-};
-
-// Add all groups to curator 
-_allUnits = if _isVehicleDrop then {
-	[_veh] + _crew + units _group1 + units _group2
-} else {
-	units _group1 + units _group2
-};
-if _isVehicleDrop then {
-	_pelican setVariable ["OPTRE_CS_VehWP", _VehWPPosArray, false];
-	_pelican setVariable ["OPTRE_CS_VehGrp", _crewGroup, false];
+private _everything = [_pelican] + units _pilots + flatten (_groups apply {units _x});
+if (!isNull _vehicle) then {
+    _everything append ([_vehicle] + units _crew);
 };
 {
-	_x addCuratorEditableObjects [_allUnits, true];
+    _x addCuratorEditableObjects [_everything, true];
 } forEach allCurators;
 
-// Give Pelican waypoints
-_wpDropAproach = _pelicanGroup addWaypoint [([_pos, 1000, _dir] call OPTRE_fnc_MathsTriangulatePos), 0];
-_wpDropAproach setWaypointStatements ["true", "if isServer then {
-	_pelican = vehicle this;
-	_pelican flyInHeight 12;
-	_pelican animate ['cargodoor_1', 1];
-	_pelican animate ['cargodoor_2', 1];
-};
-"];
-_wpDropAproach setWaypointType "MOVE";
-_wpDropAproach setWaypointBehaviour "CARELESS";
-_wpDropAproach setWaypointCombatMode "RED";
+[_pelican, _pilots, _pad, _ownPad, _zone, _groups, _vehicle, _crew, _height, _distance, _exitDirection, _markers, _task] spawn {
+    params ["_pelican", "_pilots", "_pad", "_ownPad", "_zone", "_groups", "_vehicle", "_crew", "_height", "_distance", "_exitDirection", "_markers", "_task"];
 
-_wpUnLoad = _pelicanGroup addWaypoint [_posFinal, 1];
-_wpUnLoad setWaypointStatements ["vehicle this land 'GET OUT';
-	true",
-	"
-	if isServer then {
-		_pelican = vehicle this;
-		detach (_pelican getVariable [""OPTRE_CS_SupPods"", objNull]);
-		_pelican setVariable [""OPTRE_CS_SupPods"", objNull, false];
-		_pelican animate ['cargodoor_1', 0];
-		_pelican animate ['cargodoor_2', 0];
-		_pelican land 'none';
-		{
-			_wp = (_pelican getVariable [""OPTRE_CS_VehGrp"", grpNull]) addWaypoint [_x, 0];
-			_wp setWaypointType 'MOVE';
-			_wp setWaypointFormation 'COLUMN';
-			_wp setWaypointBehaviour 'COMBAT';
-			_wp setWaypointCombatMode 'RED';
-		} forEach (_pelican getVariable [""OPTRE_CS_VehWP"", [] ]);
-	};
-	"
-];
-_wpUnLoad setWaypointType "TR UNLOAD";
-_wpUnLoad setWaypointBehaviour "CARELESS";
-_wpUnLoad setWaypointCombatMode "RED";
-_wpUnLoad setWaypointSpeed "LIMITED";
-// _wpUnLoad waypointAttachVehicle _pad;
-_wpUnLoad setWaypointTimeout [10, 10, 10];
+    private _fnc_flying = {alive _pelican && {alive driver _pelican} && {canMove _pelican}};
+    private _fnc_doors = {
+        params ["_open"];
+        _pelican animate ["cargodoor_1", _open];
+        _pelican animate ["cargodoor_2", _open];
+    };
 
-_wpFinal = _pelicanGroup addWaypoint [([_pos, _dis, _exitDir] call OPTRE_fnc_MathsTriangulatePos), 2];
-_wpFinal setWaypointStatements ["true", "if isServer then {
-	_veh = vehicle this;
-	{
-		deleteVehicle _x;
-	} forEach [_veh] + thisList;
-};
-"];
-_wpFinal setWaypointType "MOVE";
-_wpFinal setWaypointBehaviour "CARELESS";
-_wpFinal setWaypointCombatMode "RED";
-_wpFinal setWaypointSpeed "FULL";
+    // In, then down onto the pad
+    waitUntil {
+        sleep 0.5;
+        !(call _fnc_flying) || {_pelican distance2D _zone < 350}
+    };
+    [1] call _fnc_doors;
+    private _end = time + 180;
+    private _next = 0;
+    waitUntil {
+        if (time > _next) then {
+            _pelican land "GET IN";
+            _next = time + 15;
+        };
+        sleep 0.5;
+        !(call _fnc_flying) || {time > _end} || {isTouchingGround _pelican && {vectorMagnitude velocity _pelican < 2}}
+    };
 
-// Return
-_return = if _isVehicleDrop then {
-	[_crewGroup, _group1, _group2]
-} else {
-	[_group1, _group2]
+    // Shot down or stuck: whoever is alive still gets out once it is on the ground
+    private _down = time + 60;
+    waitUntil {
+        sleep 0.5;
+        time > _down || {isNull _pelican} || {isTouchingGround _pelican} || {(getPosATL _pelican) select 2 < 3}
+    };
+    private _landed = !isNull _pelican && {isTouchingGround _pelican || {(getPosATL _pelican) select 2 < 3}};
+
+    if (!isNull _vehicle && {_vehicle in attachedObjects _pelican}) then {
+        // It touches down right under the Pelican, and a bump there must not blow both of them up
+        private _bumped = [_pelican, _vehicle] + units _crew;
+        {
+            _x allowDamage false;
+        } forEach _bumped;
+        detach _vehicle;
+        _vehicle setVelocity [0, 0, 0];
+        _bumped spawn {
+            sleep 20;
+            {
+                _x allowDamage true;
+            } forEach _this;
+        };
+    };
+    if (_landed) then {
+        private _soldiers = [];
+        {
+            _x leaveVehicle _pelican;
+            _soldiers append units _x;
+        } forEach _groups;
+        {
+            unassignVehicle _x;
+            [_x] orderGetIn false;
+            if (alive _x) then {
+                _x action ["GetOut", _pelican];
+                sleep 0.4;
+            };
+        } forEach _soldiers;
+        private _wait = time + 20;
+        waitUntil {
+            sleep 0.5;
+            time > _wait || {_soldiers findIf {alive _x && {_x in _pelican}} < 0}
+        };
+        {
+            moveOut _x;
+        } forEach (_soldiers select {alive _x && {_x in _pelican}});
+    };
+
+    // Each squad to its own side, away from the Pelican, then on
+    {
+        private _side = [-1, 1] select _forEachIndex;
+        private _place = _zone getPos [60, (getDir _pad) + 90 * _side];
+        if (surfaceIsWater _place) then {
+            _place = _zone;
+        };
+        [_x, _place, _markers, _task, [40 * _side, 0]] call OCI_fnc_squadTask;
+    } forEach _groups;
+    if (!isNull _crew) then {
+        // The crew wait until the squads are out of the way, or they drive over them
+        [_crew, _vehicle, _groups, _zone getPos [60, getDir _pad], _markers, _task] spawn {
+            params ["_crew", "_vehicle", "_groups", "_place", "_markers", "_task"];
+            private _end = time + 40;
+            waitUntil {
+                sleep 1;
+                time > _end || {(flatten (_groups apply {units _x})) findIf {alive _x && {_x distance _vehicle < 25}} < 0}
+            };
+            {
+                _x enableAI "PATH";
+            } forEach units _crew;
+            // A vehicle can't garrison a house
+            [_crew, _place, _markers, [_task, ""] select (_task == "garrison"), [0, -30]] call OCI_fnc_squadTask;
+        };
+    };
+
+    // And out
+    if (call _fnc_flying) then {
+        sleep 5;
+        [0] call _fnc_doors;
+        _pelican land "NONE";
+        _pelican flyInHeight _height;
+        private _exit = _zone getPos [_distance, _exitDirection];
+        private _waypoint = _pilots addWaypoint [_exit, 0];
+        _waypoint setWaypointType "MOVE";
+        _waypoint setWaypointSpeed "FULL";
+        _pilots setCurrentWaypoint _waypoint;
+        private _gone = time + 60 + _distance / 20;
+        waitUntil {
+            sleep 1;
+            !(call _fnc_flying) || {time > _gone} || {_pelican distance2D _exit < 400}
+        };
+        if (call _fnc_flying) then {
+            deleteVehicleCrew _pelican;
+            deleteVehicle _pelican;
+        };
+    };
+    if (_ownPad) then {
+        deleteVehicle _pad;
+    };
 };
-_return
+
+if (isNull _crew) then {_groups} else {[_crew] + _groups}

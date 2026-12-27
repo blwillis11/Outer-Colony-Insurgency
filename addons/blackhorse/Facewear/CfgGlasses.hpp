@@ -21,10 +21,16 @@ class CfgGlasses
         identityTypes[] = {"OCI_G_BH_S", 100};
     };
     
-    class G_HeadSetMilitary;
-    class OCI_HeadSetMilitary : G_HeadSetMilitary {
+    // The game has the headset's model, but no glasses class for it
+    class OCI_HeadSetMilitary : None {
         displayName = "[OCI] Headset Military";
         SCOPE_NS
+        model = "\A3\Characters_F\common\HeadSet_Light.p3d";
+        picture = "";
+        hiddenSelections[] = {"Camo"};
+        hiddenSelectionsTextures[] = {"\A3\Characters_F\Common\Data\Headset_3_CO.paa"};
+        hiddenSelectionsMaterials[] = {"\A3\Characters_F\Common\Data\Headset.rvmat"};
+        mass = 7.5;
         identityTypes[] = {"OCI_G_BH_S", 100};
     };
     class OPTRE_Glasses_Cigarette;

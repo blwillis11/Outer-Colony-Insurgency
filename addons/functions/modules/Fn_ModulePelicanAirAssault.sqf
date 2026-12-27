@@ -1,83 +1,50 @@
 /*
-	OPTRE_fnc_
-	
-	Author: Big_Wilk
-	
-	Description: 
-	
-	Command: spawn
-	Return: true 
-	Syntax: 
-	
-	Parameters: 
-	
-	Demo Mission: none 
-	Media: none
-	
-	Example 1:
-	
-	Example 2:
-	
-	MP: Server Only
-	
+    The "Pelican Air Assault" module, in Eden and for Zeus. Runs on the server.
 */
+params ["_logic", ["_units", []], ["_activated", true]];
 
-if !isServer exitWith {};
+if (!isServer || {!_activated}) exitWith {};
+if (!canSuspend) exitWith {_this spawn OCI_fnc_ModulePelicanAirAssault};
+if !([_logic] call OCI_fnc_moduleReady) exitWith {};
 
-_logic = _this select 0;
-
-waitUntil {
-	!isNil {
-		_logic getVariable "Pelican_Unarmed_Colour"
-	} || isNull _logic
-}; // pelican colour set or module deleted 
-if (isNull _logic) exitWith {}; // exit if module is deleted
-
-_colour = _logic getVariable "Pelican_Unarmed_Colour";
-
-_pos = getPos _logic;
-_dir = _logic getVariable "spawnDir";
-_exitDir = _logic getVariable "exitDir";
-_distance = _logic getVariable "distance";
-_flyInHeight = _logic getVariable "flyInHeight";
-
-// trim: older missions saved "INDEPENDENT " with a trailing space
-_side = switch (trim (_logic getVariable "side")) do {
-	case "WEST": {
-		west
-	};
-	case "EAST": {
-		east
-	};
-	case "INDEPENDENT": {
-		independent
-	};
-	case "CIVILIAN": {
-		civilian
-	};
+private _squad1 = _logic getVariable ["box1", "OCLF"];
+private _style = _logic getVariable ["Pelican_Unarmed_Colour", "AUTO"];
+if (_style == "AUTO") then {
+    _style = _squad1;
+};
+private _soldier = getArray (([_squad1] call OCI_fnc_moduleFaction) >> "squad") select 0;
+private _direction = _logic getVariable ["spawnDir", 0];
+if (_direction < 0) then {
+    _direction = random 360;
+};
+private _exitDirection = _logic getVariable ["exitDir", -1];
+if (_exitDirection < 0) then {
+    _exitDirection = _direction + 180;
 };
 
-_box1 = _logic getVariable "box1";
-_box2 = _logic getVariable "box2";
-_posMarkerArrays = (_logic getVariable ["box3", ""]) call OPTRE_fnc_StringToArrayOfString;
-
-_code = _logic getVariable "code";
-_finalWaypoint = _logic getVariable ["finalWaypoint", ""];
-_veh = _logic getVariable "vehicle";
-
-[
-	_pos,
-	[_veh, _box1, _posMarkerArrays, _box2],
-	_dir,
-	_distance,
-	_colour,
-	_flyInHeight,
-	_side,
-	_exitDir,
-	_code,
-	_finalWaypoint
+private _groups = [
+    getPosATL _logic,
+    [
+        _logic getVariable ["vehicle", ""],
+        _squad1,
+        (_logic getVariable ["box3", ""]) call OPTRE_fnc_StringToArrayOfString,
+        _logic getVariable ["squad2", "SAME"]
+    ],
+    _direction,
+    (_logic getVariable ["distance", 3000]) max 500,
+    _style,
+    (_logic getVariable ["flyInHeight", 100]) max 20,
+    [_logic getVariable ["side", "AUTO"], _soldier] call OCI_fnc_moduleSide,
+    _exitDirection,
+    _logic getVariable ["code", ""],
+    _logic getVariable ["finalWaypoint", ""]
 ] call OCI_fnc_CS_PelicanAirAssault;
 
-if (!isNull _logic) then {
-	deleteVehicle _logic
+if (_groups isEqualTo []) then {
+    [_logic, "a Pelican can't land here. Place it on land."] call OCI_fnc_moduleMessage;
+};
+
+// Zeus modules are used up. Eden modules stay for repeatable triggers.
+if (!isNil {_logic getVariable "OCI_zeusSettings"}) then {
+    deleteVehicle _logic;
 };
