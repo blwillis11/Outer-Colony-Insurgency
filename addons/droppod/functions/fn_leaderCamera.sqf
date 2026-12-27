@@ -29,6 +29,7 @@ if (!hasInterface) exitWith {};
         }, [_camera, _pod]];
 
         private _live = false;
+        private _renewed = time;
         private _filmed = objNull;  // the leader's pod
 
         while {alive _unit && {vehicle _unit == _pod} && {_pod animationSourcePhase "main_door_hide" < 0.5}} do {
@@ -49,6 +50,11 @@ if (!hasInterface) exitWith {};
             };
             if (!_live && {_pod getVariable ["OCI_DropPod_view", 1] == 0}) then {
                 [_pod, 1] call OCI_DropPod_fnc_nextCamera;
+            };
+            // Another script that ends its own camera can switch this picture off
+            if (time > _renewed + 1) then {
+                _renewed = time;
+                _camera cameraEffect ["Internal", "Back", "oci_droppod_leader"];
             };
             sleep 0.25;
         };

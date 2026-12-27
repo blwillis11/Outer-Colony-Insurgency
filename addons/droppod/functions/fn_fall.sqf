@@ -15,19 +15,20 @@ private _effects = [];
 // The flames are a part of the pod's model, so they keep up with it
 if (isServer) then {_pod animateSource ["jets_hide", 0, true]};
 if (hasInterface) then {
-    // Smoke from the four fins on the way down
+    // Smoke behind the rockets on the way down. One puff about every two meters, big enough to make one trail.
     {
         private _smoke = "#particlesource" createVehicleLocal [0, 0, 0];
         _smoke setParticleParams [
-            ["\A3\data_f\ParticleEffects\Universal\Universal", 16, 7, 48, 1], "", "Billboard", 1, 4, [0, 0, 0],
-            [0, 0, 4], 0, 1.28, 1, 0.02, [0.9, 3, 6], [[0.35, 0.35, 0.35, 0.35], [0.5, 0.5, 0.5, 0.18], [0.6, 0.6, 0.6, 0]],
+            ["\A3\data_f\ParticleEffects\Universal\Universal", 16, 7, 48, 1], "", "Billboard", 1, 3.5, [0, 0, 0],
+            [0, 0, 4], 0, 1.28, 1, 0.02, [1.6, 3.6, 6],
+            [[0.35, 0.35, 0.35, 0.06], [0.42, 0.42, 0.42, 0.3], [0.5, 0.5, 0.5, 0.16], [0.6, 0.6, 0.6, 0]],
             [1], 0.1, 0.2, "", "", ""
         ];
-        _smoke setParticleRandom [1, [0.1, 0.1, 0.1], [0.6, 0.6, 1], 1, 0.3, [0, 0, 0, 0.05], 0, 0];
-        _smoke setDropInterval 0.03;
-        _smoke attachTo [_pod, _pod selectionPosition [_x, "Memory"]];
+        _smoke setParticleRandom [0.8, [0.3, 0.3, 1.4], [0.6, 0.6, 1], 1, 0.4, [0, 0, 0, 0.04], 0, 0];
+        _smoke setDropInterval 0.013;
+        _smoke attachTo [_pod, _x];
         _effects pushBack _smoke;
-    } forEach ["booster_1", "booster_2", "booster_3", "booster_4"];
+    } forEach [[-0.5, -0.63, 5], [0.5, -0.63, 5]];
     _effects pushBack (_pod say3D ["OCI_DropPod_fall", 900]);
 };
 

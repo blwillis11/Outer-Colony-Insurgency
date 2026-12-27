@@ -27,6 +27,8 @@ OCI_DropPod_rackShort = [
 OCI_DropPod_racked = [];                // [pod, stored weapons, [[holder, slot, butt of the weapon in the holder], ...]]
 OCI_DropPod_rackSizes = createHashMap;  // weapon class: [length, butt of the weapon in the holder]
 
+OCI_DropPod_rackPaused = 0;
+
 OCI_DropPod_fnc_rackPlace = {
     params ["_pod", "_holders"];
     {
@@ -71,7 +73,38 @@ OCI_DropPod_fnc_rackSize = {
     _size
 };
 
+// The shown weapons would turn up as lying on the ground in a player's inventory, to take a second time.
+// So they go away while it is open, and whoever opened one of them gets the pod's own storage.
+["unit", {
+    params ["_player", "_before"];
+    if (!isNull _before) then {
+        _before removeEventHandler ["InventoryOpened", _before getVariable ["OCI_DropPod_rackHandler", -1]];
+    };
+    _player setVariable ["OCI_DropPod_rackHandler", _player addEventHandler ["InventoryOpened", {
+        params ["_unit", "_container", ["_second", objNull]];
+        OCI_DropPod_rackPaused = diag_tickTime + 1;
+        private _opened = objNull;
+        {
+            _x params ["_pod", "", "_holders"];
+            {
+                private _holder = _x select 0;
+                if (_holder in [_container, _second]) then {_opened = _pod};
+                deleteVehicle _holder;
+            } forEach _holders;
+        } forEach OCI_DropPod_racked;
+        OCI_DropPod_racked = [];
+        if (isNull _opened) exitWith {false};
+        [{
+            params ["_unit", "_pod"];
+            _unit action ["Gear", _pod];
+        }, [_unit, _opened]] call CBA_fnc_execNextFrame;
+        true    // don't open this one
+    }]];
+}, true] call CBA_fnc_addPlayerEventHandler;
+
 [{
+    if (diag_tickTime < OCI_DropPod_rackPaused || {!isNull findDisplay 602}) exitWith {};
+
     private _eye = positionCameraToWorld [0, 0, 0];
     private _near = (_eye nearEntities ["OCI_DropPod", SHOWN_WITHIN]) select {!isObjectHidden _x};
 
