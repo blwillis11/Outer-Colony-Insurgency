@@ -17,9 +17,9 @@ private _flames = [];
 private _fnc_flame = {
     params ["_flame", "_pod"];
     _flame setParticleParams [
-        "\A3\data_f\kouleSvetlo", "", "Billboard", 1, 0.16, [0, 0, 0],
-        velocity _pod vectorAdd [0, 0, 20], 0, 1.275, 1, 0, [0.5, 0.6, 0.4, 0.1],
-        [[1, 0.8, 0.5, 1], [1, 0.5, 0.15, 0.8], [1, 0.25, 0.05, 0.4], [0.6, 0.1, 0, 0]],
+        "\A3\data_f\cl_basic", "", "Billboard", 1, 0.18, [0, 0, 0],
+        velocity _pod vectorAdd [0, 0, 20], 0, 1.275, 1, 0, [0.4, 0.5, 0.35, 0.1],
+        [[1, 0.6, 0.22, 1], [1, 0.36, 0.07, 1], [0.9, 0.16, 0.02, 0.6], [0.5, 0.06, 0, 0]],
         [1], 0, 0, "", "", ""
     ];
 };
@@ -41,7 +41,7 @@ if (hasInterface) then {
         [_flame, _pod] call _fnc_flame;
         _flame setParticleRandom [0.03, [0.04, 0.04, 0.04], [0.5, 0.5, 2], 0, 0.08, [0, 0, 0, 0], 0, 0];
         _flame setDropInterval 0.005;
-        _flame attachTo [_pod, _pod selectionPosition [_x, "Memory"]];
+        _flame attachTo [_pod, (_pod selectionPosition [_x, "Memory"]) vectorAdd [0, 0, -0.2]];    // starts inside the fin
         _flames pushBack _flame;
     } forEach ["booster_1", "booster_2", "booster_3", "booster_4"];
     _effects pushBack (_pod say3D ["OCI_DropPod_fall", 900]);
