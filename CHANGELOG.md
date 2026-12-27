@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Drop pod: weapons and magazines can be stored in it, from the seat or after landing. Up to four stored weapons show on its racks, with their attachments: two beside the seat and two in the side pockets
 - Drop pod: control sticks on both armrests, thick grab handles, a red gauge, rocket nozzles under the fins, and round hinges that the side doors swing open on
 - Drop pod: name, number and pay grade under each face on the screens
-- Drop Pod Console module: makes any object, such as a terminal, the console of drop pods linked by their variable names. Its drop menu shows who is in which pod and lets the players pick the landing spot on a map, the ship (Frigate, Corvette or none), height, spread, countdown and entry fire. The countdown can be stopped, and fresh pods with the same names and stored weapons take the place of those that dropped. For Eden, Zeus and scripts
+- Drop Pod Console module: makes any object, such as a terminal, the console of drop pods linked by their variable names. Its drop menu looks like the screens inside the pods and shows who is in which pod and lets the players pick the landing spot on a map, the ship (Frigate, Corvette or none), height, spread, countdown and reentry flames. The countdown can be stopped, the screen is black for five seconds while the pods are moved up, and the drop has the sounds of OPTRE's HEV drop. Fresh pods with the same names and stored weapons take the place of those that dropped. For Eden, Zeus and scripts
 - Modules: the side can be picked in the Eden and Zeus modules, and a second squad for the Pelican Air Assault
 
 ### Changed

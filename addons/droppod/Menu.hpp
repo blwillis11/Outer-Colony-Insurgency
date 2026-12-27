@@ -1,4 +1,4 @@
-// The drop menu, in the look of the 73rd's Trait Selector. fn_menu.sqf fills it.
+// The drop menu, in the look of the green screens in the drop pods of Halo 3: ODST. fn_menu.sqf fills it.
 #include "MenuBrand.hpp"
 
 #define Q(TEXT) #TEXT
@@ -17,15 +17,15 @@
 
 // fn_menu.sqf uses the same colors for what is picked
 #define COLOR_CLEAR {0,0,0,0}
-#define COLOR_PANEL {0.024,0.039,0.063,0.97}
-#define COLOR_CARD {0.047,0.071,0.102,1}
-#define COLOR_LINE {0.165,0.188,0.22,1}
-#define COLOR_TEXT {0.91,0.925,0.945,1}
-#define COLOR_MUTED {0.561,0.608,0.678,1}
-#define COLOR_GOLD {0.831,0.686,0.216,1}
-#define COLOR_CYAN {0.455,0.827,0.894,1}
+#define COLOR_CARD {0.02,0.17,0.155,0.9}
+#define COLOR_LINE {0.13,0.42,0.375,1}
+#define COLOR_TEXT {0.8,0.98,0.92,1}
+#define COLOR_MUTED {0.4,0.7,0.63,1}
+#define COLOR_AMBER {1,0.62,0.2,1}
+#define COLOR_LABEL {0.33,0.86,0.73,1}
 
 class RscText;
+class RscPicture;
 class RscPictureKeepAspect;
 class RscButton;
 class RscListBox;
@@ -48,7 +48,7 @@ class OCI_DropPod_MenuLabel: OCI_DropPod_MenuText
 	font = "EtelkaMonospacePro";
 	sizeEx = GH(0.7);
 	h = GH(0.9);
-	colorText[] = COLOR_CYAN;
+	colorText[] = COLOR_LABEL;
 };
 class OCI_DropPod_MenuFill: OCI_DropPod_MenuText
 {
@@ -60,7 +60,7 @@ class OCI_DropPod_MenuButton: RscButton
 	style = 2;
 	shadow = 0;
 	text = "";
-	font = "PuristaSemibold";
+	font = "RobotoCondensedBold";
 	sizeEx = GH(0.85);
 	borderSize = 0;
 	offsetX = 0;
@@ -70,7 +70,7 @@ class OCI_DropPod_MenuButton: RscButton
 	colorText[] = COLOR_TEXT;
 	colorDisabled[] = COLOR_MUTED;
 	colorBackground[] = COLOR_CLEAR;
-	colorBackgroundActive[] = {0.831,0.686,0.216,0.12};
+	colorBackgroundActive[] = {1,0.62,0.2,0.12};
 	colorBackgroundDisabled[] = COLOR_CLEAR;
 	colorFocused[] = COLOR_CLEAR;
 	colorFocused2[] = COLOR_CLEAR;
@@ -107,7 +107,7 @@ class OCI_DropPod_MenuChoice: RscControlsGroupNoScrollbars
 		{
 			idc = 12;
 			style = 2;
-			font = "PuristaSemibold";
+			font = "RobotoCondensedBold";
 			sizeEx = GH(0.8);
 			x = 0;
 			y = 0;
@@ -128,8 +128,8 @@ class OCI_DropPod_MenuChoice: RscControlsGroupNoScrollbars
 class OCI_DropPod_MenuSlider: RscXSliderH
 {
 	idc = -1;
-	color[] = {0.831,0.686,0.216,0.7};
-	colorActive[] = COLOR_GOLD;
+	color[] = {1,0.62,0.2,0.7};
+	colorActive[] = COLOR_AMBER;
 	h = GH(0.9);
 };
 
@@ -148,31 +148,17 @@ class OCI_DropPod_Menu
 			y = "safezoneY";
 			w = "safezoneW";
 			h = "safezoneH";
-			colorBackground[] = {0,0,0,0.45};
+			colorBackground[] = {0,0,0,0.6};
 		};
-		class PanelBorder: OCI_DropPod_MenuFill
+		// Steel frame and screen, 1.2 units larger than the panel on every side
+		class Screen: RscPicture
 		{
-			x = GX(0);
-			y = GY(0);
-			w = GW(PANEL_W);
-			h = GH(PANEL_H);
-			colorBackground[] = COLOR_LINE;
-		};
-		class Panel: OCI_DropPod_MenuFill
-		{
-			x = QUOTED(safezoneX + safezoneW / 2 - PANEL_W / 2 * UW + pixelW);
-			y = QUOTED(safezoneY + safezoneH / 2 - PANEL_H / 2 * UH + pixelH);
-			w = QUOTED(PANEL_W * UW - 2 * pixelW);
-			h = QUOTED(PANEL_H * UH - 2 * pixelH);
-			colorBackground[] = COLOR_PANEL;
-		};
-		class GoldLine: OCI_DropPod_MenuFill
-		{
-			x = GX(0);
-			y = GY(0);
-			w = GW(PANEL_W);
-			h = GH(0.1);
-			colorBackground[] = COLOR_GOLD;
+			idc = -1;
+			text = "\z\OCI\addons\droppod\data\menu_screen_ca.paa";
+			x = GX(-1.2);
+			y = GY(-1.2);
+			w = GW(PANEL_W + 2.4);
+			h = GH(PANEL_H + 2.4);
 		};
 		class Emblem: RscPictureKeepAspect
 		{
@@ -193,7 +179,7 @@ class OCI_DropPod_Menu
 		class Title: OCI_DropPod_MenuText
 		{
 			text = MENU_TITLE;
-			font = "PuristaSemibold";
+			font = "RobotoCondensedBold";
 			sizeEx = GH(2);
 			x = GX(4.8);
 			y = GY(1.8);
@@ -254,7 +240,7 @@ class OCI_DropPod_Menu
 		};
 		class FireTitle: PodsTitle
 		{
-			text = "ENTRY FIRE";
+			text = "REENTRY FLAMES";
 			y = GY(26.4);
 		};
 		class FooterLine: HeaderLine
@@ -272,7 +258,33 @@ class OCI_DropPod_Menu
 			y = GY(6.6);
 			w = GW(26);
 			h = GH(21.7);
-			maxSatelliteAlpha = 0.6;
+			// Dark like the city map in ODST: land and water in blue-green, roads in amber
+			maxSatelliteAlpha = 0;
+			colorBackground[] = {0.03,0.17,0.17,1};
+			colorOutside[] = {0.01,0.06,0.06,1};
+			colorSea[] = {0.01,0.07,0.1,1};
+			colorForest[] = {0.05,0.3,0.24,0.5};
+			colorForestBorder[] = {0,0,0,0};
+			colorRocks[] = {0.12,0.3,0.3,0.4};
+			colorRocksBorder[] = {0,0,0,0};
+			colorLevels[] = {0.4,0.7,0.63,0.8};
+			colorCountlines[] = {0.13,0.42,0.375,0.45};
+			colorMainCountlines[] = {0.18,0.55,0.48,0.7};
+			colorCountlinesWater[] = {0.08,0.3,0.36,0.3};
+			colorMainCountlinesWater[] = {0.08,0.3,0.36,0.5};
+			colorPowerLines[] = {0.2,0.5,0.45,0.6};
+			colorRailWay[] = {0.7,0.35,0.15,1};
+			colorTracks[] = {0.45,0.28,0.08,0.4};
+			colorTracksFill[] = {0.45,0.28,0.08,0.8};
+			colorRoads[] = {0.5,0.3,0.08,0.6};
+			colorRoadsFill[] = {0.55,0.34,0.1,1};
+			colorMainRoads[] = {0.6,0.35,0.1,0.8};
+			colorMainRoadsFill[] = {0.75,0.45,0.14,1};
+			colorGrid[] = {0.33,0.86,0.73,0.45};
+			colorGridMap[] = {0.33,0.86,0.73,0.18};
+			colorNames[] = {0.8,0.98,0.92,0.9};
+			colorText[] = {0.8,0.98,0.92,1};
+			colorInactive[] = {0,0,0,0.3};
 			onMouseButtonClick = "['map', ctrlParent (_this select 0), _this] call OCI_DropPod_fnc_menu";
 			onDraw = "['draw', ctrlParent (_this select 0), _this select 0] call OCI_DropPod_fnc_menu";
 		};
@@ -280,7 +292,7 @@ class OCI_DropPod_Menu
 		{
 			idc = 1201;
 			style = 1;
-			colorText[] = COLOR_GOLD;
+			colorText[] = COLOR_AMBER;
 			x = GX(13);
 			y = GY(5.1);
 			w = GW(14);
@@ -405,7 +417,7 @@ class OCI_DropPod_Menu
 		class Status: OCI_DropPod_MenuText
 		{
 			idc = 1205;
-			font = "PuristaSemibold";
+			font = "RobotoCondensedBold";
 			sizeEx = GH(1.05);
 			x = GX(1);
 			y = GY(30);
@@ -420,7 +432,7 @@ class OCI_DropPod_Menu
 			colorFocused[] = COLOR_CARD;
 			colorFocused2[] = COLOR_CARD;
 			colorBackgroundActive[] = COLOR_LINE;
-			x = GX(46);
+			x = GX(45.4);
 			y = GY(1.5);
 			w = GW(5);
 			h = GH(1.8);
@@ -429,13 +441,13 @@ class OCI_DropPod_Menu
 		{
 			idc = 2200;
 			text = "LAUNCH";
-			font = "PuristaBold";
+			font = "RobotoCondensedBold";
 			sizeEx = GH(1.15);
-			colorText[] = {0.024,0.039,0.063,1};
-			colorBackground[] = COLOR_GOLD;
-			colorFocused[] = COLOR_GOLD;
-			colorFocused2[] = COLOR_GOLD;
-			colorBackgroundActive[] = {0.93,0.79,0.32,1};
+			colorText[] = {0.05,0.04,0.02,1};
+			colorBackground[] = COLOR_AMBER;
+			colorFocused[] = COLOR_AMBER;
+			colorFocused2[] = COLOR_AMBER;
+			colorBackgroundActive[] = {1,0.75,0.4,1};
 			colorBackgroundDisabled[] = COLOR_LINE;
 			onButtonClick = "['launch', ctrlParent (_this select 0)] call OCI_DropPod_fnc_menu";
 			x = GX(39.87);

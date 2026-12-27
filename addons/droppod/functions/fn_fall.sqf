@@ -13,7 +13,7 @@ if (isNull _pod) exitWith {};
 #define SMOKE_START 4.6     // above the pod's foot, inside the flames
 #define PUFFS 0.35          // meters from one puff of smoke to the next
 #define PUFFS_AFAR 0.7
-#define BURNS 3             // flames of the entry fire in each picture
+#define BURNS 3             // reentry flames in each picture
 
 private _effects = [];
 private _smokeFrom = [];    // where the last puff was, empty without a screen
@@ -26,7 +26,7 @@ if (hasInterface) then {
 
 [{
     params ["_state", "_handle"];
-    _state params ["_pod", "_ground", "_effects", "_phase", "_timeOut", "_checked", "_last", "_smokeFrom", "_flamesNow", "_fire", "_glow", "_shakeAt", "_started"];
+    _state params ["_pod", "_ground", "_effects", "_phase", "_timeOut", "_checked", "_last", "_smokeFrom", "_flamesNow", "_fire", "_glow", "_shakeAt", "_started", "_heard", "_loopAt"];
 
     private _over = !alive _pod || {!(_pod getVariable ["OCI_DropPod_falling", false])};
     if (_over || {time > _timeOut}) exitWith {
@@ -87,7 +87,28 @@ if (hasInterface) then {
         _state set [7, _smokeFrom];
     };
 
-    // Entry fire: flames that start under the pod with its own speed and stream up around it. Anything attached would trail behind.
+    // Inside: the sounds of OPTRE's HEV drop instead of the one from outside
+    if (hasInterface && {player in _pod}) then {
+        private _fnc_once = {
+            params ["_sound"];
+            if (_sound in _heard) exitWith {};
+            _heard pushBack _sound;
+            _effects pushBack (playSound _sound);
+        };
+        if (_heard isEqualTo []) then {
+            {deleteVehicle _x} forEach (_effects select {typeOf _x != "#lightpoint"});
+        };
+        ["OPTRE_Sounds_WindLoopNewLong"] call _fnc_once;
+        if (_fire isNotEqualTo [] && {_height < _fire select 0}) then {["OPTRE_Sounds_ReEntryBuildUp"] call _fnc_once};
+        if (_phase > 0) then {["OPTRE_Sounds_HEV_Chute"] call _fnc_once};
+        if (_height < 250) then {["OPTRE_Sounds_HEV_GroundAlarm"] call _fnc_once};
+        if (time > _loopAt && {_height > 40}) then {
+            playSound "OPTRE_sounds_HEV_interiorDropLoop";
+            _state set [14, time + 0.75];
+        };
+    };
+
+    // Reentry: flames that start under the pod with its own speed and stream up around it. Anything attached would trail behind.
     if (hasInterface && {_phase == 0} && {_fire isNotEqualTo []}) then {
         private _burns = _height < (_fire select 0) && {_height > (_fire select 1)};
         if (_burns) then {
@@ -203,4 +224,4 @@ if (hasInterface) then {
             }, [_pod], 0.05] call CBA_fnc_waitAndExecute;
         };
     };
-}, 0, [_pod, _ground, _effects, 0, time + 120, time + 1, 1e6, _smokeFrom, "none", _pod getVariable ["OCI_DropPod_fire", []], objNull, 0, time]] call CBA_fnc_addPerFrameHandler;
+}, 0, [_pod, _ground, _effects, 0, time + 120, time + 1, 1e6, _smokeFrom, "none", _pod getVariable ["OCI_DropPod_fire", []], objNull, 0, time, [], 0]] call CBA_fnc_addPerFrameHandler;

@@ -25,22 +25,4 @@ class CfgSounds
 		sound[] = {"\z\OCI\addons\droppod\sounds\door.ogg", 4, 1, 400};
 		titles[] = {};
 	};
-	class OCI_DropPod_tick
-	{
-		name = "";
-		sound[] = {"\z\OCI\addons\droppod\sounds\tick.ogg", 1, 1};
-		titles[] = {};
-	};
-	class OCI_DropPod_tickLast
-	{
-		name = "";
-		sound[] = {"\z\OCI\addons\droppod\sounds\tick_last.ogg", 1.2, 1};
-		titles[] = {};
-	};
-	class OCI_DropPod_release
-	{
-		name = "";
-		sound[] = {"\z\OCI\addons\droppod\sounds\release.ogg", 2, 1};
-		titles[] = {};
-	};
 };

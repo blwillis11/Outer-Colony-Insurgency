@@ -5,7 +5,7 @@
     ["load", display]          fills it
     ["update", display]        shows what changed: who sits in which pod, the countdown
     ["pod", display, row]      takes a pod along or leaves it out
-    ["choose", display, idc]   picks a ship, a countdown or entry fire
+    ["choose", display, idc]   picks a ship, a countdown or the reentry flames
     ["slider", display]        height and spread
     ["map", display, click]    picks the landing spot
     ["draw", display, map]     draws the spot on the map
@@ -13,13 +13,13 @@
 */
 params ["_mode", ["_display", displayNull], ["_argument", 0]];
 
-#define GOLD [0.831,0.686,0.216,1]
-#define LINE [0.165,0.188,0.22,1]
-#define CARD [0.047,0.071,0.102,1]
-#define PICKED [0.137,0.141,0.114,1]
-#define TEXT [0.91,0.925,0.945,1]
-#define MUTED [0.561,0.608,0.678,1]
-#define RED [0.9,0.35,0.28,1]
+#define AMBER [1,0.62,0.2,1]
+#define LINE [0.13,0.42,0.375,1]
+#define CARD [0.02,0.17,0.155,0.9]
+#define PICKED [0.3,0.17,0.04,1]
+#define TEXT [0.8,0.98,0.92,1]
+#define MUTED [0.4,0.7,0.63,1]
+#define RED [1,0.36,0.26,1]
 #define COUNTDOWNS [0, 10, 30, 60]
 
 // The console the menu is open for, and what is picked in it
@@ -42,9 +42,9 @@ private _fnc_allowed = {
 private _fnc_mark = {
     params ["_idc", "_active", ["_text", nil]];
     private _choice = _display displayCtrl _idc;
-    (_choice controlsGroupCtrl 10) ctrlSetBackgroundColor ([LINE, GOLD] select _active);
+    (_choice controlsGroupCtrl 10) ctrlSetBackgroundColor ([LINE, AMBER] select _active);
     (_choice controlsGroupCtrl 11) ctrlSetBackgroundColor ([CARD, PICKED] select _active);
-    (_choice controlsGroupCtrl 12) ctrlSetTextColor ([MUTED, GOLD] select _active);
+    (_choice controlsGroupCtrl 12) ctrlSetTextColor ([MUTED, AMBER] select _active);
     if (!isNil "_text") then {(_choice controlsGroupCtrl 12) ctrlSetText _text};
 };
 
@@ -55,7 +55,7 @@ switch _mode do {
         if (_argument isEqualType "" && {_argument != ""}) then {_console setVehicleVarName _argument};
         if (!hasInterface) exitWith {};
         _console addAction [
-            "<t color='#D4AF37'>Drop pod control</t>",
+            "<t color='#FF9E33'>Drop pod control</t>",
             {["open", _this select 0] call OCI_DropPod_fnc_menu},
             nil, 6, true, true, "",
             "['allowed', _target, _this] call OCI_DropPod_fnc_menu",
@@ -143,7 +143,7 @@ switch _mode do {
             if (_name == "") then {_name = format ["Pod %1", _forEachIndex + 1]};
             _list lbSetText [_forEachIndex, format ["%1  %2", ["   ", "> "] select _goes, toUpper (_name splitString "_" joinString " ")]];
             _list lbSetTextRight [_forEachIndex, if (!_here) then {"Gone"} else {if (isNull _soldier) then {"Empty"} else {name _soldier}}];
-            private _color = [MUTED, GOLD] select _goes;
+            private _color = [MUTED, AMBER] select _goes;
             _list lbSetColor [_forEachIndex, _color];
             _list lbSetSelectColor [_forEachIndex, _color];
             _list lbSetColorRight [_forEachIndex, [MUTED, TEXT] select _goes];
@@ -185,7 +185,7 @@ switch _mode do {
             private _left = ceil ((_countdown select 0) - CBA_missionTime);
             _launch ctrlSetText "ABORT";
             _launch ctrlEnable (_left > 0);
-            [if (_left > 0) then {format ["LAUNCH IN %1", _left]} else {"PODS AWAY"}, GOLD] call _say;
+            [if (_left > 0) then {format ["LAUNCH IN %1", _left]} else {"PODS AWAY"}, AMBER] call _say;
         };
         _launch ctrlSetText "LAUNCH";
         private _problem = if (_going isEqualTo []) then {
@@ -246,22 +246,22 @@ switch _mode do {
         {
             _x params ["_middle", "_a", "_b", "_angle", "_isRectangle"];
             if (_isRectangle) then {
-                _map drawRectangle [_middle, _a, _b, _angle, [0.2, 0.5, 0.6, 1], ""];
+                _map drawRectangle [_middle, _a, _b, _angle, [0.33, 0.86, 0.73, 1], ""];
             } else {
-                _map drawEllipse [_middle, _a, _b, _angle, [0.2, 0.5, 0.6, 1], ""];
+                _map drawEllipse [_middle, _a, _b, _angle, [0.33, 0.86, 0.73, 1], ""];
             };
         } forEach ((call _fnc_settings) getOrDefault ["areas", []]);
-        _map drawIcon ["\a3\ui_f\data\map\markers\military\box_ca.paa", [0.2, 0.5, 0.6, 1], getPosWorld _console, 18, 18, 0, "Console", 0, 0.05, "RobotoCondensed", "right"];
+        _map drawIcon ["\a3\ui_f\data\map\markers\military\box_ca.paa", [0.33, 0.86, 0.73, 1], getPosWorld _console, 18, 18, 0, "Console", 0, 0.05, "RobotoCondensed", "right"];
 
         private _spot = _picked getOrDefault ["spot", []];
         if (_spot isEqualTo []) exitWith {};
         private _good = ([_spot] call _fnc_allowed) == "";
-        private _color = [[0.8, 0.1, 0.05, 1], [0.6, 0.42, 0, 1]] select _good;
+        private _color = [RED, AMBER] select _good;
         if (count (_picked getOrDefault ["going", []]) > 1) then {
             private _radius = (_picked get "spread") * 1.2;
             _map drawEllipse [_spot, _radius, _radius, 0, _color, ""];
         };
-        _map drawIcon ["\a3\ui_f\data\map\markers\military\end_ca.paa", _color, _spot, 28, 28, 0, "LZ", 0, 0.06, "PuristaBold", "right"];
+        _map drawIcon ["\a3\ui_f\data\map\markers\military\end_ca.paa", _color, _spot, 28, 28, 0, "LZ", 0, 0.06, "RobotoCondensedBold", "right"];
     };
 
     case "launch": {

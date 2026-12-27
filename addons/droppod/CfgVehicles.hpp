@@ -373,7 +373,7 @@ class CfgVehicles
 		{
 			description[] =
 			{
-				"Players who use the synced object, such as a terminal, get the drop menu: who is in which pod, a map for the landing spot, ship, height, spread, countdown and entry fire.",
+				"Players who use the synced object, such as a terminal, get the drop menu: who is in which pod, a map for the landing spot, ship, height, spread, countdown and reentry flames.",
 				"Enter the variable names of the drop pods below. Sync triggers to allow landing only inside them.",
 				"Zeus: drop it on an object. It gets all drop pods within 50 m."
 			};

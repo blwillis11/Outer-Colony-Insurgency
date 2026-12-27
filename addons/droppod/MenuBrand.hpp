@@ -1,4 +1,4 @@
-// Whose menu this is. Another mod swaps these three lines and nothing else; port_droppod.py does it for the 73rd.
-#define MENU_EMBLEM "\z\OCI\addons\oclf\data\OCLFLogo.paa"
-#define MENU_UNIT "OUTER COLONY INSURGENCY"
+// Whose menu this is. A unit that wants its own emblem and name swaps these lines and nothing else.
+#define MENU_EMBLEM "\z\OCI\addons\droppod\data\menu_unsc_ca.paa"
+#define MENU_UNIT "UNITED NATIONS SPACE COMMAND"
 #define MENU_TITLE "DROP POD CONTROL"
