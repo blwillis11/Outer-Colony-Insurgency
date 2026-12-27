@@ -20,3 +20,4 @@ if (_view == 0 && {!(_pod getVariable ["OCI_DropPod_leaderLive", false])}) then 
 _pod setVariable ["OCI_DropPod_view", _view];
 private _target = ["oci_droppod_leader", format ["oci_droppod_out%1", _view]] select (_view > 0);
 _pod setObjectTexture [2, format ["#(argb,1024,512,1)r2t(%1,1.78)", _target]];
+_pod setObjectTexture [6, [[leader group player, objNull] select (_view > 0)] call OCI_DropPod_fnc_nameTag];

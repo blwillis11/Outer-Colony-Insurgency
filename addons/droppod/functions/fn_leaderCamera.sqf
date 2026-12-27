@@ -10,6 +10,7 @@ if (!hasInterface) exitWith {};
 
     [_unit, _pod] spawn {
         params ["_unit", "_pod"];
+        _pod setObjectTexture [5, [_unit] call OCI_DropPod_fnc_nameTag];    // under their own face, on the left
         private _camera = "camera" camCreate getPosATL _pod;
         _camera camSetFov 0.5;
         _camera camCommit 0;
