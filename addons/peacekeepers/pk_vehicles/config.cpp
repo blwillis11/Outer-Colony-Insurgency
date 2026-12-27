@@ -13,6 +13,7 @@ class CfgPatches
             "PK_m1087_stallion_unsc",
             "PK_m1087_stallion_unsc_medical",
             "PK_OPTRE_MH_144_Falcon",
+            "PK_OPTRE_Pelican",
             "PK_Catfish_Unarmed",
             "PK_Catfish_MG"
         };
@@ -23,6 +24,7 @@ class CfgPatches
         {
             "OCI_Peacekeepers",
             "OPTRE_Vehicles_Air_Falcon",
+            "OPTRE_Vehicles_Pelican",
             "optre_catfish"
         };
     };
@@ -190,6 +192,26 @@ class cfgVehicles
             "\OPTRE_Vehicles_Air\Falcon\data\falcon_glass_ca.paa",
             "\OPTRE_Vehicles_Air\Falcon\data\falcon_glass_ca.paa",
             "\z\OCI\addons\peacekeepers\data\vehicles\falcon\Falcon_Decal_CA.paa"
+        };
+        textureList[] = {};
+    };
+
+    class OPTRE_Pelican_unarmed;
+    class PK_OPTRE_Pelican: OPTRE_Pelican_unarmed
+    {
+        displayName="[OCI] D77H-TCI Pelican";
+        faction = "OCI_Peacekeepers_Fac";
+        editorCategory = "OCI_Peacekeepers_EdCat";
+        editorSubcategory = "EdSubcat_Helicopters";
+        scope = 2;
+        scopeCurator = 2;
+        side = 2;
+        crew = "OCI_Peacekeeper_Pilot";
+        typicalCargo[] = {"OCI_Peacekeeper_Rifleman"};
+        hiddenSelectionsTextures[] =
+        {
+            "\z\OCI\addons\peacekeepers\data\vehicles\pelican\PelicanExterior_CO.paa",
+            ""
         };
         textureList[] = {};
     };

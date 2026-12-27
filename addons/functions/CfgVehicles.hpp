@@ -443,6 +443,31 @@ class CfgVehicles
                         value="10th";
                         default=1;
                     };
+                    class n4
+                    {
+                        name="Peacekeepers Pelican";
+                        value="Peacekeepers";
+                    };
+                    class n5
+                    {
+                        name="Blackhorse Pelican";
+                        value="Blackhorse";
+                    };
+                    class n6
+                    {
+                        name="OCLF Desert Pelican";
+                        value="OCLF_Desert";
+                    };
+                    class n7
+                    {
+                        name="OCLF Arctic Pelican";
+                        value="OCLF_Arctic";
+                    };
+                    class n8
+                    {
+                        name="OCLF Tropic Pelican";
+                        value="OCLF_Tropic";
+                    };
                 };
             };
             class spawnDir
@@ -543,6 +568,31 @@ class CfgVehicles
                         name="23rd Marines";
                         value="10th MEB";
                         default=1;
+                    };
+                    class n4
+                    {
+                        name="Peacekeepers";
+                        value="Peacekeepers";
+                    };
+                    class n5
+                    {
+                        name="Blackhorse";
+                        value="Blackhorse";
+                    };
+                    class n6
+                    {
+                        name="OCLF Desert";
+                        value="OCLF_Desert";
+                    };
+                    class n7
+                    {
+                        name="OCLF Arctic";
+                        value="OCLF_Arctic";
+                    };
+                    class n8
+                    {
+                        name="OCLF Tropic";
+                        value="OCLF_Tropic";
                     };
                 };
             };
