@@ -125,7 +125,7 @@ OCI_DropPod_fnc_rackSize = {
 }, 0.5] call CBA_fnc_addPerFrameHandler;
 
 // A falling pod outruns anything attached to it, so its weapons are placed anew for every picture
-addMissionEventHandler ["Draw3D", {
+addMissionEventHandler ["EachFrame", {
     {
         _x params ["_pod", "", "_holders"];
         if (_holders isNotEqualTo [] && {!isNull _pod} && {vectorMagnitude velocity _pod > 0.05 || {_pod getVariable ["OCI_DropPod_falling", false]}}) then {
