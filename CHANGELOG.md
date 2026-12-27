@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Pelican squads for the Peacekeepers and Blackhorse
 - Pelican Air Assault module: Peacekeepers and Blackhorse can be picked as the Pelican style and as the squads, and OCLF Desert, Arctic and Tropic as the squads
 - Drop pod (SOEIV): a new one-man pod modeled by Yngvar, with a cockpit full of screens, buttons and switches, doors that open or blow off, an air brake that folds out above it, and two live camera screens in the door: your own face, and the view outside or your team leader if they are in a pod too. Also placeable by itself in Eden and Zeus
+- Drop pod: weapons and magazines can be stored in it, from the seat or after landing. Up to four stored weapons show on its racks
 - Modules: the side can be picked in the Eden and Zeus modules, and a second squad for the Pelican Air Assault
 
 ### Changed

@@ -12,6 +12,7 @@ class CfgFunctions
 			class door {};		// server: open, close or blow the doors
 			class nextCamera {};	// one player: another picture on the right screen
 			class leaderCamera {postInit = 1;};	// every player: films the team leader for that screen
+			class rack {postInit = 1;};	// every player: shows the stored weapons on the racks
 			class placeFor {};	// server: a free spot of ground for one pod
 		};
 	};

@@ -17,17 +17,15 @@ if (!hasInterface) exitWith {};
 
         // Placed anew for every picture. Attached to a pod that falls this fast, it would trail meters behind.
         private _follow = addMissionEventHandler ["Draw3D", {
-            _thisArgs params ["_camera"];
-            private _filmed = _camera getVariable ["OCI_DropPod_filmed", objNull];
+            _thisArgs params ["_camera", "_pod"];
+            private _filmed = _pod getVariable ["OCI_DropPod_filmed", objNull];  // cameras can't hold variables
             if (isNull _filmed) exitWith {};
             // The same place as that pod's own face camera
             private _from = _filmed modelToWorldVisualWorld (_filmed selectionPosition ["cam_face_pos", "Memory"]);
             private _to = _filmed modelToWorldVisualWorld (_filmed selectionPosition ["cam_face_dir", "Memory"]);
-            // Aimed with a target: turning the camera itself has no effect on the picture
-            _camera camSetPos ASLToAGL _from;
-            _camera camSetTarget ASLToAGL (_from vectorAdd ((_from vectorFromTo _to) vectorMultiply 10));
-            _camera camCommit 0;
-        }, [_camera]];
+            _camera setPosWorld _from;
+            _camera setVectorDirAndUp [_from vectorFromTo _to, vectorUpVisual _filmed];
+        }, [_camera, _pod]];
 
         private _live = false;
         private _filmed = objNull;  // the leader's pod
@@ -41,7 +39,7 @@ if (!hasInterface) exitWith {};
 
             if (_live && {_leaderPod != _filmed}) then {
                 _filmed = _leaderPod;
-                _camera setVariable ["OCI_DropPod_filmed", _leaderPod];
+                _pod setVariable ["OCI_DropPod_filmed", _leaderPod];
             };
 
             // Starts on the leader, and leaves that picture when the leader dies or gets out

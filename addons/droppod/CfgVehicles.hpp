@@ -43,6 +43,15 @@ class CfgVehicles
 		cost = 100000;
 		threat[] = {0, 0, 0};
 		getInRadius = 3;
+
+		// Room for a few weapons and what goes with them. The weapons show on the racks, see fn_rack.sqf
+		maximumLoad = 800;
+		transportMaxWeapons = 4;
+		transportMaxMagazines = 40;
+		transportMaxBackpacks = 1;
+		supplyRadius = 3;
+		memoryPointSupply = "door_action";
+
 		hiddenSelections[] = {"camo1", "screen_l", "screen_r", "camo2"};	// the screens show live cameras, see RenderTargets below
 		hiddenSelectionsTextures[] =
 		{

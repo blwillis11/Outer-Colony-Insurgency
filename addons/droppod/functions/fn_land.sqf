@@ -44,6 +44,9 @@ _crater setPosASL _ground;
     [{deleteVehicle _this}, _dust, 0.5] call CBA_fnc_waitAndExecute;
 }] remoteExec ["call", 0];
 
+// Its inventory can be reached from now on
+_pod lock 0;
+
 private _soldier = _pod getVariable ["OCI_DropPod_soldier", objNull];
 if (isNull _soldier || {isPlayer _soldier}) exitWith {
     // Players blow the door themselves
