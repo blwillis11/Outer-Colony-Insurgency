@@ -10,16 +10,16 @@ if (isNull _pod) exitWith {};
 
 #define BRAKE_OPEN 420
 #define BRAKE_GONE 55
-#define FLAMES_END 5.2      // above the pod's foot
-#define PUFFS 0.8           // meters from one puff of smoke to the next
-#define PUFFS_AFAR 1.6
+#define SMOKE_START 4.6     // above the pod's foot, inside the flames
+#define PUFFS 0.35          // meters from one puff of smoke to the next
+#define PUFFS_AFAR 0.7
 
 private _effects = [];
 private _smokeFrom = [];    // where the last puff was, empty without a screen
 // The flames are a part of the pod's model, so they keep up with it
 if (isServer) then {_pod animateSource ["jets_hide", 0, true]};
 if (hasInterface) then {
-    _smokeFrom = _pod modelToWorldVisualWorld [0, -0.633, FLAMES_END];
+    _smokeFrom = _pod modelToWorldVisualWorld [0, -0.633, SMOKE_START];
     _effects pushBack (_pod say3D ["OCI_DropPod_fall", 900]);
 };
 
@@ -59,7 +59,7 @@ if (hasInterface) then {
     // Smoke from the end of the flames, puff by puff along the way since the last picture. A particle source on a pod
     // this fast leaves separate balls: it makes all the puffs of one picture in the same place.
     if (_smokeFrom isNotEqualTo []) then {
-        private _to = _pod modelToWorldVisualWorld [0, -0.633, FLAMES_END];
+        private _to = _pod modelToWorldVisualWorld [0, -0.633, SMOKE_START];
         private _path = _to vectorDiff _smokeFrom;
         private _length = vectorMagnitude _path;
         private _step = [PUFFS, PUFFS_AFAR] select (_pod distance positionCameraToWorld [0, 0, 0] > 500);
@@ -70,14 +70,17 @@ if (hasInterface) then {
         private _along = _path vectorMultiply (_step / _length);
         for "_i" from 1 to _count do {
             _smokeFrom = _smokeFrom vectorAdd _along;
-            private _side = [-0.5, 0.5] select (_i % 2);
-            private _grey = 0.6 + random 0.08;
+            private _grey = random 0.08;
             drop [
-                ["\A3\data_f\ParticleEffects\Universal\Universal", 16, 7, 48, 1], "", "Billboard", 1, 3 + random 1,
-                ASLToAGL (_smokeFrom vectorAdd (_pod vectorModelToWorldVisual [_side, random 0.4 - 0.2, 0])),
-                [random 1 - 0.5, random 1 - 0.5, 2 + random 1], random 1, 1.28, 1, 0.02, [2.4, 4, 5.5, 7],
-                [[_grey, _grey, _grey, 0.3 * _thick], [_grey, _grey, _grey, 0.4 * _thick], [_grey, _grey, _grey, 0.2 * _thick], [_grey, _grey, _grey, 0]],
-                [1], 0.1, 0.2, "", "", ""
+                // The soft wisps of the game's own missile trails
+                ["\A3\data_f\ParticleEffects\Universal\Universal", 16, 12, 8, 0], "", "Billboard", 1, 3 + random 2,
+                ASLToAGL (_smokeFrom vectorAdd (_pod vectorModelToWorldVisual [random 1 - 0.5, random 0.4 - 0.2, 0])),
+                [random 1 - 0.5, random 1 - 0.5, 2 + random 1], random 1, 1.28, 1, 0.02, [2.4, 4, 6, 8.5],
+                ([[0.7, 0.32], [0.75, 0.22], [0.8, 0.1], [0.85, 0]] apply {
+                    private _shade = (_x select 0) + _grey;
+                    [_shade, _shade, _shade, (_x select 1) * _thick]
+                }),
+                [1], 0.1, 0.2, "", "", "", random 360
             ];
         };
         _state set [7, _smokeFrom];
