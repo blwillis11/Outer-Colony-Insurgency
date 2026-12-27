@@ -7,7 +7,8 @@ if (!hasInterface) exitWith {};
 
 #define SHOWN_WITHIN 60
 #define LONGEST 1.3
-#define LONGEST_SHORT 0.5
+#define LONGEST_SHORT 0.6
+#define UNDER_BARREL 0.17
 
 // Where the butt of the weapon stands, where the muzzle points and where the sights face. Right, forward, up from the pod's foot.
 OCI_DropPod_rackLong = [
@@ -68,6 +69,8 @@ OCI_DropPod_fnc_rackPlace = {
                     {_model hideSelection [_x, true]} forEach ["zasleh", "zasleh2", getText (_config >> "selectionFireAnim")];
                     (0 boundingBoxReal _model) params ["_low", "_high"];
                     private _length = (_high select 0) - (_low select 0);
+                    // The box is right along the weapon, but often meters too wide and high. The barrel tells where those are.
+                    private _barrel = _model selectionPosition ["usti hlavne", "Memory"];
                     private _slot = [];
                     if (_short isNotEqualTo [] && {getNumber (_config >> "type") == 2 || {_length < LONGEST_SHORT}}) then {
                         _slot = _short deleteAt 0;
@@ -79,7 +82,7 @@ OCI_DropPod_fnc_rackPlace = {
                     if (_slot isEqualTo []) then {
                         deleteVehicle _model;
                     } else {
-                        _models pushBack [_model, _slot, [_high select 0, ((_low select 1) + (_high select 1)) / 2, _low select 2]];
+                        _models pushBack [_model, _slot, [_high select 0, _barrel select 1, (_barrel select 2) - UNDER_BARREL]];
                     };
                 };
             };

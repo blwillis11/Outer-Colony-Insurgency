@@ -13,6 +13,16 @@ if (isNull _pod) exitWith {};
 
 private _effects = [];
 private _flames = [];
+// The flame has to fall along with the pod, or it breaks up into single puffs left behind in the sky
+private _fnc_flame = {
+    params ["_flame", "_pod"];
+    _flame setParticleParams [
+        ["\A3\data_f\ParticleEffects\Universal\Universal", 16, 10, 32, 1], "", "Billboard", 1, 0.3, [0, 0, 0],
+        velocity _pod vectorAdd [0, 0, 14], 0, 1.275, 1, 0, [0.7, 0.55, 0.15],
+        [[1, 0.65, 0.3, -1], [1, 0.4, 0.12, -0.8], [0.7, 0.2, 0.05, 0]],
+        [1.5], 0, 0, "", "", ""
+    ];
+};
 if (hasInterface) then {
     // Rocket flame and smoke from the four fins on the way down
     {
@@ -28,13 +38,9 @@ if (hasInterface) then {
         _effects pushBack _smoke;
 
         private _flame = "#particlesource" createVehicleLocal [0, 0, 0];
-        _flame setParticleParams [
-            ["\A3\data_f\ParticleEffects\Universal\Universal", 16, 10, 32, 1], "", "Billboard", 1, 0.25, [0, 0, 0],
-            [0, 0, 6], 0, 1.2, 1, 0, [0.9, 0.5, 0.1], [[1, 0.8, 0.5, -2], [1, 0.55, 0.25, -1.5], [0.8, 0.3, 0.1, 0]],
-            [1.5], 0, 0, "", "", ""
-        ];
-        _flame setParticleRandom [0.05, [0.05, 0.05, 0.05], [0.4, 0.4, 0.5], 3, 0.1, [0, 0, 0, 0], 0, 0];
-        _flame setDropInterval 0.015;
+        [_flame, _pod] call _fnc_flame;
+        _flame setParticleRandom [0.04, [0.05, 0.05, 0.05], [0.4, 0.4, 1], 3, 0.1, [0, 0, 0, 0], 0, 0];
+        _flame setDropInterval 0.012;
         _flame attachTo [_pod, _pod selectionPosition [_x, "Memory"]];
         _flames pushBack _flame;
     } forEach ["booster_1", "booster_2", "booster_3", "booster_4"];
@@ -43,7 +49,7 @@ if (hasInterface) then {
 
 [{
     params ["_state", "_handle"];
-    _state params ["_pod", "_ground", "_effects", "_phase", "_timeOut", "_checked", "_last", "_flames"];
+    _state params ["_pod", "_ground", "_effects", "_phase", "_timeOut", "_checked", "_last", "_flames", "_fnc_flame"];
 
     private _over = !alive _pod || {!(_pod getVariable ["OCI_DropPod_falling", false])};
     if (_over || {time > _timeOut}) exitWith {
@@ -92,6 +98,10 @@ if (hasInterface) then {
         };
     };
 
+    if (_phase == 0) then {
+        {[_x, _pod] call _fnc_flame} forEach _flames;
+    };
+
     if (_phase == 0 && {_height < BRAKE_OPEN}) then {
         _state set [3, 1];
         // The rockets stop here, or their flames cut through the open brake
@@ -109,20 +119,24 @@ if (hasInterface) then {
     if (_phase == 1 && {_height < BRAKE_GONE}) then {
         _state set [3, 2];
         if (isServer) then {
-            // Torn off and thrown up and to the side: a loose one takes the place of the one on the pod
+            // Torn off and thrown up and to the side: a loose one takes the place of the one on the pod.
+            // That one needs a moment to vanish, otherwise both show at once.
             _pod animateSource ["brake_hide", 1, true];
-            private _brake = createVehicle ["OCI_DropPod_Brake", [0, 0, 500], [], 0, "CAN_COLLIDE"];
-            _brake disableCollisionWith _pod;
-            _brake animateSource ["brake_deploy", 1, true];
-            _brake setVectorDirAndUp [vectorDir _pod, vectorUp _pod];
-            _brake setPosWorld (_pod modelToWorldVisualWorld [0, -0.633, 4.17]);
-            _brake setVelocity [random 8 - 4, random 8 - 4, 14];
-            _brake addTorque [random 200 - 100, random 200 - 100, 0];
-            [_brake] spawn {
-                params ["_brake"];
-                sleep 8;
-                deleteVehicle _brake;
-            };
+            [{
+                params ["_pod"];
+                private _brake = createVehicle ["OCI_DropPod_Brake", [0, 0, 500], [], 0, "CAN_COLLIDE"];
+                _brake disableCollisionWith _pod;
+                _brake animateSource ["brake_deploy", 1, true];
+                _brake setVectorDirAndUp [vectorDir _pod, vectorUp _pod];
+                _brake setPosWorld (_pod modelToWorldVisualWorld [0, -0.633, 4.17]);
+                _brake setVelocity [random 8 - 4, random 8 - 4, 14];
+                _brake addTorque [random 200 - 100, random 200 - 100, 0];
+                [_brake] spawn {
+                    params ["_brake"];
+                    sleep 8;
+                    deleteVehicle _brake;
+                };
+            }, [_pod], 0.05] call CBA_fnc_waitAndExecute;
         };
     };
-}, 0, [_pod, _ground, _effects, 0, time + 120, time + 1, 1e6, _flames]] call CBA_fnc_addPerFrameHandler;
+}, 0, [_pod, _ground, _effects, 0, time + 120, time + 1, 1e6, _flames, _fnc_flame]] call CBA_fnc_addPerFrameHandler;

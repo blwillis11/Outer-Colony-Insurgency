@@ -23,7 +23,8 @@ if (!hasInterface) exitWith {};
             // The same place as that pod's own face camera
             private _from = _filmed modelToWorldVisualWorld (_filmed selectionPosition ["cam_face_pos", "Memory"]);
             private _to = _filmed modelToWorldVisualWorld (_filmed selectionPosition ["cam_face_dir", "Memory"]);
-            _camera setPosWorld _from;
+            // The picture is taken one frame from now, and by then a falling pod is meters further down
+            _camera setPosWorld (_from vectorAdd (velocity _filmed vectorMultiply diag_deltaTime));
             _camera setVectorDirAndUp [_from vectorFromTo _to, vectorUpVisual _filmed];
         }, [_camera, _pod]];
 
