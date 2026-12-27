@@ -32,7 +32,8 @@ if !(isNil "_vest") then
 {
 	_vestList = getArray (configFile >> "CfgVehicles" >> _unitType >> "vestList");
 	_vestToUse = _vestList call BIS_fnc_selectRandomWeighted;
-	_loadout#4 set [0, _vestToUse];
+	// "None" is allowed, and the unit may start without a vest
+	_loadout set [4, if (_vestToUse isEqualTo "None") then { [] } else { [_vestToUse, (_loadout#4) param [1, []]] }];
 };
 
 private ["_headgearList", "_headgearToUse"];
@@ -58,7 +59,7 @@ if !(isNil "_backpack") then
 {
 	_backpackList = getArray (configFile >> "CfgVehicles" >> _unitType >> "backpackList");
 	_backpackToUse = _backpackList call BIS_fnc_selectRandomWeighted;
-	_loadout#5 set [0, _backpackToUse];
+	_loadout set [5, if (_backpackToUse isEqualTo "None") then { [] } else { [_backpackToUse, (_loadout#5) param [1, []]] }];
 };
 
 _unit setUnitLoadout _loadout;
