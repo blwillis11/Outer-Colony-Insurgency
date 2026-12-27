@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - HVAP-1 (both versions): optics clamp onto the rail instead of floating above it, suppressors join the barrel instead of leaving a gap, and lasers and flashlights now show, on the left side of the handguard
 - HVAP-1: a loaded gun lying on the ground no longer shows an empty magazine. It always shows a full one there, whatever is left in it
+- HVAP-1: the fire selector turns all the way to A in full auto
 
 ## [1.3.1] - 2026-12-26
 ### Changed
