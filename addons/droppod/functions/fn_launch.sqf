@@ -116,14 +116,13 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + _countdown + 1
     ["tone"] call _fnc_tell;
     sleep 2;
 
-    private _fire = if (_all get "fire") then {[_height * 0.9, 700 max (_height * 0.45)]} else {[]};
     {
         private _pod = _x;
         private _soldier = gunner _pod;
         private _from = getPosASL _pod;
         detach _pod;
         [_pod, [0, 0, 1]] remoteExecCall ["setVectorUp", _pod];
-        [_pod, _soldier, _places select _forEachIndex, _from, _fire] call OCI_DropPod_fnc_start;
+        [_pod, _soldier, _places select _forEachIndex, _from, _all get "fire"] call OCI_DropPod_fnc_start;
         playSound3D ["OPTRE_FunctionsLibrary\sound\PodDetach.ogg", _pod, false, _from, 2, 1, 500];
         if (isPlayer _soldier) then {["launch"] remoteExecCall ["OCI_DropPod_fnc_seat", _soldier]};
         sleep 0.35;

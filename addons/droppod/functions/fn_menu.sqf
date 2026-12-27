@@ -92,7 +92,7 @@ switch _mode do {
             ["height", _settings getOrDefault ["height", 3000]],
             ["spread", _last getOrDefault ["spread", 20]],
             ["countdown", _last getOrDefault ["countdown", 10]],
-            ["fire", _last getOrDefault ["fire", true]],
+            ["fire", true],
             ["spot", _console getVariable ["OCI_DropPod_lastSpot", []]],
             ["skipped", []],    // pods with someone in them that stay
             ["extra", []]       // empty pods that go

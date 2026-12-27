@@ -24,7 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Blackhorse: the VIP protection team (leader, bodyguards and medic) wears the Blackhorse polo instead of the blue Rangemaster shirt
 - Air assaults arrive in the right faction's Pelican instead of always the insurgent one. The 23rd Marines arrive in the stock Marine Pelican
-- ORCS drop: the ORCS come down in the new drop pods. The OCLF squad drop still uses the drop bunker with Sci-fi Support Plus, and now the pods without it
+- ORCS drop: the ORCS come down in the new drop pods. They burn with reentry flames on the way down. The OCLF squad drop still uses the drop bunker with Sci-fi Support Plus, and now the pods without it
 - Modules: the Zeus windows are redone, with fewer and clearer choices that remember what was picked last
 
 ### Fixed

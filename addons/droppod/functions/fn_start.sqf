@@ -5,17 +5,19 @@
     1: OBJECT - who sits in it, or objNull
     2: ARRAY  - where it lands, ASL
     3: ARRAY  - where it starts, ASL. Empty: where it is now
-    4: ARRAY  - heights over the ground between which it burns, [from, to]. Empty: not at all (Default: [])
+    4: BOOL   - reentry flames on the way down (Default: true)
 
     Server only.
 */
-params ["_pod", "_soldier", "_place", ["_from", []], ["_fire", []]];
+params ["_pod", "_soldier", "_place", ["_from", []], ["_burns", true]];
 if (!isServer || {isNull _pod}) exitWith {};
 
 _pod allowDamage false;
 if (_from isNotEqualTo []) then {_pod setPosASL _from};
 _pod setVariable ["OCI_DropPod_ground", _place, true];
-_pod setVariable ["OCI_DropPod_fire", _fire, true];
+// Burns between these heights over the ground
+private _height = ((getPosASL _pod) select 2) - (_place select 2);
+_pod setVariable ["OCI_DropPod_fire", [[], [_height * 0.9, 700 max (_height * 0.45)]] select _burns, true];
 _pod setVariable ["OCI_DropPod_landed", false, true];
 _pod setVariable ["OCI_DropPod_reported", false, true];
 _pod setVariable ["OCI_DropPod_falling", true, true];
