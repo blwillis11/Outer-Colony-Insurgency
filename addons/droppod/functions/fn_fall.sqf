@@ -11,28 +11,21 @@ if (isNull _pod) exitWith {};
 #define BRAKE_OPEN 420
 #define BRAKE_GONE 55
 #define FLAMES_END 5.2      // above the pod's foot
-#define PUFFS 1.2           // meters from one puff of smoke to the next
-#define PUFFS_AFAR 2.4
+#define PUFFS 0.8           // meters from one puff of smoke to the next
+#define PUFFS_AFAR 1.6
 
 private _effects = [];
 private _smokeFrom = [];    // where the last puff was, empty without a screen
 // The flames are a part of the pod's model, so they keep up with it
 if (isServer) then {_pod animateSource ["jets_hide", 0, true]};
 if (hasInterface) then {
-    // Bright enough to stand out from the sky by day, and not a solid shape at night. Only seen on this machine, so everyone sets it.
-    private _light = getLighting select 1;
-    _pod setObjectMaterial [4, format ["\z\OCI\addons\droppod\data\droppod_flame%1.rvmat", switch (true) do {
-        case (_light > 3000): {"_day"};
-        case (_light > 30): {"_dusk"};
-        default {""};
-    }]];
     _smokeFrom = _pod modelToWorldVisualWorld [0, -0.633, FLAMES_END];
     _effects pushBack (_pod say3D ["OCI_DropPod_fall", 900]);
 };
 
 [{
     params ["_state", "_handle"];
-    _state params ["_pod", "_ground", "_effects", "_phase", "_timeOut", "_checked", "_last", "_smokeFrom"];
+    _state params ["_pod", "_ground", "_effects", "_phase", "_timeOut", "_checked", "_last", "_smokeFrom", "_flamesNow"];
 
     private _over = !alive _pod || {!(_pod getVariable ["OCI_DropPod_falling", false])};
     if (_over || {time > _timeOut}) exitWith {
@@ -47,6 +40,22 @@ if (hasInterface) then {
 
     private _height = ((getPosASLVisual _pod) select 2) - (_ground select 2);
 
+    // Flames bright enough to stand out from the sky by day, and not a solid shape at night. Seen on this machine only, so
+    // everyone sets it. Looked at all the way down: right after a change of time the game still tells the old light.
+    if (hasInterface && {_phase == 0}) then {
+        private _light = getLighting select 1;
+        private _flames = switch (true) do {
+            case (_light > 20000): {"_noon"};
+            case (_light > 3000): {"_day"};
+            case (_light > 30): {"_dusk"};
+            default {""};
+        };
+        if (_flames != _flamesNow) then {
+            _pod setObjectMaterial [4, format ["\z\OCI\addons\droppod\data\droppod_flame%1.rvmat", _flames]];
+            _state set [8, _flames];
+        };
+    };
+
     // Smoke from the end of the flames, puff by puff along the way since the last picture. A particle source on a pod
     // this fast leaves separate balls: it makes all the puffs of one picture in the same place.
     if (_smokeFrom isNotEqualTo []) then {
@@ -57,6 +66,7 @@ if (hasInterface) then {
         if (_length > 100) exitWith {_state set [7, _to]};  // moved, not flown
         private _count = floor (_length / _step);
         if (_count < 1) exitWith {};
+        private _thick = [0.5, 1] select (getLighting select 1 > 30);   // black against the sky at night
         private _along = _path vectorMultiply (_step / _length);
         for "_i" from 1 to _count do {
             _smokeFrom = _smokeFrom vectorAdd _along;
@@ -65,8 +75,8 @@ if (hasInterface) then {
             drop [
                 ["\A3\data_f\ParticleEffects\Universal\Universal", 16, 7, 48, 1], "", "Billboard", 1, 3 + random 1,
                 ASLToAGL (_smokeFrom vectorAdd (_pod vectorModelToWorldVisual [_side, random 0.4 - 0.2, 0])),
-                [random 1 - 0.5, random 1 - 0.5, 2 + random 1], random 1, 1.28, 1, 0.02, [1.3, 2.8, 4.5, 6],
-                [[_grey, _grey, _grey, 0.35], [_grey, _grey, _grey, 0.5], [_grey, _grey, _grey, 0.25], [_grey, _grey, _grey, 0]],
+                [random 1 - 0.5, random 1 - 0.5, 2 + random 1], random 1, 1.28, 1, 0.02, [2.4, 4, 5.5, 7],
+                [[_grey, _grey, _grey, 0.3 * _thick], [_grey, _grey, _grey, 0.4 * _thick], [_grey, _grey, _grey, 0.2 * _thick], [_grey, _grey, _grey, 0]],
                 [1], 0.1, 0.2, "", "", ""
             ];
         };
@@ -147,4 +157,4 @@ if (hasInterface) then {
             }, [_pod], 0.05] call CBA_fnc_waitAndExecute;
         };
     };
-}, 0, [_pod, _ground, _effects, 0, time + 120, time + 1, 1e6, _smokeFrom]] call CBA_fnc_addPerFrameHandler;
+}, 0, [_pod, _ground, _effects, 0, time + 120, time + 1, 1e6, _smokeFrom, "none"]] call CBA_fnc_addPerFrameHandler;
