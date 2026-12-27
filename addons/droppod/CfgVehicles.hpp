@@ -3,6 +3,7 @@
 class CfgVehicles
 {
 	class ThingX;
+	class GroundWeaponHolder_Scripted;
 	class LandVehicle;
 	class StaticWeapon: LandVehicle
 	{
@@ -52,13 +53,14 @@ class CfgVehicles
 		supplyRadius = 3;
 		memoryPointSupply = "door_action";
 
-		hiddenSelections[] = {"camo1", "screen_l", "screen_r", "camo2"};	// the screens show live cameras, see RenderTargets below
+		hiddenSelections[] = {"camo1", "screen_l", "screen_r", "camo2", "jets"};	// the screens show live cameras, see RenderTargets below
 		hiddenSelectionsTextures[] =
 		{
 			"\z\OCI\addons\droppod\data\droppod_co.paa",
 			"#(argb,1024,512,1)r2t(oci_droppod_face,1.78)",
 			"#(argb,1024,512,1)r2t(oci_droppod_out1,1.78)",
-			"\z\OCI\addons\droppod\data\droppod_parts_co.paa"
+			"\z\OCI\addons\droppod\data\droppod_parts_co.paa",
+			"\z\OCI\addons\droppod\data\droppod_flame_ca.paa"
 		};
 		hiddenSelectionsMaterials[] =
 		{
@@ -176,6 +178,7 @@ class CfgVehicles
 			{
 				initPhase = 1;
 			};
+			class jets_hide: brake_hide {};
 			class brake_deploy
 			{
 				source = "user";
@@ -246,6 +249,15 @@ class CfgVehicles
 				initPhase = 0;
 			};
 		};
+	};
+
+	// Shows a weapon on a rack of the pod. Only ever on one player's machine, and nobody can take it out: the real one is in the pod.
+	class OCI_DropPod_RackedWeapon: GroundWeaponHolder_Scripted
+	{
+		scope = 1;
+		scopeCurator = 0;
+		author = "OCI Dev Team";
+		supplyRadius = -1;
 	};
 
 	class OCI_DropPod_Door: ThingX
