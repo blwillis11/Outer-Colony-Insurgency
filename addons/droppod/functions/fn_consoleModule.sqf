@@ -56,7 +56,7 @@ if (_pods isEqualTo []) exitWith {
 private _settings = [
     ["side", _logic getVariable ["side", "ANY"]],
     ["ship", _logic getVariable ["ship", ""]],
-    ["height", _logic getVariable ["height", 3000]],
+    ["height", _logic getVariable ["height", 5000]],
     ["refill", (_logic getVariable ["refill", 1]) in [true, 1]],
     ["cleanUp", _logic getVariable ["cleanUp", 10]],
     ["areas", _areas]

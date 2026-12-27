@@ -5,7 +5,7 @@
     ["load", display]          fills it
     ["update", display]        shows what changed: who sits in which pod, the countdown
     ["pod", display, row]      takes a pod along or leaves it out
-    ["choose", display, idc]   picks a ship, a countdown or the reentry flames
+    ["choose", display, idc]   picks a ship or a countdown
     ["slider", display]        height and spread
     ["map", display, click]    picks the landing spot
     ["draw", display, map]     draws the spot on the map
@@ -89,10 +89,9 @@ switch _mode do {
 
         private _picked = createHashMapFromArray [
             ["ship", _ship],
-            ["height", _settings getOrDefault ["height", 3000]],
+            ["height", _settings getOrDefault ["height", 5000]],
             ["spread", _last getOrDefault ["spread", 20]],
             ["countdown", _last getOrDefault ["countdown", 10]],
-            ["fire", true],
             ["spot", _console getVariable ["OCI_DropPod_lastSpot", []]],
             ["skipped", []],    // pods with someone in them that stay
             ["extra", []]       // empty pods that go
@@ -165,8 +164,6 @@ switch _mode do {
         {
             [2310 + _forEachIndex, _x == _picked get "countdown", [format ["%1 s", _x], "NONE"] select (_x == 0)] call _fnc_mark;
         } forEach COUNTDOWNS;
-        [2320, _picked get "fire", "ON"] call _fnc_mark;
-        [2321, !(_picked get "fire"), "OFF"] call _fnc_mark;
         (_display displayCtrl 1203) ctrlSetText format ["%1 m", _picked get "height"];
         (_display displayCtrl 1204) ctrlSetText format ["%1 m", _picked get "spread"];
 
@@ -219,8 +216,7 @@ switch _mode do {
         private _picked = call _fnc_picked;
         switch (true) do {
             case (_argument < 2310): {_picked set ["ship", ((call _fnc_ships) param [_argument - 2300, ["None"]]) select 0]};
-            case (_argument < 2320): {_picked set ["countdown", COUNTDOWNS select (_argument - 2310)]};
-            default {_picked set ["fire", _argument == 2320]};
+            default {_picked set ["countdown", COUNTDOWNS select (_argument - 2310)]};
         };
         ["update", _display] call OCI_DropPod_fnc_menu;
     };
@@ -270,7 +266,7 @@ switch _mode do {
             [_console, player] remoteExecCall ["OCI_DropPod_fnc_launch", 2];
         };
         private _picked = call _fnc_picked;
-        private _settings = ["ship", "height", "spread", "countdown", "fire"] apply {[_x, _picked get _x]};
+        private _settings = ["ship", "height", "spread", "countdown"] apply {[_x, _picked get _x]};
         profileNamespace setVariable ["OCI_DropPod_menu", _settings];
         [_console, player, _picked get "going", _picked get "spot", _settings] remoteExecCall ["OCI_DropPod_fnc_launch", 2];
         // Whoever goes along wants to see it. The menu opens again from the seat, to stop the countdown

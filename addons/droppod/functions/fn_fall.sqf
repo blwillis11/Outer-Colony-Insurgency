@@ -102,7 +102,7 @@ if (hasInterface) then {
         if (_fire isNotEqualTo [] && {_height < _fire select 0}) then {["OPTRE_Sounds_ReEntryBuildUp"] call _fnc_once};
         if (_phase > 0) then {["OPTRE_Sounds_HEV_Chute"] call _fnc_once};
         if (_height < 250) then {["OPTRE_Sounds_HEV_GroundAlarm"] call _fnc_once};
-        if (time > _loopAt && {_height > 40}) then {
+        if (time > _loopAt && {_height > 40} && {_fire isEqualTo [] || {_height < _fire select 0}}) then {
             playSound "OPTRE_sounds_HEV_interiorDropLoop";
             _state set [14, time + 0.75];
         };
@@ -139,7 +139,7 @@ if (hasInterface) then {
                 ];
             };
             if (player in _pod && {time > _shakeAt}) then {
-                addCamShake [3 * _strength, 1, 22];
+                addCamShake [2 * _strength, 1, 11];
                 _state set [11, time + 0.6];
             };
         } else {

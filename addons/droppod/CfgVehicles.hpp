@@ -349,7 +349,7 @@ class CfgVehicles
 				displayName = "Drop height (m)";
 				tooltip = "Where the slider in the menu starts, from 1000 to 6000.";
 				typeName = "NUMBER";
-				defaultValue = "3000";
+				defaultValue = "5000";
 			};
 			class refill: Checkbox
 			{
@@ -373,7 +373,7 @@ class CfgVehicles
 		{
 			description[] =
 			{
-				"Players who use the synced object, such as a terminal, get the drop menu: who is in which pod, a map for the landing spot, ship, height, spread, countdown and reentry flames.",
+				"Players who use the synced object, such as a terminal, get the drop menu: who is in which pod, a map for the landing spot, ship, height, spread and countdown.",
 				"Enter the variable names of the drop pods below. Sync triggers to allow landing only inside them.",
 				"Zeus: drop it on an object. It gets all drop pods within 50 m."
 			};

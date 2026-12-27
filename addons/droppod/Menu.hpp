@@ -219,29 +219,24 @@ class OCI_DropPod_Menu
 		class ShipTitle: PodsTitle
 		{
 			text = "DROP FROM";
-			y = GY(16.3);
+			y = GY(18.5);
 		};
 		class HeightTitle: PodsTitle
 		{
 			text = "HEIGHT";
-			y = GY(19.8);
+			y = GY(22);
 		};
 		class SpreadTitle: PodsTitle
 		{
 			text = "SPREAD";
 			x = GX(40.2);
-			y = GY(19.8);
+			y = GY(22);
 			w = GW(6);
 		};
 		class CountdownTitle: PodsTitle
 		{
 			text = "COUNTDOWN";
-			y = GY(22.7);
-		};
-		class FireTitle: PodsTitle
-		{
-			text = "REENTRY FLAMES";
-			y = GY(26.4);
+			y = GY(24.9);
 		};
 		class FooterLine: HeaderLine
 		{
@@ -326,14 +321,14 @@ class OCI_DropPod_Menu
 			x = GX(28.2);
 			y = GY(6.6);
 			w = GW(22.8);
-			h = GH(9.2);
+			h = GH(11.4);
 			onLBSelChanged = "['pod', ctrlParent (_this select 0), _this select 1] call OCI_DropPod_fnc_menu";
 		};
 		class Ship0: OCI_DropPod_MenuChoice
 		{
 			idc = 2300;
 			x = GX(28.2);
-			y = GY(17.5);
+			y = GY(19.7);
 			w = GW(7.4);
 			class controls: controls
 			{
@@ -356,9 +351,9 @@ class OCI_DropPod_Menu
 		class Height: OCI_DropPod_MenuSlider
 		{
 			idc = 1900;
-			tooltip = "Where the pods are let go. The rockets burn until about 400 m, then the air brake opens.";
+			tooltip = "Where the pods are let go. It burns through the atmosphere on the way, and the air brake opens at about 400 m.";
 			x = GX(28.2);
-			y = GY(21);
+			y = GY(23.2);
 			w = GW(10.8);
 			onSliderPosChanged = "['slider', ctrlParent (_this select 0)] call OCI_DropPod_fnc_menu";
 		};
@@ -367,7 +362,7 @@ class OCI_DropPod_Menu
 			idc = 1203;
 			style = 1;
 			x = GX(33);
-			y = GY(19.6);
+			y = GY(21.8);
 			w = GW(6);
 			h = GH(1.2);
 		};
@@ -386,7 +381,7 @@ class OCI_DropPod_Menu
 		{
 			idc = 2310;
 			x = GX(28.2);
-			y = GY(23.9);
+			y = GY(26.1);
 		};
 		class Countdown1: Countdown0
 		{
@@ -401,17 +396,6 @@ class OCI_DropPod_Menu
 		class Countdown3: Countdown0
 		{
 			idc = 2313;
-			x = GX(45.7);
-		};
-		class Fire0: Countdown0
-		{
-			idc = 2320;
-			x = GX(39.87);
-			y = GY(26.1);
-		};
-		class Fire1: Fire0
-		{
-			idc = 2321;
 			x = GX(45.7);
 		};
 		class Status: OCI_DropPod_MenuText

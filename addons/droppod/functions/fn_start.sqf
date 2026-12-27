@@ -15,9 +15,9 @@ if (!isServer || {isNull _pod}) exitWith {};
 _pod allowDamage false;
 if (_from isNotEqualTo []) then {_pod setPosASL _from};
 _pod setVariable ["OCI_DropPod_ground", _place, true];
-// Burns between these heights over the ground
+// Burns from 3000 to 2000 m like OPTRE's HEV pods, and lower on a drop from less than 4000 m
 private _height = ((getPosASL _pod) select 2) - (_place select 2);
-_pod setVariable ["OCI_DropPod_fire", [[], [_height * 0.9, 700 max (_height * 0.45)]] select _burns, true];
+_pod setVariable ["OCI_DropPod_fire", [[], [3000 min (_height * 0.75), 2000 min (_height * 0.5)]] select _burns, true];
 _pod setVariable ["OCI_DropPod_landed", false, true];
 _pod setVariable ["OCI_DropPod_reported", false, true];
 _pod setVariable ["OCI_DropPod_falling", true, true];

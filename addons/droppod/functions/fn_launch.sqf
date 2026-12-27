@@ -5,9 +5,9 @@
     1: OBJECT - the player who pressed the button
     2: ARRAY  - the pods that go. Nothing: stop the countdown
     3: ARRAY  - where the first pod lands
-    4: ARRAY  - what was picked, as [name, value] pairs: "ship", "height", "spread", "countdown", "fire"
+    4: ARRAY  - what was picked, as [name, value] pairs: "ship", "height", "spread", "countdown". A script can also set "fire" to false for a drop without reentry flames
 
-    From a script: [myConsole, objNull, [pod_1, pod_2], getMarkerPos "lz", [["ship", "None"], ["height", 3000]]] call OCI_DropPod_fnc_launch
+    From a script: [myConsole, objNull, [pod_1, pod_2], getMarkerPos "lz", [["ship", "None"], ["height", 5000]]] call OCI_DropPod_fnc_launch
 */
 #define DARK 5   // seconds from the move up to the launch
 
@@ -19,7 +19,7 @@ if ((_console getVariable ["OCI_DropPod_countdown", []]) isNotEqualTo []) exitWi
 };
 
 private _settings = createHashMapFromArray (_console getVariable ["OCI_DropPod_console", []]);
-private _all = createHashMapFromArray [["ship", "None"], ["height", 3000], ["spread", 20], ["countdown", 10], ["fire", true]];
+private _all = createHashMapFromArray [["ship", "None"], ["height", 5000], ["spread", 20], ["countdown", 10], ["fire", true]];
 {_all set _x} forEach _picked;
 private _areas = _settings getOrDefault ["areas", []];
 

@@ -7,7 +7,7 @@
     2: ARRAY  - what the module can set, as [name, value] pairs. All optional:
         "side"    "ANY", "WEST", "EAST" or "INDEPENDENT": who may use it (Default: "ANY")
         "ship"    a class of OCI_DropPod_Ships, "None", or "" to let the players choose (Default: "")
-        "height"  meters over the ground the slider starts at (Default: 3000)
+        "height"  meters over the ground the slider starts at (Default: 5000)
         "refill"  true: a fresh pod takes the place of each one that dropped (Default: true)
         "cleanUp" minutes after landing until an empty pod goes away, 0 for never (Default: 10)
         "areas"   triggers. If there are any, pods can only land inside them (Default: [])
@@ -21,7 +21,7 @@ _consoles = _consoles select {!isNull _x};
 if (_consoles isEqualTo []) exitWith {};
 
 private _all = createHashMapFromArray [
-    ["side", "ANY"], ["ship", ""], ["height", 3000], ["refill", true], ["cleanUp", 10], ["areas", []]
+    ["side", "ANY"], ["ship", ""], ["height", 5000], ["refill", true], ["cleanUp", 10], ["areas", []]
 ];
 {_all set _x} forEach _settings;
 // As plain shapes: a trigger may exist on the server only
