@@ -41,9 +41,19 @@ class CfgVehicles
 		cost = 100000;
 		threat[] = {0, 0, 0};
 		getInRadius = 3;
-		hiddenSelections[] = {"camo1"};
-		hiddenSelectionsTextures[] = {"\z\OCI\addons\droppod\data\droppod_co.paa"};
-		hiddenSelectionsMaterials[] = {"\z\OCI\addons\droppod\data\droppod.rvmat"};
+		hiddenSelections[] = {"camo1", "screen_l", "screen_r"};	// the screens show live cameras, see fn_cameras.sqf
+		hiddenSelectionsTextures[] =
+		{
+			"\z\OCI\addons\droppod\data\droppod_co.paa",
+			"\z\OCI\addons\droppod\data\droppod_standby_co.paa",
+			"\z\OCI\addons\droppod\data\droppod_standby_co.paa"
+		};
+		hiddenSelectionsMaterials[] =
+		{
+			"\z\OCI\addons\droppod\data\droppod.rvmat",
+			"\z\OCI\addons\droppod\data\droppod_camera.rvmat",
+			"\z\OCI\addons\droppod\data\droppod_camera.rvmat"
+		};
 		extCameraPosition[] = {0, 1.5, -8};
 		ace_dragging_canCarry = 0;
 		ace_dragging_canDrag = 0;
@@ -129,6 +139,15 @@ class CfgVehicles
 				hideOnUse = 1;
 				condition = "player in this && {this getVariable ['OCI_DropPod_landed', false]} && {this animationSourcePhase 'main_door_hide' < 0.5} && {this animationSourcePhase 'main_door_rotation' < 0.5}";
 				statement = "[this, 'blow'] remoteExecCall ['OCI_DropPod_fnc_door', 2]";
+			};
+			class NextCamera: BlowDoor
+			{
+				displayName = "Next outside camera";
+				displayNameDefault = "";
+				priority = 4;
+				showWindow = 0;
+				condition = "player in this && {isPiPEnabled} && {this animationSourcePhase 'main_door_hide' < 0.5}";
+				statement = "OCI_DropPod_nextCamera = true";
 			};
 			class OpenDoors: BlowDoor
 			{
