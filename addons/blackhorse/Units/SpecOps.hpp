@@ -1022,7 +1022,7 @@ class DOUBLES(PCLASSTYPE,VIP_Lead): DOUBLES(PCLASSTYPE,Soldier_Base)
 	SCOPEC_S
 	displayName = "Protection Team Leader";
 	editorSubcategory = "EdSubCat_O_BH_PMG_S_VIP";
-	uniformClass = "U_Rangemaster";
+	uniformClass = "BH_U_Polo";
 	uniformList[] = {};
 	identityTypes[] = {"LanguageENG_F", "Head_NATO", "G_NATO_default"};
 	backpack = "";
@@ -1092,7 +1092,7 @@ class DOUBLES(PCLASSTYPE,VIP_Bodyguard): DOUBLES(PCLASSTYPE,Soldier_Base)
 	SCOPEC_S
 	displayName = "Bodyguard";
 	editorSubcategory = "EdSubCat_O_BH_PMG_S_VIP";
-	uniformClass = "U_Rangemaster";
+	uniformClass = "BH_U_Polo";
 	uniformList[] = {};
 	identityTypes[] = {"LanguageENG_F", "Head_NATO", "G_NATO_default"};
 	backpack = "";
@@ -1158,7 +1158,7 @@ class DOUBLES(PCLASSTYPE,VIP_Bodyguard_Close): DOUBLES(PCLASSTYPE,Soldier_Base)
 	SCOPEC_S
 	displayName = "Bodyguard (Close Protection)";
 	editorSubcategory = "EdSubCat_O_BH_PMG_S_VIP";
-	uniformClass = "U_Rangemaster";
+	uniformClass = "BH_U_Polo";
 	uniformList[] = {};
 	identityTypes[] = {"LanguageENG_F", "Head_NATO", "G_NATO_default"};
 	backpack = "";
@@ -1222,7 +1222,7 @@ class DOUBLES(PCLASSTYPE,VIP_Medic): DOUBLES(PCLASSTYPE,Soldier_Base)
 	SCOPEC_S
 	displayName = "Protection Medic";
 	editorSubcategory = "EdSubCat_O_BH_PMG_S_VIP";
-	uniformClass = "U_Rangemaster";
+	uniformClass = "BH_U_Polo";
 	uniformList[] = {};
 	identityTypes[] = {"LanguageENG_F", "Head_NATO", "G_NATO_default"};
 	backpack = "";
