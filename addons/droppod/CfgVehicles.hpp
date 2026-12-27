@@ -1,3 +1,5 @@
+#define QUOTE(TEXT) #TEXT
+
 class CfgVehicles
 {
 	class ThingX;
@@ -41,12 +43,12 @@ class CfgVehicles
 		cost = 100000;
 		threat[] = {0, 0, 0};
 		getInRadius = 3;
-		hiddenSelections[] = {"camo1", "screen_l", "screen_r"};	// the screens show live cameras, see fn_cameras.sqf
+		hiddenSelections[] = {"camo1", "screen_l", "screen_r"};	// the screens show live cameras, see RenderTargets below
 		hiddenSelectionsTextures[] =
 		{
 			"\z\OCI\addons\droppod\data\droppod_co.paa",
-			"\z\OCI\addons\droppod\data\droppod_standby_co.paa",
-			"\z\OCI\addons\droppod\data\droppod_standby_co.paa"
+			"#(argb,256,512,1)r2t(oci_droppod_face,0.57)",
+			"#(argb,256,512,1)r2t(oci_droppod_out1,0.57)"
 		};
 		hiddenSelectionsMaterials[] =
 		{
@@ -58,6 +60,41 @@ class CfgVehicles
 		ace_dragging_canCarry = 0;
 		ace_dragging_canDrag = 0;
 		ace_cargo_canLoad = 0;
+
+		// Live pictures on the two big screens in the door: the occupant on the left, outside on the right.
+		// Players need Picture in Picture turned on in their video options.
+		class RenderTargets
+		{
+			class Face
+			{
+				renderTarget = "oci_droppod_face";
+				class CameraView1
+				{
+					pointPosition = "cam_face_pos";
+					pointDirection = "cam_face_dir";
+					renderQuality = 2;
+					renderVisionMode = 0;
+					fov = 0.5;
+				};
+			};
+#define OUTSIDE(NUMBER) \
+			class Outside##NUMBER \
+			{ \
+				renderTarget = QUOTE(oci_droppod_out##NUMBER); \
+				class CameraView1 \
+				{ \
+					pointPosition = QUOTE(cam_out##NUMBER##_pos); \
+					pointDirection = QUOTE(cam_out##NUMBER##_dir); \
+					renderQuality = 2; \
+					renderVisionMode = 0; \
+					fov = 0.8; \
+				}; \
+			}
+			OUTSIDE(1);	// the ground below, past the nose
+			OUTSIDE(2);	// the pod from the front
+			OUTSIDE(3);	// from above, behind
+			OUTSIDE(4);	// the horizon ahead
+		};
 
 		// The assemble and disassemble of the machine gun this is based on
 		class assembleInfo
@@ -147,7 +184,7 @@ class CfgVehicles
 				priority = 4;
 				showWindow = 0;
 				condition = "player in this && {isPiPEnabled} && {this animationSourcePhase 'main_door_hide' < 0.5}";
-				statement = "OCI_DropPod_nextCamera = true";
+				statement = "[this] call OCI_DropPod_fnc_nextCamera";
 			};
 			class OpenDoors: BlowDoor
 			{
