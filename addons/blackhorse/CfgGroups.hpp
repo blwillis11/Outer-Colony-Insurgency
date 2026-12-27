@@ -782,6 +782,79 @@ class CfgGroups
                         vehicle = "OCI_Blackhorse_MH_144S";
                     };
                 };
+
+                class OCI_Blackhorse_Pelican_Squad
+                {
+                    name = "[OCI] Blackhorse Pelican Squad";
+                    side = 2;
+                    faction = "OCI_Blackhorse";
+                    icon = "\A3\ui_f\data\map\markers\nato\n_air.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 2;
+                        vehicle = "OCI_Blackhorse_Pelican";
+                    };
+                    class Unit1
+                    {
+                        position[] = {15,0,0};
+                        rank = "SERGEANT";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier_SL";
+                    };
+                    class Unit2
+                    {
+                        position[] = {19,0,0};
+                        rank = "CORPORAL";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier_RTO";
+                    };
+                    class Unit3
+                    {
+                        position[] = {15,-4,0};
+                        rank = "CORPORAL";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier_Medic";
+                    };
+                    class Unit4
+                    {
+                        position[] = {19,-4,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier_AR";
+                    };
+                    class Unit5
+                    {
+                        position[] = {15,-8,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier_GL";
+                    };
+                    class Unit6
+                    {
+                        position[] = {19,-8,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier_AT";
+                    };
+                    class Unit7
+                    {
+                        position[] = {15,-12,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier_M";
+                    };
+                    class Unit8
+                    {
+                        position[] = {19,-12,0};
+                        rank = "PRIVATE";
+                        side = 2;
+                        vehicle = "OCI_O_BH_PMG_S_Soldier";
+                    };
+                };
             };
         };
     };

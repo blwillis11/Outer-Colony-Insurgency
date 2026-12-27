@@ -137,13 +137,29 @@ _groupSpeciality =  [_AssaultTroopsArray, 2, "AT"] call BIS_fnc_param// _groupSp
 	
 // spawn Pelican. 
 	_className = switch _style do {
-		case "OCLF":  {
-			"OCI_Pelican_Innie"
+		case "OCLF_Desert": {
+			"OCI_Pelican_Innie_Desert"
 		};
-		case "ORCS":  {
-			"OCI_Pelican_Innie"
+		case "OCLF_Arctic": {
+			"OCI_Pelican_Innie_Arctic"
 		};
-		default  {
+		case "OCLF_Tropic": {
+			"OCI_Pelican_Innie_Tropic"
+		};
+		// "10th" and "10th MEB" are the values that older missions saved for the 23rd Marines
+		case "Marines";
+		case "10th";
+		case "10th MEB": {
+			"OPTRE_Pelican_unarmed_marine"
+		};
+		case "Peacekeepers": {
+			"PK_OPTRE_Pelican"
+		};
+		case "Blackhorse": {
+			"OCI_Blackhorse_Pelican"
+		};
+		// OCLF and ORCS
+		default {
 			"OCI_Pelican_Innie"
 		};
 	};
@@ -213,6 +229,21 @@ _groupSpeciality =  [_AssaultTroopsArray, 2, "AT"] call BIS_fnc_param// _groupSp
 			case "Marines";
 			case "10th MEB": {
 				["OCI_Marine_Team_Lead", "OCI_Marine_Medic", "OCI_Marine_Rifleman", "OCI_Marine_Grenadier", "OCI_Marine_Autorifleman"]
+			};
+			case "Peacekeepers": {
+				["OCI_Peacekeeper_Team_Lead", "OCI_Peacekeeper_Medic", "OCI_Peacekeeper_Rifleman", "OCI_Peacekeeper_Grenadier", "OCI_Peacekeeper_Autorifleman"]
+			};
+			case "Blackhorse": {
+				["OCI_O_BH_PMG_S_Soldier_TL", "OCI_O_BH_PMG_S_Soldier_Medic", "OCI_O_BH_PMG_S_Soldier", "OCI_O_BH_PMG_S_Soldier_GL", "OCI_O_BH_PMG_S_Soldier_AR"]
+			};
+			case "OCLF_Desert": {
+				["OCI_O_OCLF_A_D_Soldier_TL", "OCI_O_OCLF_A_D_Soldier_Medic", "OCI_O_OCLF_A_D_Soldier", "OCI_O_OCLF_A_D_Soldier_GL", "OCI_O_OCLF_A_D_Soldier_AR"]
+			};
+			case "OCLF_Arctic": {
+				["OCI_O_OCLF_A_A_Soldier_TL", "OCI_O_OCLF_A_A_Soldier_Medic", "OCI_O_OCLF_A_A_Soldier", "OCI_O_OCLF_A_A_Soldier_GL", "OCI_O_OCLF_A_A_Soldier_AR"]
+			};
+			case "OCLF_Tropic": {
+				["OCI_O_OCLF_A_T_Soldier_TL", "OCI_O_OCLF_A_T_Soldier_Medic", "OCI_O_OCLF_A_T_Soldier", "OCI_O_OCLF_A_T_Soldier_GL", "OCI_O_OCLF_A_T_Soldier_AR"]
 			};
 			default {
 				["OCI_O_OCLF_A_W_Soldier_TL", "OCI_O_OCLF_A_W_Soldier_Medic", "OCI_O_OCLF_A_W_Soldier", "OCI_O_OCLF_A_W_Soldier_GL", "OCI_O_OCLF_A_W_Soldier_AR"]

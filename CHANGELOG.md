@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+
+- Pelicans in each faction's own paint: white and blue for the Peacekeepers, black and M81 camo with the Blackhorse Group logo for Blackhorse, and Woodland, Desert, Arctic and Tropic camo for the OCLF Army
+- Pelican squads for the Peacekeepers and Blackhorse
+- Pelican Air Assault module: Peacekeepers, Blackhorse and OCLF Desert, Arctic and Tropic can be picked as the Pelican style and as the squads
+
+### Changed
+
+- Air assaults arrive in the right faction's Pelican instead of always the insurgent one. The 23rd Marines arrive in the stock Marine Pelican
 
 ## [1.3.1] - 2026-12-26
 ### Changed

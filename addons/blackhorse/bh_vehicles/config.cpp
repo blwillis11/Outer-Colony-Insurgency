@@ -11,7 +11,8 @@ class CfgPatches
             "OCI_Blackhorse_LSV_01_unarmed",
             "OCI_Blackhorse_M411",
             "OCI_Blackhorse_MH_144",
-            "OCI_Blackhorse_MH_144S"
+            "OCI_Blackhorse_MH_144S",
+            "OCI_Blackhorse_Pelican"
         };
         weapons[]=
         {
@@ -19,7 +20,8 @@ class CfgPatches
         requiredAddons[] =
         {
             "OCI_Blackhorse",
-            "OPTRE_Vehicles_Air_Falcon"
+            "OPTRE_Vehicles_Air_Falcon",
+            "OPTRE_Vehicles_Pelican"
         };
     };
 };
@@ -129,6 +131,23 @@ class CfgVehicles {
             "\OPTRE_Vehicles_Air\Falcon\data\falcon_glass_ca.paa",
             "\OPTRE_Vehicles_Air\Falcon\data\falcon_glass_ca.paa",
             "\z\OCI\addons\blackhorse\data\vehicles\Falcon_Decal_CA.paa"
+        };
+        textureList[] = {};
+    };
+
+    class OPTRE_Pelican_unarmed;
+    class OCI_Blackhorse_Pelican : OPTRE_Pelican_unarmed
+    {
+        displayName="[OCI] Blackhorse D77H-TCI Pelican";
+        faction = "OCI_Blackhorse";
+        editorSubcategory = "EdSubcat_Helicopters";
+        scopeCurator=2;
+        scope=2;
+        side=2;
+        crew = "oci_o_bh_pmg_s_soldier_pilot";
+        hiddenSelectionsTextures[] = {
+            "\z\OCI\addons\blackhorse\data\vehicles\PelicanExterior_CO.paa",
+            ""
         };
         textureList[] = {};
     };
