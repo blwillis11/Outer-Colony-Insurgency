@@ -1,47 +1,38 @@
-params [
-	"_logic",
-	["_units", [], [[]]]
-];
+/*
+    The "HEV Drop" module in Eden: drops the synced units in pods. Runs on the server.
+*/
+params ["_logic", ["_units", [], [[]]], ["_activated", true]];
 
-_shipDeployment = _logic getVariable ["shipDeployment", "Corvette"];
-_LaunchDelay = _logic getVariable ["LaunchDelay", 5];
-_randomXYVelocity = _logic getVariable ["randomXYVelocity", 1];
-_launchSpeed = _logic getVariable ["launchSpeed", -250];
-// _manualControl  = _logic getVariable ["manualControl", 1]; // old entry
+if (!isServer || {!_activated}) exitWith {};
+if (!canSuspend) exitWith {_this spawn OCI_fnc_ModuleHEV};
+if !([_logic] call OCI_fnc_moduleReady) exitWith {};
 
-_startHeight = _logic getVariable ["startHeight", 5500];
-_hevDropArmtmosphereStartHeight = _logic getVariable ["hevDropArmtmosphereStartHeight", 4000];
-_hevDropArmtmosphereEndHeight = _logic getVariable ["hevDropArmtmosphereEndHeight", 3000];
-_chuteDeployHeightHeight = _logic getVariable ["chuteDeployHeightHeight", 1000];
-_chuteDetachHeight = _logic getVariable ["chuteDetachHeight", 500];
-// _boasterHeight = _logic getVariable ["boasterHeight", 100]; // old entry
-
-_deleteFrigate = _logic getVariable ["deleteFrigate", 1];
-_deleteChutes = _logic getVariable ["deleteChutes", 0];
-_deleteHEVSafter = _logic getVariable ["deleteHEVafter", 600];
-
-waitUntil {
-	time > 0
+_units = _units select {_x isKindOf "CAManBase" && {alive _x}};
+if (_units isEqualTo []) exitWith {
+    [_logic, "sync the units that should drop to this module."] call OCI_fnc_moduleMessage;
 };
 
-{
-	[
-		getPos _logic,
-		_units,
-		_shipDeployment,
-		_LaunchDelay,
-		_randomXYVelocity,
-		_launchSpeed,
-		_startHeight,
-		_hevDropArmtmosphereStartHeight,
-		_hevDropArmtmosphereEndHeight,
-		_chuteDeployHeightHeight,
-		_chuteDetachHeight,
-		_deleteFrigate,
-		_deleteChutes,
-		_deleteHEVSafter,
-		true // denotes use of custom launch delay
-	] call OPTRE_Fnc_HEV;
-} call CBA_fnc_directCall;
+// Eden saves yes and no as true and false or as 1 and 0
+private _fnc_yes = {
+    params ["_name"];
+    (_logic getVariable [_name, true]) in [true, 1]
+};
 
-true
+private _settings = [
+    getPosATL _logic,
+    _units,
+    _logic getVariable ["shipDeployment", "Frigate"],
+    _logic getVariable ["LaunchDelay", 30],
+    _logic getVariable ["randomXYVelocity", 2],
+    _logic getVariable ["launchSpeed", -1],
+    _logic getVariable ["startHeight", 5000],
+    _logic getVariable ["hevDropArmtmosphereStartHeight", 3000],
+    _logic getVariable ["hevDropArmtmosphereEndHeight", 2000],
+    _logic getVariable ["chuteDeployHeightHeight", 1000],
+    _logic getVariable ["chuteDetachHeight", 500],
+    ["deleteFrigate"] call _fnc_yes,
+    ["deleteChutes"] call _fnc_yes,
+    _logic getVariable ["deleteHEVafter", 600],
+    true // use the countdown set here
+];
+[{_this call OPTRE_fnc_HEV}, _settings] call CBA_fnc_directCall;

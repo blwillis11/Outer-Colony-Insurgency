@@ -13,14 +13,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Pelicans in each faction's own paint: white and blue for the Peacekeepers, black and M81 camo with the Blackhorse Group logo for Blackhorse, and plain dark green with small blue-green markings for the OCLF
 - Pelican squads for the Peacekeepers and Blackhorse
 - Pelican Air Assault module: Peacekeepers and Blackhorse can be picked as the Pelican style and as the squads, and OCLF Desert, Arctic and Tropic as the squads
+- Drop pod (SOEIV): a new one-man pod modeled by Yngvar, with a cockpit full of screens, buttons and switches, doors that open or blow off, an air brake that folds out above it, and two live camera screens in the door: your own face, and the view outside or your team leader if they are in a pod too. Also placeable by itself in Eden and Zeus
+- Drop pod: weapons and magazines can be stored in it, from the seat or after landing. Up to four stored weapons show on its racks, with their attachments: two beside the seat and two in the side pockets
+- Drop pod: control sticks on both armrests, thick grab handles, a red gauge, rocket nozzles under the fins, and round hinges that the side doors swing open on
+- Drop pod: name, number and pay grade under each face on the screens
+- Modules: the side can be picked in the Eden and Zeus modules, and a second squad for the Pelican Air Assault
 
 ### Changed
 
 - Blackhorse: the VIP protection team (leader, bodyguards and medic) wears the Blackhorse polo instead of the blue Rangemaster shirt
 - Air assaults arrive in the right faction's Pelican instead of always the insurgent one. The 23rd Marines arrive in the stock Marine Pelican
+- ORCS drop: the ORCS come down in the new drop pods. The OCLF squad drop still uses the drop bunker with Sci-fi Support Plus, and now the pods without it
+- Modules: the Zeus windows are redone, with fewer and clearer choices that remember what was picked last
 
 ### Fixed
 
+- ORCS drop, OCLF squad drop and HEV drop: they needed UNSC Foundries or Sci-fi Support Plus and did little or nothing without them. They now work with only the required mods
+- OCLF squads from the modules no longer arrive on the BLUFOR side by default, and always have a leader
+- Pelican Air Assault: the Pelican lands on the chosen spot, waits until everyone is out and leaves. The vehicle it carries no longer drives over its own squad
+- Cancelling a Zeus module window no longer leaves the module behind
+- The Blackhorse headset no longer needs another mod (O&T Expansion Eden). Without that mod it filled the log with errors
 - HVAP-1 (both versions): optics clamp onto the rail instead of floating above it, suppressors join the barrel instead of leaving a gap, and lasers and flashlights now show, on the left side of the handguard
 - HVAP-1: a loaded gun lying on the ground no longer shows an empty magazine. It always shows a full one there, whatever is left in it
 - HVAP-1: the fire selector turns all the way to A in full auto

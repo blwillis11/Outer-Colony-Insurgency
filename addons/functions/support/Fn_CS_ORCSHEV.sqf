@@ -1,140 +1,26 @@
 /*
-	
-	OPTRE_fnc_CS_ODSTHEV
-	
-	Author: Big_Wilk; modified by Cipher
-	
-	Description: Creates coustom group of units and places them in HEV over a location.
-	Modifications: made compatible with HEV patch, improved readability and optimized
-	
-	Note: drop takes approximately 45 seconds from execution to complete (all units on the ground and out of pods)
-	
-	Command: call
-	Return: spawned group
-	
-	Parameters: 
-	0: Array or Number (Units to be droped in): 1. Array of classnames of units to be spawned: ["class", "class"] 2. Number of units to be randomly spawned: 6 [default: [] ]
-	1: position (Over which HEVs will be created): 1. position: [0, 0, 0] [default: [0, 0, 0] ]
-	2: Array of string (String should be map marker names): 1. ["MarkerOne", "MarkerTwo", "Wp3"] [default: [] ]
-	3: String (What is to be done on end waypoint): Options: "cycle" (group goes back to first waypoint), "garrison" (group garrisons nearest buildings), "patrol" (creates random patrols for groups around last waypoint), "" (group does nothing at last waypoint) [Default: "garrison" ]
-	4: side (side of units created): Options: west, east, independent, Civillain [default: west ]
-	
-	
-	Example 1: [["OPTRE_UNSC_ODST_Soldier_Scout", "OPTRE_UNSC_ODST_Soldier_Scout_AT"], ["MarkerOne", "MarkerTwo", "Wp3"], "", west] call OPTRE_fnc_CS_ODSTHEV
-	Result: Drops two 
-	
+    Drops ORCS in HEV pods.
+
+    0: ARRAY or NUMBER - classes of the soldiers, or how many random ones
+    1: ARRAY  - position
+    2: ARRAY  - names of map markers to follow
+    3: STRING - at the end: "", "garrison", "patrol" or "cycle"
+    4: SIDE
+
+    [["OCI_O_OCLF_A_O_Soldier_TL", "OCI_O_OCLF_A_O_Soldier"], getPosATL player, ["M1", "M2"], "garrison", east] call OCI_fnc_CS_ORCSHEV;
+    Returns the group. Server only.
 */
+params [["_soldiers", 4, [0, []]], ["_position", [0, 0, 0]], ["_markers", []], ["_task", "garrison"], ["_side", east]];
 
-if (!isServer) exitWith {};
+if (!isServer || {_position isEqualTo [0, 0, 0]}) exitWith {grpNull};
 
-params [
-	["_units", 1],
-	["_pos", [0, 0, 0]],
-	["_wayPoints", []],
-	["_endWaypoint", "garrison"],
-	["_side", east]
-];
-
-if (_pos isEqualTo [0, 0, 0]) exitWith {};
-
-private _units = switch (typeName (_this select 0)) do {
-	case "ARRAY": {
-		(_this select 0)
-	};
-	case "SCALAR": {
-		private _selectedUnitTypes = [];
-		for "_i" from 1 to (_this select 0) do {
-			private _randomUnitType = selectRandom [
-				"OCI_O_OCLF_A_O_Soldier",
-				"OCI_O_OCLF_A_O_Soldier_TL",
-				"OCI_O_OCLF_A_O_Soldier_Sniper",
-				"OCI_O_OCLF_A_O_Soldier_AR",
-				"OCI_O_OCLF_A_O_Soldier_GL",
-				"OCI_O_OCLF_A_O_Soldier_M",
-				"OCI_O_OCLF_A_O_Soldier_Spotter",
-				"OCI_O_OCLF_A_O_Soldier_Medic",
-				"OCI_O_OCLF_A_O_Soldier_AA",
-				"OCI_O_OCLF_A_O_Soldier_AT"
-			];
-
-			_selectedUnitTypes pushBack _randomUnitType;
-		};
-		_selectedUnitTypes
-	};
-	default {
-		["OCI_O_OCLF_A_O_Soldier", "OCI_O_OCLF_A_O_Soldier_TL", "OCI_O_OCLF_A_O_Soldier_M", "OCI_O_OCLF_A_O_Soldier_Medic"]
-	};
+if (_soldiers isEqualType 0) then {
+    private _all = ("true" configClasses (configFile >> "OCI_ModuleORCS")) apply {configName _x};
+    private _picked = [];
+    for "_i" from 1 to _soldiers do {
+        _picked pushBack selectRandom _all;
+    };
+    _soldiers = _picked;
 };
 
-diag_log format ["CS_ORCSHEV: params units=%1 pos=%2 waypoints=%3 endWP=%4 side=%5", _units, _pos, _wayPoints, _endWaypoint, _side];
-
-private _group = [[0, 0, 0], _side, _units, [], [], [], [], [], 0] call BIS_fnc_spawnGroup;
-if (isNull _group) then {
-	diag_log "CS_ORCSHEV: spawnGroup returned null";
-} else {
-	diag_log format ["CS_ORCSHEV: spawned group %1", _group];
-};
-
-private _unitsInGroup = units _group;
-
-_unitsInGroup apply {
-	private _spawnPos = [_pos, 50] call CBA_fnc_randPos;
-	_x setPos [(_spawnPos select 0), (_spawnPos select 1), 10000];
-};
-
-(leader _group) setPos [(_pos select 0), (_pos select 1), 10000];
-
-{
-	[
-		_pos,
-		_unitsInGroup,
-		"No Ship",
-		5,
-		1,
-		1,
-		2500,
-		2000,
-		1000,
-		500,
-		200,
-		true,
-		true,
-		300,
-		true
-	] call OCI_fnc_HEV;
-} call CBA_fnc_directCall;
-
-private _wayPoint =_group addWaypoint [_pos, 0];
-
-_wayPoints apply {
-	private _wayPointPos = getMarkerPos _x;
-	if (_wayPointPos isNotEqualTo [0, 0, 0]) then {
-		private _wayPointX = _group addWaypoint [_wayPointPos, 0];
-	};
-};
-
-if (count _wayPoints > 0 AND _endWaypoint != "") then {
-	switch (_endWaypoint) do {
-		case "cycle": {
-			private _wayPointX = _group addWaypoint [(getMarkerPos (_wayPoints select -1)), 0];
-			_wayPointX setWaypointType "CYCLE";
-		};
-		case "garrison": {
-			private _wayPointX = _group addWaypoint [(getMarkerPos (_wayPoints select -1)), 0];
-			_wayPointX setWaypointType "MOVE";
-			_wayPointX setWaypointStatements ["true", "0 = [(group this), (getPos this), 75, 2, false] call CBA_fnc_taskDefend"];
-		};
-		case "patrol": {
-			private _wayPointX = _group addWaypoint [(getMarkerPos (_wayPoints select -1)), 0];
-			_wayPointX setWaypointType "MOVE";
-			_wayPointX setWaypointStatements ["true", "[(group this), (getPos this), 300, 7, 'MOVE', 'AWARE', 'YELLOW', 'LIMITED', 'STAG COLUMN', 'this spawn CBA_fnc_searchNearby', [3, 6, 9]] call CBA_fnc_taskPatrol;
-			"];
-		};
-	};
-};
-
-allCurators apply {
-	_x addCuratorEditableObjects [_unitsInGroup, true];
-};
-
-_group
+[_soldiers, _position, _markers, _task, _side] call OCI_fnc_dropPods
