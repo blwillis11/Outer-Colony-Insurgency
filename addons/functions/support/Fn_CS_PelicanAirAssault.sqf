@@ -137,15 +137,6 @@ _groupSpeciality =  [_AssaultTroopsArray, 2, "AT"] call BIS_fnc_param// _groupSp
 	
 // spawn Pelican. 
 	_className = switch _style do {
-		case "OCLF_Desert": {
-			"OCI_Pelican_Innie_Desert"
-		};
-		case "OCLF_Arctic": {
-			"OCI_Pelican_Innie_Arctic"
-		};
-		case "OCLF_Tropic": {
-			"OCI_Pelican_Innie_Tropic"
-		};
 		// "10th" and "10th MEB" are the values that older missions saved for the 23rd Marines
 		case "Marines";
 		case "10th";
