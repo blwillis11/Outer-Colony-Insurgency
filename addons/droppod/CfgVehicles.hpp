@@ -43,12 +43,13 @@ class CfgVehicles
 		cost = 100000;
 		threat[] = {0, 0, 0};
 		getInRadius = 3;
-		hiddenSelections[] = {"camo1", "screen_l", "screen_r"};	// the screens show live cameras, see RenderTargets below
+		hiddenSelections[] = {"camo1", "screen_l", "screen_r", "camo2"};	// the screens show live cameras, see RenderTargets below
 		hiddenSelectionsTextures[] =
 		{
 			"\z\OCI\addons\droppod\data\droppod_co.paa",
-			"#(argb,256,512,1)r2t(oci_droppod_face,0.57)",
-			"#(argb,256,512,1)r2t(oci_droppod_out1,0.57)"
+			"#(argb,1024,512,1)r2t(oci_droppod_face,1.78)",
+			"#(argb,1024,512,1)r2t(oci_droppod_out1,1.78)",
+			"\z\OCI\addons\droppod\data\droppod_parts_co.paa"
 		};
 		hiddenSelectionsMaterials[] =
 		{
@@ -162,6 +163,16 @@ class CfgVehicles
 				animPeriod = 0.001;
 				initPhase = 0;
 			};
+			class brake_hide: main_door_hide
+			{
+				initPhase = 1;
+			};
+			class brake_deploy
+			{
+				source = "user";
+				animPeriod = 0.7;
+				initPhase = 0;
+			};
 		};
 
 		class UserActions
@@ -206,7 +217,7 @@ class CfgVehicles
 		};
 	};
 
-	// The air brake: four flaps on a rod that fold out above the falling pod
+	// The air brake after it is torn off. Until then it is a part of the pod's own model.
 	class OCI_DropPod_Brake: ThingX
 	{
 		scope = 1;

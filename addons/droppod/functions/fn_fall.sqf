@@ -42,13 +42,13 @@ if (hasInterface) then {
 
 [{
     params ["_state", "_handle"];
-    _state params ["_pod", "_ground", "_effects", "_phase", "_brake", "_timeOut", "_checked", "_last"];
+    _state params ["_pod", "_ground", "_effects", "_phase", "_timeOut", "_checked", "_last"];
 
     private _over = !alive _pod || {!(_pod getVariable ["OCI_DropPod_falling", false])};
     if (_over || {time > _timeOut}) exitWith {
         [_handle] call CBA_fnc_removePerFrameHandler;
         {deleteVehicle _x} forEach _effects;
-        if (isServer && {!isNull _brake}) then {deleteVehicle _brake};
+        if (isServer) then {_pod animateSource ["brake_hide", 1, true]};
         if (!_over && {isServer}) then {[_pod] call OCI_DropPod_fnc_land};
     };
 
@@ -85,8 +85,8 @@ if (hasInterface) then {
                 if (_last - _height < _speed * 0.1) then {
                     _pod setPosASL (_position vectorAdd [0, 0, -_speed * (time - _checked)]);
                 };
-                _state set [6, time];
-                _state set [7, _height];
+                _state set [5, time];
+                _state set [6, _height];
             };
         };
     };
@@ -94,10 +94,8 @@ if (hasInterface) then {
     if (_phase == 0 && {_height < BRAKE_OPEN}) then {
         _state set [3, 1];
         if (isServer) then {
-            _brake = createVehicle ["OCI_DropPod_Brake", [0, 0, 500], [], 0, "CAN_COLLIDE"];
-            _brake attachTo [_pod, [0, 0, 0]];
-            _brake animateSource ["brake_deploy", 1];
-            _state set [4, _brake];
+            _pod animateSource ["brake_hide", 0, true];
+            _pod animateSource ["brake_deploy", 1];
         };
         if (hasInterface) then {
             _pod say3D ["OCI_DropPod_brake", 700];
@@ -107,12 +105,16 @@ if (hasInterface) then {
 
     if (_phase == 1 && {_height < BRAKE_GONE}) then {
         _state set [3, 2];
-        if (isServer && {!isNull _brake}) then {
-            // Torn off and thrown up and to the side
-            detach _brake;
+        if (isServer) then {
+            // Torn off and thrown up and to the side: a loose one takes the place of the one on the pod
+            private _brake = createVehicle ["OCI_DropPod_Brake", [0, 0, 500], [], 0, "CAN_COLLIDE"];
+            _brake disableCollisionWith _pod;
+            _brake animateSource ["brake_deploy", 1, true];
+            _brake setVectorDirAndUp [vectorDir _pod, vectorUp _pod];
+            _brake setPosWorld (_pod modelToWorldVisualWorld [0, 0, 0]);
+            _pod animateSource ["brake_hide", 1, true];
             _brake setVelocity [random 8 - 4, random 8 - 4, 14];
             _brake addTorque [random 200 - 100, random 200 - 100, 0];
-            _state set [4, objNull];
             [_brake] spawn {
                 params ["_brake"];
                 sleep 8;
@@ -120,4 +122,4 @@ if (hasInterface) then {
             };
         };
     };
-}, 0, [_pod, _ground, _effects, 0, objNull, time + 120, time + 1, 1e6]] call CBA_fnc_addPerFrameHandler;
+}, 0, [_pod, _ground, _effects, 0, time + 120, time + 1, 1e6]] call CBA_fnc_addPerFrameHandler;

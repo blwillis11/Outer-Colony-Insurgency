@@ -15,6 +15,18 @@ if (!hasInterface) exitWith {};
         _camera camCommit 0;
         _camera cameraEffect ["Internal", "Back", "oci_droppod_leader"];
 
+        // Placed anew for every picture. Attached to a pod that falls this fast, it would trail meters behind.
+        private _follow = addMissionEventHandler ["Draw3D", {
+            _thisArgs params ["_camera"];
+            private _filmed = _camera getVariable ["OCI_DropPod_filmed", objNull];
+            if (isNull _filmed) exitWith {};
+            // The same place as that pod's own face camera
+            private _from = _filmed modelToWorldVisualWorld (_filmed selectionPosition ["cam_face_pos", "Memory"]);
+            private _to = _filmed modelToWorldVisualWorld (_filmed selectionPosition ["cam_face_dir", "Memory"]);
+            _camera setPosWorld _from;
+            _camera setVectorDirAndUp [_from vectorFromTo _to, vectorUpVisual _filmed];
+        }, [_camera]];
+
         private _live = false;
         private _filmed = objNull;  // the leader's pod
 
@@ -26,12 +38,8 @@ if (!hasInterface) exitWith {};
             _pod setVariable ["OCI_DropPod_leaderLive", _live];
 
             if (_live && {_leaderPod != _filmed}) then {
-                // The same place as that pod's own face camera
                 _filmed = _leaderPod;
-                private _from = _leaderPod selectionPosition ["cam_face_pos", "Memory"];
-                private _to = _leaderPod selectionPosition ["cam_face_dir", "Memory"];
-                _camera attachTo [_leaderPod, _from];
-                _camera setVectorDirAndUp [_from vectorFromTo _to, [0, 0, 1]];
+                _camera setVariable ["OCI_DropPod_filmed", _leaderPod];
             };
 
             // Starts on the leader, and leaves that picture when the leader dies or gets out
@@ -47,7 +55,7 @@ if (!hasInterface) exitWith {};
         _pod setVariable ["OCI_DropPod_leaderLive", false];
         [_pod, 1] call OCI_DropPod_fnc_nextCamera;
         _camera cameraEffect ["Terminate", "Back", "oci_droppod_leader"];
-        detach _camera;
+        removeMissionEventHandler ["Draw3D", _follow];
         camDestroy _camera;
     };
 }, true] call CBA_fnc_addPlayerEventHandler;
