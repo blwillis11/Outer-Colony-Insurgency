@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-26
+### Changed
+
+- Weapons: the M6C and M6J are no longer much weaker than vanilla. They now do about 5% less damage than similar vanilla 9mm guns at every range
+
 ## [1.3.0] - 2026-12-26
 ### Added
 
