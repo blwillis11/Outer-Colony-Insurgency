@@ -22,7 +22,8 @@ private _number = 0;
 {_number = (_number * 31 + _x + 7) mod 899981} forEach toArray _name;
 private _grade = ["E2", "E4", "E5", "O1", "O3", "O4", "O6"] param [rankId _unit, "E2"];
 
+// The strips on the screens show the middle eighth of this square
 format [
-    "#(argb,1024,128,3)text(1,1,""RobotoCondensed"",0.7,""#00000000"",""#2fd04a"",""%1  %2.%3(%4)"")",
+    "#(argb,512,512,3)text(1,1,""RobotoCondensed"",0.085,""#00000000"",""#2fd04a"",""%1  %2.%3(%4)"")",
     _last, (_words select 0) select [0, 1], _number + 100000, _grade
 ]

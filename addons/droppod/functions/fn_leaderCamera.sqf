@@ -53,7 +53,9 @@ if (!hasInterface) exitWith {};
             };
             // When another script's camera ends, this picture goes black. Only then: done at any other time it would end that camera.
             private _wasAway = _away;
-            _away = (positionCameraToWorld [0, 0, 0]) distance (_pod modelToWorldVisual [0, 0, 2]) > 20;
+            private _head = _pod modelToWorldVisual [0, -0.42, 2.36];
+            private _reach = [1.2, 20] select (_pod getVariable ["OCI_DropPod_falling", false]);    // the two are a frame apart in the fall
+            _away = (positionCameraToWorld [0, 0, 0]) distance _head > _reach;
             if (_wasAway && {!_away}) then {
                 _camera cameraEffect ["Internal", "Back", "oci_droppod_leader"];
             };
