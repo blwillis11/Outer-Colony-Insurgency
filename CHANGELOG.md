@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Pelicans in each faction's own paint: white and blue for the Peacekeepers, black and M81 camo with the Blackhorse Group logo for Blackhorse, and plain dark green with small blue-green markings for the OCLF
 - Pelican squads for the Peacekeepers and Blackhorse
 - Pelican Air Assault module: Peacekeepers and Blackhorse can be picked as the Pelican style and as the squads, and OCLF Desert, Arctic and Tropic as the squads
-- Drop pod (SOEIV): a new one-man pod modeled by Yngvar, with a cockpit, doors that open or blow off, an air brake that folds out above it, and two live camera screens in the door: your own face, and your team leader or the view outside. Also placeable by itself in Eden and Zeus
+- Drop pod (SOEIV): a new one-man pod modeled by Yngvar, with a cockpit, doors that open or blow off, an air brake that folds out above it, and two live camera screens in the door: your own face, and the view outside or your team leader if they are in a pod too. Also placeable by itself in Eden and Zeus
 - Modules: the side can be picked in the Eden and Zeus modules, and a second squad for the Pelican Air Assault
 
 ### Changed

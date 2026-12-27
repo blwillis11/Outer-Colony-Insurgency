@@ -12,7 +12,7 @@ params ["_pod", ["_view", -1]];
 if (_view < 0) then {
     _view = ((_pod getVariable ["OCI_DropPod_view", 1]) + 1) mod 5;
 };
-// No picture of the leader for the leader, or when the leader is dead
+// No picture of the leader for the leader, or when the leader is dead or not in a pod
 if (_view == 0 && {!(_pod getVariable ["OCI_DropPod_leaderLive", false])}) then {
     _view = 1;
 };
