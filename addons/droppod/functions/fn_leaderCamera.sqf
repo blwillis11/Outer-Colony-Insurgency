@@ -23,8 +23,10 @@ if (!hasInterface) exitWith {};
             // The same place as that pod's own face camera
             private _from = _filmed modelToWorldVisualWorld (_filmed selectionPosition ["cam_face_pos", "Memory"]);
             private _to = _filmed modelToWorldVisualWorld (_filmed selectionPosition ["cam_face_dir", "Memory"]);
-            _camera setPosWorld _from;
-            _camera setVectorDirAndUp [_from vectorFromTo _to, vectorUpVisual _filmed];
+            // Aimed with a target: turning the camera itself has no effect on the picture
+            _camera camSetPos ASLToAGL _from;
+            _camera camSetTarget ASLToAGL (_from vectorAdd ((_from vectorFromTo _to) vectorMultiply 10));
+            _camera camCommit 0;
         }, [_camera]];
 
         private _live = false;

@@ -50,7 +50,7 @@ class OCI_ZeusEdit: RscEdit
 };
 class OCI_ZeusCancel: RscButtonMenu
 {
-    idc = -1;
+    idc = 2;    // the game's own number for Cancel, which closes the window
     text = "Cancel";
     x = OCI_EXPR(0.5 - 15 * OCI_GRID_W);
     w = OCI_EXPR(6 * OCI_GRID_W);
@@ -59,7 +59,7 @@ class OCI_ZeusCancel: RscButtonMenu
 };
 class OCI_ZeusStart: RscButtonMenu
 {
-    idc = -1;
+    idc = 2199;
     text = "Start";
     x = OCI_EXPR(0.5 + 9 * OCI_GRID_W);
     w = OCI_EXPR(6 * OCI_GRID_W);

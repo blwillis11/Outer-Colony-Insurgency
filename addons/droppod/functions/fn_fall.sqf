@@ -111,7 +111,7 @@ if (hasInterface) then {
             _brake disableCollisionWith _pod;
             _brake animateSource ["brake_deploy", 1, true];
             _brake setVectorDirAndUp [vectorDir _pod, vectorUp _pod];
-            _brake setPosWorld (_pod modelToWorldVisualWorld [0, 0, 0]);
+            _brake setPosWorld (_pod modelToWorldVisualWorld [0, -0.633, 4.17]);
             _pod animateSource ["brake_hide", 1, true];
             _brake setVelocity [random 8 - 4, random 8 - 4, 14];
             _brake addTorque [random 200 - 100, random 200 - 100, 0];
