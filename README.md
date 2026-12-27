@@ -8,4 +8,5 @@ Gear randomization code by Crisco.
 
 ## Credits
 
+- Drop pod model by Yngvar, commissioned for this mod
 - HVAP-1 rifle model: "HVAP-1" (https://skfb.ly/ouIYY) by valterjherson1, licensed under Creative Commons Attribution 4.0 (http://creativecommons.org/licenses/by/4.0/), changed for Arma 3

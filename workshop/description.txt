@@ -65,7 +65,8 @@ A compact .45 ACP submachine gun by Hannibal, with or without a stock. It has it
 [*][b]Militia intel items[/b]: a laptop, map, documents and radio that players can pick up, each with its own title and text in Eden, and usable as objectives
 [*][b]Militia roadside bombs[/b] hidden next to garbage, junk or tires, which players can find and defuse
 [*][b]Militia radio chatter[/b]: ten conversations in synthetic voices with subtitles, played by the radio item or a module
-[*][b]Modules[/b]: Pelican air assault, ORCS drop, OCLF squad drop and HEV drop
+[*][b]Modules[/b]: Pelican air assault, ORCS drop, OCLF squad drop and HEV drop, for Eden and Zeus
+[*][b]Drop pod[/b]: a one-man pod with a cockpit, doors that open or blow off, an air brake and live camera screens, used by the ORCS drop and placeable by itself
 [*][b]OCLF field gear[/b]: stocked crates, a radio set, a command table and camo nets
 [*][b]Over 150 props[/b]: propaganda posters, graffiti, banners, checkpoint signs, wanted posters, and shop and street signs for colony towns, many with damaged versions
 [*][b]Flags and spray logos[/b] for dressing up a map
@@ -94,6 +95,7 @@ A few vehicles use models from Arma 3 DLC (Apex, Jets and Tanks), and you may ne
 [*]Operation TREBUCHET by Article 2 Studios
 [*]Scifi Vehicles Pack by its authors
 [*]"[url=https://skfb.ly/ouIYY]HVAP-1[/url]" by valterjherson1, licensed under [url=http://creativecommons.org/licenses/by/4.0/]Creative Commons Attribution 4.0[/url], changed for Arma 3
+[*]Drop pod modeled by Yngvar
 [*]HVAP-1 sounds cut from [url=https://opengameart.org/content/the-free-firearm-sound-library]The Free Firearm Sound Library[/url] by Ben Jaszczak, Brian Nelson, Kevin Heras and Matthew Nanney
 [/list]
 The pictures on this page are renders of the mod's models, not in-game screenshots.
