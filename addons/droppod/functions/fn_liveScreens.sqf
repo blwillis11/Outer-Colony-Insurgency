@@ -26,6 +26,7 @@
 
 params ["_unit", "_pod"];
 if (!hasInterface) exitWith {};
+disableSerialization;
 
 // The painted screens come back when the player leaves
 private _painted = getArray (configOf _pod >> "hiddenSelectionsTextures") param [SCREENS, ""];
@@ -147,6 +148,7 @@ private _warned = false;
 private _last = [];         // height and time of the last look, for the speed
 private _speed = 0;
 private _wasFalling = false;
+private _fellAt = 0;
 private _others = [];
 private _othersAt = 0;
 private _heat = 0;
@@ -176,6 +178,7 @@ private _fnc_look = {
         if (_falling && {!_wasFalling}) then {
             _last = [];
             _speed = 0;
+            _fellAt = time;
         };
         _wasFalling = _falling;
         if (_falling) then {
@@ -196,9 +199,9 @@ private _fnc_look = {
         private _left = "-:--";
         private _way = [];
         if (_falling) then {
-            // As fn_fall.sqf slows it down. Above the chute it is as fast as it is seen to be
+            // As fn_fall.sqf slows it down. Above the chute it is as fast as it is seen to be, once it has picked up speed
             private _seconds = switch (true) do {
-                case (_height > SLOW_AT): {7 + (_height - SLOW_AT) / ((_speed min FAST) max 90)};
+                case (_height > SLOW_AT): {7 + (_height - SLOW_AT) / ([(_speed min FAST) max 90, FAST] select (time < _fellAt + 4))};
                 case (_height > BRACE_AT): {2.8 + 2.5 * ln (1 + 13 / 3 * (_height - BRACE_AT) / (SLOW_AT - BRACE_AT))};
                 default {_height / 20};
             };
