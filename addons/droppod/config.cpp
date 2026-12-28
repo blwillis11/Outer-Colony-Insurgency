@@ -26,7 +26,7 @@ class Extended_GetOut_EventHandlers
 	{
 		class OCI_DropPod
 		{
-			getOut = "if (isServer && {(_this select 0) animationSourcePhase 'main_door_hide' < 0.5} && {!((_this select 0) getVariable ['OCI_DropPod_sealed', false])}) then {[_this select 0, 'open'] call OCI_DropPod_fnc_door}";
+			getOut = "if (isServer && {(_this select 0) animationSourcePhase 'main_door_hide' < 0.5} && {!((_this select 0) getVariable ['OCI_DropPod_sealed', false])} && {!((_this select 0) getVariable ['OCI_DropPod_falling', false])}) then {[_this select 0, 'open'] call OCI_DropPod_fnc_door}";
 		};
 	};
 };

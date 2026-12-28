@@ -65,7 +65,7 @@ class CfgVehicles
 		supplyRadius = 3;
 		memoryPointSupply = "door_action";
 
-		hiddenSelections[] = {"camo1", "screen_l", "screen_r", "camo2", "jets", "name_l", "name_r"};	// the screens show live cameras, see RenderTargets below
+		hiddenSelections[] = {"camo1", "screen_l", "screen_r", "camo2", "jets", "name_l", "name_r", "squad_0", "squad_1", "squad_2", "squad_3", "squad_4", "squad_5", "squad_6", "squad_7"};	// the screens show live cameras, see RenderTargets below
 		hiddenSelectionsTextures[] =
 		{
 			"\z\OCI\addons\droppod\data\droppod_co.paa",
@@ -73,8 +73,8 @@ class CfgVehicles
 			"#(argb,1024,512,1)r2t(oci_droppod_out1,1.78)",
 			"\z\OCI\addons\droppod\data\droppod_parts_co.paa",
 			"\z\OCI\addons\droppod\data\droppod_flame_ca.paa",
-			"",	// names under the faces, see fn_nameTag.sqf
-			""
+			"", "",	// names under the faces, see fn_nameTag.sqf
+			"", "", "", "", "", "", "", ""	// the group list, see fn_groupList.sqf
 		};
 		hiddenSelectionsMaterials[] =
 		{
@@ -193,6 +193,14 @@ class CfgVehicles
 				initPhase = 1;
 			};
 			class jets_hide: brake_hide {};
+			class altimeter: main_door_rotation	// 0: all of its red blocks, 1: none
+			{
+				animPeriod = 1;
+			};
+			class hatches: main_door_rotation	// 1: the ones in the sides are out
+			{
+				animPeriod = 2;
+			};
 			class brake_deploy
 			{
 				source = "user";

@@ -26,7 +26,7 @@ if (hasInterface) then {
 
 [{
     params ["_state", "_handle"];
-    _state params ["_pod", "_ground", "_effects", "_phase", "_timeOut", "_checked", "_last", "_smokeFrom", "_flamesNow", "_fire", "_glow", "_shakeAt", "_started", "_heard", "_loopAt", "_seenAt", "_seen"];
+    _state params ["_pod", "_ground", "_effects", "_phase", "_timeOut", "_checked", "_last", "_smokeFrom", "_flamesNow", "_fire", "_glow", "_shakeAt", "_started", "_heard", "_loopAt", "_seenAt", "_seen", "_altimeterAt"];
 
     private _over = !alive _pod || {!(_pod getVariable ["OCI_DropPod_falling", false])};
     if (_over || {time > _timeOut}) exitWith {
@@ -40,6 +40,8 @@ if (hasInterface) then {
     };
 
     private _height = ((getPosASLVisual _pod) select 2) - (_ground select 2);
+    // Over the network the pod can still be where it was before the server moved it up. Not a landing yet
+    if (time < _started + 5 && {_height < 0.5 * (_pod getVariable ["OCI_DropPod_from", 0])} && {vectorMagnitude velocity _pod < 5}) exitWith {};
 
     // Flames bright enough to stand out from the sky by day, and not a solid shape at night. Seen on this machine only, so
     // everyone sets it. Looked at all the way down: right after a change of time the game still tells the old light.
@@ -169,6 +171,10 @@ if (hasInterface) then {
 
     // Fast until the air brake is out, then slower and slower, and a hard landing at the end
     if (local _pod) then {
+        if (time > _altimeterAt) then {
+            _pod animateSource ["altimeter", linearConversion [_pod getVariable ["OCI_DropPod_from", 5000], 0, _height, 0, 1, true]];
+            _state set [17, time + 0.5];
+        };
         private _speed = if (_height > BRAKE_GONE) then {
             linearConversion [BRAKE_OPEN - 40, BRAKE_GONE, _height, 160, 30, true]
         } else {
@@ -244,4 +250,4 @@ if (hasInterface) then {
             }, [_pod], 0.05] call CBA_fnc_waitAndExecute;
         };
     };
-}, 0, [_pod, _ground, _effects, 0, time + 120, time + 1, 1e6, _smokeFrom, "none", _pod getVariable ["OCI_DropPod_fire", []], objNull, 0, time, [], 0, [], []]] call CBA_fnc_addPerFrameHandler;
+}, 0, [_pod, _ground, _effects, 0, time + 120, time + 1, 1e6, _smokeFrom, "none", _pod getVariable ["OCI_DropPod_fire", []], objNull, 0, time, [], 0, [], [], 0]] call CBA_fnc_addPerFrameHandler;

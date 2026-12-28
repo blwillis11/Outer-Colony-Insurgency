@@ -49,13 +49,29 @@ playSound3D ["A3\Sounds_F\sfx\missions\vehicle_collision.wss", _pod, false, _gro
 playSound3D ["OPTRE_FunctionsLibrary\sound\OPTRE_HEV_ImpactDebris.ogg", _pod, false, _ground, 1.5, 1, 450];
 
 // Its inventory can be reached from now on
-_pod lock 0;
+[_pod, 0] remoteExecCall ["lock", _pod];
 
 private _soldier = _pod getVariable ["OCI_DropPod_soldier", objNull];
 if (isNull _soldier) exitWith {
     // Sent down with supplies only: open for everyone
     [_pod, "blow"] call OCI_DropPod_fnc_door;
 };
+// The side hatches slide out with ammunition for the weapons the soldier carries
+_pod animateSource ["altimeter", 1, true];
+_pod animateSource ["hatches", 1];
+[[_pod, _soldier], {
+    // On the soldier's own machine: only that one is sure to know what is loaded
+    params ["_pod", "_soldier"];
+    {
+        _x params ["_magazines", "_count"];
+        {_pod addMagazineCargoGlobal [_x, _count]} forEach (_magazines arrayIntersect _magazines);
+    } forEach [
+        [primaryWeaponMagazine _soldier, 4],
+        [handgunMagazine _soldier, 2],
+        [secondaryWeaponMagazine _soldier, 1]
+    ];
+}] remoteExec ["call", _soldier];
+
 if (isPlayer _soldier) exitWith {
     // Players blow the door themselves
     [_soldier, true] remoteExecCall ["allowDamage", _soldier];

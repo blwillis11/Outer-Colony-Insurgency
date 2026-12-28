@@ -34,7 +34,7 @@ if (_what == "blow" && {_pod animationSourcePhase "main_door_hide" < 0.5}) exitW
         _door setVelocityModelSpace [random 2 - 1, 11, 4];
         _door addTorque (_pod vectorModelToWorld [-150 - random 150, 0, random 60 - 30]);
         playSound3D ["OPTRE_core\data\sounds\OPTRE_Sounds_HEV_Pop.ogg", _pod, false, getPosASL _pod, 5, 1, 250];
-        _pod lock 0;
+        [_pod, 0] remoteExecCall ["lock", _pod];
         // Out behind it
         [{
             params ["_pod"];
@@ -57,4 +57,4 @@ private _open = parseNumber (_what != "close");
 _pod animateSource ["left_door_rotation", _open];
 _pod animateSource ["right_door_rotation", _open];
 _pod animateSource ["main_door_rotation", _open];
-_pod lock 0;
+[_pod, 0] remoteExecCall ["lock", _pod];

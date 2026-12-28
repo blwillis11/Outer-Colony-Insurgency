@@ -50,10 +50,18 @@ switch _what do {
     };
     case "zero": {["", "#CCFAEB"] call _fnc_text};
     case "engine": {call _fnc_engines};
-    case "dark": {_dark cutText ["", "BLACK OUT", 0.5]};
+    case "dark": {
+        _dark cutText ["", "BLACK OUT", 0.5];
+        OCI_DropPod_isDark = true;
+        // Never leave anyone in the dark who died or lost the seat in between
+        [{
+            if (OCI_DropPod_isDark) then {("OCI_DropPod_dark" call BIS_fnc_rscLayer) cutText ["", "BLACK IN", 1]};
+        }, [], 20] call CBA_fnc_waitAndExecute;
+    };
     case "tone": {
         call _fnc_engines;
         playSound "OPTRE_Sounds_HEV_Tone";
+        OCI_DropPod_isDark = false;
         _dark cutText ["", "BLACK IN", 2];  // the ship shows as the clamps let go
     };
     case "launch": {
