@@ -13,17 +13,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Pelicans in each faction's own paint: white and blue for the Peacekeepers, black and M81 camo with the Blackhorse Group logo for Blackhorse, and plain dark green with small blue-green markings for the OCLF
 - Pelican squads for the Peacekeepers and Blackhorse
 - Pelican Air Assault module: Peacekeepers and Blackhorse can be picked as the Pelican style and as the squads, and OCLF Desert, Arctic and Tropic as the squads
-- Drop pod (SOEIV): a new one-man pod modeled by Yngvar, with a cockpit full of screens, buttons and switches, doors that open or blow off, an air brake that folds out above it, and two live camera screens in the door: your own face, and the view outside or your team leader if they are in a pod too. Also placeable by itself in Eden and Zeus
+- Drop pod (SOEIV): a new one-man pod modeled by Yngvar, with a cockpit full of screens, buttons and switches, doors that open or blow off, an air brake that folds out above it, lit screens with live values for whoever sits in it (radar with the group and the landing spot, the way from high orbit to low atmosphere, what comes next, whether your side has spotted enemies at the landing spot, your weapon and magazines, time to landing, compass, the state of the pod), and two live camera screens in the door: your own face, and the view outside or your team leader if they are in a pod too. Also placeable by itself in Eden and Zeus
 - Drop pod: weapons and magazines can be stored in it, from the seat or after landing. Up to four stored weapons show on its racks, with their attachments: two beside the seat and two in the side pockets
 - Drop pod: control sticks on both armrests, thick grab handles, a red gauge, rocket nozzles under the fins, and round hinges that the side doors swing open on
 - Drop pod: name, number and pay grade under each face on the screens
+- Drop pod: the tall screen on the left lists your group, the one on the right the state of the pod, and after landing the side pockets slide out of the sides, each with the gun stored in it and magazines for the weapons you carry. Blowing the door gets you out, and getting out opens the doors. You sit in it in a pose made for its seat, with both hands on the sticks
+- Drop Pod Console module: makes any object, such as a terminal, the console of drop pods linked by their variable names. Its drop menu looks like the screens inside the pods and shows who is in which pod and lets the players pick the landing spot on a map, the ship (Frigate, Corvette or none), height, spread and countdown. The countdown can be stopped, and until it ends people can still get in: whoever sits in a linked pod at zero drops. The linked pods stay where they are, empty and ready for the next drop: while the screen is black for a few seconds, players and what is stored in their pods move into new pods, then they hang under the ship for four seconds before the launch, and the drop has the sounds of OPTRE's HEV drop. One console can serve up to six named pod bays, each with a landing spot of its own. For Eden, Zeus and scripts
 - Modules: the side can be picked in the Eden and Zeus modules, and a second squad for the Pelican Air Assault
 
 ### Changed
 
 - Blackhorse: the VIP protection team (leader, bodyguards and medic) wears the Blackhorse polo instead of the blue Rangemaster shirt
 - Air assaults arrive in the right faction's Pelican instead of always the insurgent one. The 23rd Marines arrive in the stock Marine Pelican
-- ORCS drop: the ORCS come down in the new drop pods. The OCLF squad drop still uses the drop bunker with Sci-fi Support Plus, and now the pods without it
+- ORCS drop: the ORCS come down in the new drop pods. They burn with reentry flames on the way down. The OCLF squad drop still uses the drop bunker with Sci-fi Support Plus, and now the pods without it
 - Modules: the Zeus windows are redone, with fewer and clearer choices that remember what was picked last
 
 ### Fixed
