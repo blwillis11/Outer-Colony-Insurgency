@@ -22,3 +22,11 @@ class CfgMovesMaleSdr: CfgMovesBasic
 		};
 	};
 };
+// The tall characters of Operation TREBUCHET have another skeleton: they keep its own pose
+class CfgMovesBasicSevenFoot
+{
+	class ManActions
+	{
+		OCI_DropPod_Seat = "OPTRE_Driver_HEV";
+	};
+};

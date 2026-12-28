@@ -9,7 +9,7 @@ class CfgPatches
 		units[] = {"OCI_DropPod", "OCI_DropPod_Console"};
 		weapons[] = {};
 		requiredVersion = 2.12;
-		requiredAddons[] = {"A3_Static_F", "A3_Anims_F_Config_Sdr", "cba_common"};
+		requiredAddons[] = {"A3_Static_F", "A3_Anims_F_Config_Sdr", "cba_common", "OPTRE_Vehicles_HEV", "OPTRE_MJOLNIR_data_anims_Anims_F_Config_Sdr"};
 	};
 };
 
