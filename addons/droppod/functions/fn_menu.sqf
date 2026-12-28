@@ -82,7 +82,7 @@ switch _mode do {
         private _last = createHashMapFromArray (profileNamespace getVariable ["OCI_DropPod_menu", []]);
         private _ships = (call _fnc_ships) apply {_x select 0};
         private _ship = _settings getOrDefault ["ship", ""];
-        if (_ship == "") then {_ship = _last getOrDefault ["ship", _ships select 0]};
+        if (_ship == "") then {_ship = _ships select 0};     // not the last one: after one drop without a ship there would never be one again
         if !(_ship in _ships) then {_ship = "None"};
 
         private _picked = createHashMapFromArray [
@@ -248,7 +248,12 @@ switch _mode do {
             [if (_going isEqualTo []) then {
                 "Get in the pods before it reaches zero"
             } else {
-                format ["Ready. About %1 s to the ground.", round ((_picked get "height") / 160 + 6)]
+                private _name = (_ships select {_x select 0 == _picked get "ship"}) param [0, ["None"]];
+                format [
+                    "Ready. %1, about %2 s to the ground.",
+                    if (_name select 0 == "None") then {"No ship"} else {"From the " + toLower (_name select 1)},
+                    round ((_picked get "height") / 160 + 6)
+                ]
             }, TEXT] call _say;
         } else {
             [_problem, [MUTED, RED] select (_spot isNotEqualTo [] && {([_spot] call _fnc_allowed) != ""})] call _say;
@@ -346,7 +351,7 @@ switch _mode do {
         };
         private _picked = call _fnc_picked;
         private _settings = ["ship", "height", "spread", "countdown"] apply {[_x, _picked get _x]};
-        profileNamespace setVariable ["OCI_DropPod_menu", +_settings];
+        profileNamespace setVariable ["OCI_DropPod_menu", _settings select {_x select 0 != "ship"}];
         private _own = _picked get "bays";
         _settings pushBack ["bays", (keys _own) apply {[_x, _own get _x]}];
         private _spot = _picked get "spot";
