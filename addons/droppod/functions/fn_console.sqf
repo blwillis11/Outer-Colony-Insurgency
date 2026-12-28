@@ -9,7 +9,7 @@
         "side"    "ANY", "WEST", "EAST" or "INDEPENDENT": who may use it (Default: "ANY")
         "ship"    a class of OCI_DropPod_Ships, "None", or "" to let the players choose (Default: "")
         "height"  meters over the ground the slider starts at (Default: 5000)
-        "refill"  true: a fresh, empty pod takes the place of each one that dropped (Default: true)
+        "refill"  true: the pods stay for the next drop, false: each one goes away once it has been used (Default: true)
         "cleanUp" minutes after landing until an empty pod goes away, 0 for never (Default: 10)
         "areas"   triggers. If there are any, pods can only land inside them (Default: [])
 

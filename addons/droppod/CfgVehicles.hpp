@@ -363,8 +363,8 @@ class CfgVehicles
 			class refill: Checkbox
 			{
 				property = "OCI_DropPod_Console_refill";
-				displayName = "Refill the pods";
-				tooltip = "A fresh, empty pod with the same name takes the place of each one that dropped. What was stored goes down with the old one.";
+				displayName = "Keep the pods";
+				tooltip = "The linked pods stay where they are for the next drop: players and what is stored move into new pods under the ship. Off: each linked pod goes away once it has been used.";
 				typeName = "BOOL";
 				defaultValue = "true";
 			};

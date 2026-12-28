@@ -1,6 +1,7 @@
 /*
-    Starts the countdown of the drop menu (fn_menu.sqf), or stops it. At zero whoever sits in the linked pods is taken along.
-    Until then the pods stay open: people can still get in and out. Server only.
+    Starts the countdown of the drop menu (fn_menu.sqf), or stops it. Until zero the linked pods stay open: people can still
+    get in and out. Then whoever sits in them is moved into new pods under the ship, together with what is stored there, as in OPTRE's
+    HEV drop. The linked pods stay where they are, empty and ready for the next drop. Server only.
 
     0: OBJECT - the console
     1: OBJECT - the player who pressed the button
@@ -16,6 +17,7 @@
 #define DARK 8      // from there to the launch
 #define LIGHT 4     // seconds before the launch when the picture comes back: time to see the ship from the seat
 #define ONE_SHIP 500    // meters between landing spots that one ship can serve
+#define SEATED 6    // seconds that a player's machine has to change pods
 #define NEAR 40     // meters around the console where players are told that nobody was in a pod
 
 params ["_console", "_player", ["_extra", []], ["_spot", []], ["_picked", []]];
@@ -87,7 +89,7 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + (_all get "cou
     {
         [_x, "close"] call OCI_DropPod_fnc_door;
         [_x, 2] remoteExecCall ["lock", _x];
-        _x setVariable ["OCI_DropPod_sealed", true, true];  // its doors stay shut until it has landed
+        _x setVariable ["OCI_DropPod_sealed", true, true];  // getting out doesn't open its doors
     } forEach _pods;
 
     private _fnc_tell = {
@@ -95,23 +97,6 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + (_all get "cou
         if (_players isNotEqualTo []) then {_this remoteExecCall ["OCI_DropPod_fnc_seat", _players]};
     };
     ["engine", 0, _launch - CBA_missionTime] call _fnc_tell;
-
-    // Where each pod stands: a fresh one takes its place later
-    private _homes = _pods apply {
-        private _parent = attachedTo _x;
-        [getPosASL _x, vectorDir _x, vectorUp _x, _parent, if (isNull _parent) then {[]} else {_parent worldToModel ASLToAGL getPosWorld _x}]
-    };
-    private _fnc_putInPlace = {
-        params ["_pod", "_home"];
-        _home params ["_position", "_dir", "_up", "_parent", "_offset"];
-        if (isNull _parent) then {
-            _pod setVectorDirAndUp [_dir, _up];
-            _pod setPosASL _position;
-        } else {
-            _pod attachTo [_parent, _offset];
-            _pod setVectorDirAndUp [_parent vectorWorldToModel _dir, _parent vectorWorldToModel _up];
-        };
-    };
 
     // One group of pods for each landing spot: the first pod on it, the others in a ring around it
     private _spots = createHashMapFromArray (_all get "bays");
@@ -135,17 +120,28 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + (_all get "cou
     } forEach _pods;
     sleep DOORS;
 
-    // Black while they are moved up. They hang there in the dark at first, then see the ship and the ground until they are let go
+    // Black while they change pods. They hang there in the dark at first, then see the ship and the ground until they are let go
     ["dark"] call _fnc_tell;
     sleep FADE;
+
+    // A new pod for each one that goes
+    private _drops = [];
+    {
+        private _drop = createVehicle ["OCI_DropPod", ASLToAGL ((_places select _forEachIndex) vectorAdd [0, 0, _height + 15 * _forEachIndex]), [], 0, "CAN_COLLIDE"];
+        _drop allowDamage false;
+        _drop setDir getDir _x;
+        _drop setVariable ["OCI_DropPod_sealed", true, true];   // its doors stay shut until it has landed
+        _drops pushBack _drop;
+    } forEach _pods;
     private _vessel = [];
     if (_hasShip) then {
         // Landing spots far from each other get a ship each
         private _ships = [];
         {
             _x params ["_where", "_together"];
+            _together = _together apply {_drops select (_pods find _x)};
             private _index = _ships findIf {(_x select 0) distance2D _where < ONE_SHIP};
-            if (_index < 0) then {_ships pushBack [_where, +_together]} else {(_ships select _index select 1) append _together};
+            if (_index < 0) then {_ships pushBack [_where, _together]} else {(_ships select _index select 1) append _together};
         } forEach _groups;
         {
             _x params ["_where", "_together"];
@@ -162,9 +158,52 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + (_all get "cou
             _x attachTo [_hook, [0, 0, 0]];
             _hooks pushBack _hook;
         };
+    } forEach _drops;
+
+    // Everyone and everything stored goes over into the new pods
+    private _back = CBA_missionTime + DARK - LIGHT;
+    private _soldiers = _pods apply {if (alive gunner _x) then {gunner _x} else {objNull}};
+    private _moving = [];
+    {
+        private _drop = _drops select _forEachIndex;
+        private _soldier = _soldiers select _forEachIndex;
+        [_x, _drop] call OCI_DropPod_fnc_moveCargo;
+        if (!isNull _soldier) then {
+            _moving pushBack [_soldier, _drop];
+            [_soldier, _drop] remoteExec ["OCI_DropPod_fnc_changePod", _soldier];
+        };
     } forEach _pods;
-    // The sounds must end with the launch, however long the ship took to load
-    sleep (DARK - LIGHT);
+    private _until = CBA_missionTime + SEATED;
+    waitUntil {
+        sleep 0.1;
+        CBA_missionTime > _until || {_moving findIf {_x params ["_soldier", "_drop"]; alive _soldier && {gunner _drop != _soldier}} < 0}
+    };
+    {
+        _x params ["_soldier", "_drop"];
+        if (gunner _drop != _soldier) then {
+            diag_log text format ["Drop pods: %1 did not get into the new pod in time", _soldier];
+            _soldiers set [_drops find _drop, objNull];
+            if (isPlayer _soldier) then {["light"] remoteExecCall ["OCI_DropPod_fnc_seat", _soldier]};   // not left in the dark
+        };
+    } forEach _moving;
+    {[_x, 2] remoteExecCall ["lock", _x]} forEach _drops;
+
+    // The linked pods are free again, or gone if they only serve once
+    {
+        _x setVariable ["OCI_DropPod_sealed", false, true];
+        if (_settings getOrDefault ["refill", true]) then {[_x, "open"] call OCI_DropPod_fnc_door} else {deleteVehicle _x};
+    } forEach _pods;
+    if !(_settings getOrDefault ["refill", true]) then {
+        _console setVariable ["OCI_DropPod_pods", (_console getVariable ["OCI_DropPod_pods", []]) - _pods, true];
+    };
+    _console setVariable ["OCI_DropPod_choice", [[], [], []], true];
+    {
+        _x addCuratorEditableObjects [_drops, true];
+    } forEach allCurators;
+
+    // From here on it is about the new pods. The sounds must end with the launch, however long the ship took to load
+    _pods = _drops;
+    sleep ((_back - CBA_missionTime) max 0);
     ["light", 0, LIGHT] call _fnc_tell;
     sleep (LIGHT - 2);
     ["tone", 0, 2] call _fnc_tell;
@@ -172,7 +211,7 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + (_all get "cou
 
     {
         private _pod = _x;
-        private _soldier = gunner _pod;
+        private _soldier = if (alive gunner _pod) then {gunner _pod} else {_soldiers select _forEachIndex};
         private _from = getPosASL _pod;
         detach _pod;
         [_pod, [0, 0, 1]] remoteExecCall ["setVectorUp", _pod];
@@ -182,32 +221,6 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + (_all get "cou
         sleep 0.35;
     } forEach _pods;
     {deleteVehicle _x} forEach _hooks;
-
-    // Fresh pods in the bay, with the same names. They are empty: what was stored in the old ones went down with them
-    private _linked = _console getVariable ["OCI_DropPod_pods", []];
-    {
-        private _old = _x;
-        private _index = _linked find _old;
-        private _name = vehicleVarName _old;
-        if (_settings getOrDefault ["refill", true]) then {
-            private _fresh = createVehicle ["OCI_DropPod", [0, 0, 1000 + 20 * _forEachIndex], [], 0, "CAN_COLLIDE"];
-            [_fresh, _homes select _forEachIndex] call _fnc_putInPlace;
-            if (_name != "") then {
-                missionNamespace setVariable [_name, _fresh, true];
-                [_fresh, _name] remoteExecCall ["setVehicleVarName", 0, _fresh];    // also for players who join later
-            };
-            _fresh setVariable ["OCI_DropPod_bay", _old getVariable ["OCI_DropPod_bay", ""], true];
-            _linked set [_index, _fresh];
-        } else {
-            _linked set [_index, objNull];
-        };
-    } forEach _pods;
-    _console setVariable ["OCI_DropPod_pods", _linked select {!isNull _x}, true];
-    {
-        _x addCuratorEditableObjects [_linked select {!isNull _x}, true];
-    } forEach allCurators;
-
-    _console setVariable ["OCI_DropPod_choice", [[], [], []], true];
 
     sleep 3;
     _console setVariable ["OCI_DropPod_countdown", [], true];

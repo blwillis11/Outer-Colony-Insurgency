@@ -20,6 +20,8 @@ class CfgFunctions
 			class consoleModule {};	// server: the module that does it
 			class menu {};		// one player: the drop menu
 			class launch {};	// server: countdown, ship, and the drop picked in the menu
+			class changePod {};	// one soldier's machine: out of one pod and into another
+			class moveCargo {};	// server: everything stored in one pod goes into another
 			class ship {};		// server: puts a ship into the sky with the pods in its bays
 			class seat {};		// players in the pods: countdown and shaking before the drop
 			class going {};		// the pods of a console that would drop right now
