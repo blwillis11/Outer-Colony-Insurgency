@@ -13,7 +13,8 @@
 */
 #define DOORS 1     // seconds for the doors to close
 #define FADE 0.6    // until the picture is black
-#define DARK 5      // from there to the launch
+#define DARK 8      // from there to the launch
+#define LIGHT 4     // seconds before the launch when the picture comes back: time to see the ship from the seat
 #define ONE_SHIP 500    // meters between landing spots that one ship can serve
 #define NEAR 40     // meters around the console and the pods where the countdown is seen and heard
 
@@ -132,7 +133,7 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + (_all get "cou
     } forEach _pods;
     sleep DOORS;
 
-    // Black while they are moved up. They hang there in the dark, and see the ship and the ground in the last two seconds
+    // Black while they are moved up. They hang there in the dark at first, then see the ship and the ground until they are let go
     ["dark"] call _fnc_tell;
     sleep FADE;
     private _vessel = [];
@@ -161,7 +162,9 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + (_all get "cou
         };
     } forEach _pods;
     // The sounds must end with the launch, however long the ship took to load
-    sleep (DARK - 2);
+    sleep (DARK - LIGHT);
+    ["light", 0, LIGHT] call _fnc_tell;
+    sleep (LIGHT - 2);
     ["tone", 0, 2] call _fnc_tell;
     sleep 2;
 

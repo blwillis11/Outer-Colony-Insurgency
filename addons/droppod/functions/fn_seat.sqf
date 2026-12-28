@@ -4,9 +4,9 @@
     0: STRING - "tick": one more second of the countdown, "stop": it was stopped, "nobody": it ended with nobody in the pods,
                 "zero": it is over.
                 For those in a pod: "engine": the doors close, "dark": the picture goes black, for the move up to the ship,
-                "tone": two seconds until the launch, the picture comes back, "launch": the pod is let go
+                "light": the picture comes back, under the ship, "tone": two seconds until the launch, "launch": the pod is let go
     1: NUMBER - "tick": seconds left
-    2: NUMBER - "tick", "engine" and "tone": seconds until the launch
+    2: NUMBER - "tick", "engine", "light" and "tone": seconds until the launch
 */
 #define ENGINES_BEFORE 19.6     // the engines start this long before the launch, as in OPTRE. The sound lasts 24 seconds
 
@@ -29,7 +29,7 @@ private _fnc_engines = {
     private _at = ENGINES_BEFORE - _untilLaunch;
     if (_at < 0) exitWith {};
     private _playing = soundParams (missionNamespace getVariable ["OCI_DropPod_engines", -1]);
-    if (_playing isNotEqualTo [] && {abs ((_playing select 1) * (_playing select 2) - _at) < 0.5}) exitWith {};
+    if (count _playing > 2 && {abs ((_playing select 1) * (_playing select 2) - _at) < 0.5}) exitWith {};
     call _fnc_enginesOff;
     OCI_DropPod_engines = playSoundUI ["OPTRE_Sounds_HEV_EngineStart", 1, 1, true, _at];
 };
@@ -58,11 +58,14 @@ switch _what do {
             if (OCI_DropPod_isDark) then {("OCI_DropPod_dark" call BIS_fnc_rscLayer) cutText ["", "BLACK IN", 1]};
         }, [], 20] call CBA_fnc_waitAndExecute;
     };
+    case "light": {
+        call _fnc_engines;
+        OCI_DropPod_isDark = false;
+        _dark cutText ["", "BLACK IN", 1.5];
+    };
     case "tone": {
         call _fnc_engines;
         playSound "OPTRE_Sounds_HEV_Tone";
-        OCI_DropPod_isDark = false;
-        _dark cutText ["", "BLACK IN", 2];  // the ship shows as the clamps let go
     };
     case "launch": {
         OCI_DropPod_engines = -1;   // the last seconds run out by themselves
