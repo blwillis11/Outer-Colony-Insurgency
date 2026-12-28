@@ -6,22 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [1.4.0] - 2026-12-28
 ### Added
 
+- Drop pod (SOEIV): a new one-man pod modeled by Yngvar, with a detailed cockpit, control sticks, doors that open or blow off, and an air brake that folds out above it. The ORCS arrive in it, and it can be placed by itself in Eden and Zeus
+- Drop pod: lit screens with live values for whoever sits in it: a radar with the group and the landing spot, the way down from high orbit, what comes next, time to landing, enemies your side has spotted at the landing spot, your weapon and magazines, a compass, your group and the state of the pod
+- Drop pod: two live camera screens in the door, with names: your own face, and the view outside or your team leader if they are in a pod too
+- Drop pod: weapons and magazines can be stored in it, from the seat or after landing. Up to four stored weapons show in it, with their attachments: two beside the seat and two in the side pockets. After landing the pockets slide out of the sides with their guns, and with magazines for the weapons you carry
+- Drop Pod Console module, for Eden, Zeus and scripts: turns any object, such as a terminal, into the console for the drop pods you name
+- Drop Master Panel, the menu at the console: players pick the landing spot on a map, the ship (Frigate, Corvette or none), height, spread and countdown, and see who is in which pod. Whoever sits in a linked pod when the countdown ends drops from the ship, and the linked pods stay behind for the next drop. One console can serve up to six pod bays, each with its own landing spot, and one launch up to 28 people
+- Drop pod: used pods and their craters go away after ten minutes, but not while a player is near
 - Colonists: a new civilian faction with 11 unarmed people in random clothing (Townsperson, a cold weather version, Dock Worker, Dock Foreman, Miner, Farmer, Mechanic, Medic, Reporter, Scientist and Colony Official) and 9 groups, for Eden and Zeus. Some townspeople wear the same shirts as Militia fighters
 - Blackhorse polo: a black shirt with orange trim, the Blackhorse Group logo on the chest and the name across the back, also in the arsenal
 - Pelicans in each faction's own paint: white and blue for the Peacekeepers, black and M81 camo with the Blackhorse Group logo for Blackhorse, and plain dark green with small blue-green markings for the OCLF
 - Pelican squads for the Peacekeepers and Blackhorse
 - Pelican Air Assault module: Peacekeepers and Blackhorse can be picked as the Pelican style and as the squads, and OCLF Desert, Arctic and Tropic as the squads
-- Drop pod (SOEIV): a new one-man pod modeled by Yngvar, with a cockpit full of screens, buttons and switches, doors that open or blow off, an air brake that folds out above it, lit screens with live values for whoever sits in it (radar with the group and the landing spot, the way from high orbit to low atmosphere, what comes next, whether your side has spotted enemies at the landing spot, your weapon and magazines, time to landing, compass, the state of the pod), and two live camera screens in the door: your own face, and the view outside or your team leader if they are in a pod too. Also placeable by itself in Eden and Zeus
-- Drop pod: weapons and magazines can be stored in it, from the seat or after landing. Up to four stored weapons show on its racks, with their attachments: two beside the seat and two in the side pockets
-- Drop pod: control sticks on both armrests, thick grab handles, a red gauge, rocket nozzles under the fins, and round hinges that the side doors swing open on
-- Drop pod: name, number and pay grade under each face on the screens
-- Drop pod: the tall screen on the left lists your group, the one on the right the state of the pod, and after landing the side pockets slide out of the sides, each with the gun stored in it and magazines for the weapons you carry. Blowing the door gets you out, and getting out opens the doors. You sit in it in a pose made for its seat, with both hands on the sticks
-- Drop Pod Console module: makes any object, such as a terminal, the console of drop pods linked by their variable names. Its drop menu looks like the screens inside the pods and shows who is in which pod and lets the players pick the landing spot on a map, the ship (Frigate, Corvette or none), height, spread and countdown. The countdown can be stopped, and until it ends people can still get in: whoever sits in a linked pod at zero drops. The linked pods stay where they are, empty and ready for the next drop: while the screen is black for a few seconds, players and what is stored in their pods move into new pods, then they hang under the ship for four seconds before the launch, and the drop has the sounds of OPTRE's HEV drop. One console can serve up to six named pod bays, each with a landing spot of its own. For Eden, Zeus and scripts. The menu is called Drop Master Panel
-- Drop pod: up to 28 people in one launch. They land in rings, at least 5 m apart, with lighter smoke, flames and sounds the more pods come down, and with less freezing
-- Drop pod: used pods and their craters go away after ten minutes, also after an ORCS drop, but not while a player is near. The last value of OCI_DropPod_fnc_drop sets the time
-- Drop pod: lighter models for looking at it from afar, a selection box close to the hull, and with ACE its interaction point in front of the door
 - Modules: the side can be picked in the Eden and Zeus modules, and a second squad for the Pelican Air Assault
 
 ### Changed
