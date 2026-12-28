@@ -34,6 +34,9 @@ private _fnc_engines = {
     OCI_DropPod_engines = playSoundUI ["OPTRE_Sounds_HEV_EngineStart", 1, 1, true, _at];
 };
 private _dark = "OCI_DropPod_dark" call BIS_fnc_rscLayer;
+// For the screens in the pod, see fn_liveScreens.sqf
+if (_what in ["tick", "engine", "light", "tone"]) then {OCI_DropPod_launchAt = time + _untilLaunch};
+if (_what in ["stop", "out", "nobody", "launch"]) then {OCI_DropPod_launchAt = -1};
 switch _what do {
     case "tick": {
         [format ["LAUNCH IN %1", _left], "#FF9E33"] call _fnc_text;

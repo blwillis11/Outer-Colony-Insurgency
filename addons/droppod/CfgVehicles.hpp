@@ -65,7 +65,7 @@ class CfgVehicles
 		supplyRadius = 3;
 		memoryPointSupply = "door_action";
 
-		hiddenSelections[] = {"camo1", "screen_l", "screen_r", "camo2", "jets", "name_l", "name_r", "squad_0", "squad_1", "squad_2", "squad_3", "squad_4", "squad_5", "squad_6", "squad_7"};	// the screens show live cameras, see RenderTargets below
+		hiddenSelections[] = {"camo1", "screen_l", "screen_r", "camo2", "jets", "name_l", "name_r", "squad_0", "squad_1", "squad_2", "squad_3", "squad_4", "squad_5", "squad_6", "squad_7", "live"};	// the screens show live cameras, see RenderTargets below
 		hiddenSelectionsTextures[] =
 		{
 			"\z\OCI\addons\droppod\data\droppod_co.paa",
@@ -74,7 +74,8 @@ class CfgVehicles
 			"\z\OCI\addons\droppod\data\droppod_parts_co.paa",
 			"\z\OCI\addons\droppod\data\droppod_flame_ca.paa",
 			"", "",	// names under the faces, see fn_nameTag.sqf
-			"", "", "", "", "", "", "", ""	// the group list, see fn_groupList.sqf
+			"", "", "", "", "", "", "", "",	// the group list, see fn_groupList.sqf
+			"\z\OCI\addons\droppod\data\droppod_screens_co.paa"	// the lit screens, see fn_liveScreens.sqf
 		};
 		hiddenSelectionsMaterials[] =
 		{

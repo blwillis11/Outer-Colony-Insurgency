@@ -19,6 +19,7 @@ class CfgPatches
 #include "CfgVehicles.hpp"
 #include "Ships.hpp"
 #include "Menu.hpp"
+#include "Live.hpp"
 
 // Getting out opens the doors
 class Extended_GetOut_EventHandlers

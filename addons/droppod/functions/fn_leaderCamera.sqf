@@ -16,6 +16,7 @@ if (!hasInterface) exitWith {};
         };
         [_pod, objNull, _lines] call OCI_DropPod_fnc_groupList;
     };
+    _this spawn OCI_DropPod_fnc_liveScreens;
     if (!isPiPEnabled) exitWith {};
 
     [_unit, _pod] spawn {
