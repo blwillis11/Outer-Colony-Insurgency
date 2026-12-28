@@ -26,7 +26,7 @@ if (hasInterface) then {
 
 [{
     params ["_state", "_handle"];
-    _state params ["_pod", "_ground", "_effects", "_phase", "_timeOut", "_checked", "_last", "_smokeFrom", "_flamesNow", "_fire", "_glow", "_shakeAt", "_started", "_heard", "_loopAt", "_seenAt", "_seen", "_altimeterAt"];
+    _state params ["_pod", "_ground", "_effects", "_phase", "_timeOut", "_checked", "_last", "_smokeFrom", "_flamesNow", "_fire", "_glow", "_shakeAt", "_started", "_heard", "_loopAt", "_seenAt", "_seen", "_altimeterAt", "_seatedAt"];
 
     private _over = !alive _pod || {!(_pod getVariable ["OCI_DropPod_falling", false])};
     if (_over || {time > _timeOut}) exitWith {
@@ -169,6 +169,16 @@ if (hasInterface) then {
         };
     };
 
+    // When a player's machine drops out, the server takes over the pod and whoever is left in it. AI climb out at any height then
+    if (isServer && {time > _seatedAt}) then {
+        _state set [18, time + 0.5];
+        private _soldier = _pod getVariable ["OCI_DropPod_soldier", objNull];
+        if (alive _soldier && {local _soldier} && {!isPlayer _soldier}) then {
+            _soldier allowDamage false;
+            if (isNull gunner _pod) then {_soldier moveInGunner _pod};
+        };
+    };
+
     // Fast until the air brake is out, then slower and slower, and a hard landing at the end
     if (local _pod) then {
         if (time > _altimeterAt) then {
@@ -250,4 +260,4 @@ if (hasInterface) then {
             }, [_pod], 0.05] call CBA_fnc_waitAndExecute;
         };
     };
-}, 0, [_pod, _ground, _effects, 0, time + 120, time + 1, 1e6, _smokeFrom, "none", _pod getVariable ["OCI_DropPod_fire", []], objNull, 0, time, [], 0, [], [], 0]] call CBA_fnc_addPerFrameHandler;
+}, 0, [_pod, _ground, _effects, 0, time + 120, time + 1, 1e6, _smokeFrom, "none", _pod getVariable ["OCI_DropPod_fire", []], objNull, 0, time, [], 0, [], [], 0, time + 1]] call CBA_fnc_addPerFrameHandler;
