@@ -1,29 +1,27 @@
 /*
-    Sends soldiers down in drop pods, one each. The first lands on the spot, the others in a ring around it.
+    Sends soldiers down in drop pods, one each. The first lands on the spot, the others in rings around it.
     AI blow the door and get out by themselves. Players do it from the action menu once they are down.
 
     0: ARRAY  - where to land
     1: ARRAY  - the soldiers, AI or players, already on the map
     2: NUMBER - start height in meters over the ground (Default: 3000)
     3: NUMBER - how far apart the pods land, in meters (Default: 18)
+    4: NUMBER - minutes until the used pods are removed, when empty and with no player within 50 m. 0: never (Default: 10)
 
     Returns the pods. Server only.
 
     Example: [getMarkerPos "drop", units _group] call OCI_DropPod_fnc_drop
 */
-params ["_center", "_soldiers", ["_height", 3000], ["_spread", 18]];
+params ["_center", "_soldiers", ["_height", 3000], ["_spread", 18], ["_cleanUp", 10]];
 
 if (!isServer) exitWith {[]};
 
+remoteExecCall ["OCI_DropPod_fnc_preload", 0];
 private _pods = [];
-private _others = (count _soldiers - 1) max 1;
 {
     private _soldier = _x;
-    private _wanted = _center;
-    if (_forEachIndex > 0) then {
-        _wanted = _center getPos [_spread * (0.8 + random 0.4), 360 / _others * _forEachIndex + random 15];
-    };
-    private _place = [_wanted, _pods apply {_x getVariable "OCI_DropPod_ground"}] call OCI_DropPod_fnc_placeFor;
+    private _wanted = [_center, _forEachIndex, count _soldiers, _spread] call OCI_DropPod_fnc_spotFor;
+    private _place = [_wanted] call OCI_DropPod_fnc_placeFor;
 
     // Staggered, so they come down one after another
     private _start = +_place;
@@ -39,5 +37,7 @@ private _others = (count _soldiers - 1) max 1;
 {
     _x addCuratorEditableObjects [_pods, true];
 } forEach allCurators;
+
+[+_pods, _cleanUp] call OCI_DropPod_fnc_cleanUp;
 
 _pods

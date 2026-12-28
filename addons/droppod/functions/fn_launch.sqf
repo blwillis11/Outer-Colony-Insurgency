@@ -17,7 +17,7 @@
 #define DARK 8      // from there to the launch
 #define LIGHT 4     // seconds before the launch when the picture comes back: time to see the ship from the seat
 #define ONE_SHIP 500    // meters between landing spots that one ship can serve
-#define SEATED 6    // seconds that a player's machine has to change pods
+#define SEATED 10   // seconds that a player's machine has to change pods. The launch only waits this long if someone is late
 #define NEAR 40     // meters around the console where players are told that nobody was in a pod
 
 params ["_console", "_player", ["_extra", []], ["_spot", []], ["_picked", []]];
@@ -98,7 +98,7 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + (_all get "cou
     };
     ["engine", 0, _launch - CBA_missionTime] call _fnc_tell;
 
-    // One group of pods for each landing spot: the first pod on it, the others in a ring around it
+    // One group of pods for each landing spot: the first pod on it, the others in rings around it
     private _spots = createHashMapFromArray (_all get "bays");
     private _groups = [];
     {
@@ -111,18 +111,18 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + (_all get "cou
     {
         private _pod = _x;
         (_groups select (_groups findIf {_pod in (_x select 1)})) params ["_where", "_together"];
-        private _index = _together find _pod;
-        private _wanted = _where;
-        if (_index > 0) then {
-            _wanted = _where getPos [(_all get "spread") * (0.8 + random 0.4), 360 / ((count _together - 1) max 1) * _index + random 15];
-        };
-        _places pushBack ([_wanted, _places] call OCI_DropPod_fnc_placeFor);
+        private _wanted = [_where, _together find _pod, count _together, _all get "spread"] call OCI_DropPod_fnc_spotFor;
+        _places pushBack ([_wanted] call OCI_DropPod_fnc_placeFor);
     } forEach _pods;
     sleep DOORS;
 
     // Black while they change pods. They hang there in the dark at first, then see the ship and the ground until they are let go
     ["dark"] call _fnc_tell;
     sleep FADE;
+    remoteExecCall ["OCI_DropPod_fnc_preload", 0];
+
+    // The last drop's ship can still be there. All of its pods are gone by now
+    {deleteVehicle _x} forEach (_console getVariable ["OCI_DropPod_vessel", []]);
 
     // A new pod for each one that goes
     private _drops = [];
@@ -148,6 +148,7 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + (_all get "cou
             _vessel append ([_ship, [_where select 0, _where select 1, (getTerrainHeightASL _where max 0) + _height], _together] call OCI_DropPod_fnc_ship);
         } forEach _ships;
     };
+    _console setVariable ["OCI_DropPod_vessel", _vessel];
     private _hooks = [];
     {
         // No ship, or no free bay in it: hung up in the air
@@ -173,7 +174,7 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + (_all get "cou
             // For the LZ screen, already while they hang there
             _drop setVariable ["OCI_DropPod_ground", _places select _forEachIndex, true];
             ["watch", _places select _forEachIndex, side group _soldier] call OCI_DropPod_fnc_threat;
-            [_soldier, _drop] remoteExec ["OCI_DropPod_fnc_changePod", _soldier];
+            [_soldier, _drop, netId _drop] remoteExec ["OCI_DropPod_fnc_changePod", _soldier];
         };
     } forEach _pods;
     private _until = CBA_missionTime + SEATED;
@@ -212,6 +213,8 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + (_all get "cou
     ["tone", 0, 2] call _fnc_tell;
     sleep 2;
 
+    // One after another, but nobody waits for more than 6 seconds. At full speed that leaves 30 m between two of 28 pods
+    private _between = 0.35 min (6 / count _pods);
     {
         private _pod = _x;
         private _soldier = if (alive gunner _pod) then {gunner _pod} else {_soldiers select _forEachIndex};
@@ -221,24 +224,24 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + (_all get "cou
         [_pod, _soldier, _places select _forEachIndex, _from, _all get "fire"] call OCI_DropPod_fnc_start;
         playSound3D ["OPTRE_FunctionsLibrary\sound\PodDetach.ogg", _pod, false, _from, 2, 1, 500];
         if (isPlayer _soldier) then {["launch"] remoteExecCall ["OCI_DropPod_fnc_seat", _soldier]};
-        sleep 0.35;
+        sleep _between;
     } forEach _pods;
     {deleteVehicle _x} forEach _hooks;
 
     sleep 3;
     _console setVariable ["OCI_DropPod_countdown", [], true];
-    sleep 25;
-    {deleteVehicle _x} forEach _vessel;
+    // Taking away something as big as a ship can stop the picture for a moment, so not while anyone is still in the air
+    private _latest = time + 120;
+    waitUntil {
+        sleep 1;
+        time > _latest || {_pods findIf {!isNull _x && {_x getVariable ["OCI_DropPod_falling", false]}} < 0}
+    };
+    sleep 20;
+    {
+        deleteVehicle _x;
+        sleep 0.5;
+    } forEach _vessel;
 
     // Used pods go away when nobody needs them any more
-    private _minutes = _settings getOrDefault ["cleanUp", 10];
-    if (_minutes <= 0) exitWith {};
-    sleep (60 * _minutes);
-    while {_pods = _pods select {!isNull _x}; _pods isNotEqualTo []} do {
-        {
-            private _pod = _x;
-            if (isNull gunner _pod && {allPlayers findIf {_x distance _pod < 50} < 0}) then {deleteVehicle _pod};
-        } forEach _pods;
-        sleep 30;
-    };
+    [_pods, _settings getOrDefault ["cleanUp", 10]] call OCI_DropPod_fnc_cleanUp;
 };

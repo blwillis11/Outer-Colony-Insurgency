@@ -66,8 +66,8 @@ A compact .45 ACP submachine gun by Hannibal, with or without a stock. It has it
 [*][b]Militia roadside bombs[/b] hidden next to garbage, junk or tires, which players can find and defuse
 [*][b]Militia radio chatter[/b]: ten conversations in synthetic voices with subtitles, played by the radio item or a module
 [*][b]Modules[/b]: Pelican air assault with a choice of faction for the Pelican and its squads, ORCS drop and OCLF squad drop for Eden and Zeus, and an HEV drop for Eden. You can pick the side the squads fight for
-[*][b]Drop pod[/b]: a one-man pod by Yngvar with live cockpit screens, weapon storage, doors that open or blow off and an air brake. The ORCS arrive in it, and you can place it by itself
-[*][b]Drop Pod Console[/b]: turn any object into a console where players pick a landing spot, a ship and a countdown, then drop together in the pods you linked to it
+[*][b]Drop pod[/b]: a one-man pod by Yngvar with live cockpit screens, weapon storage that slides out after landing, doors that open or blow off and an air brake. The ORCS arrive in it, and you can place it by itself
+[*][b]Drop Pod Console[/b]: turn any object into a console for the pods you link to it. In its Drop Master Panel, players pick a landing spot, a ship and a countdown, then up to 28 people drop together
 [*][b]OCLF field gear[/b]: stocked crates, a radio set, a command table and camo nets
 [*][b]Over 150 props[/b]: propaganda posters, graffiti, banners, checkpoint signs, wanted posters, and shop and street signs for colony towns, many with damaged versions
 [*][b]Flags and spray logos[/b] for dressing up a map
@@ -99,6 +99,6 @@ A few vehicles use models from Arma 3 DLC (Apex, Jets and Tanks), and you may ne
 [*]Drop pod modeled by Yngvar
 [*]HVAP-1 sounds cut from [url=https://opengameart.org/content/the-free-firearm-sound-library]The Free Firearm Sound Library[/url] by Ben Jaszczak, Brian Nelson, Kevin Heras and Matthew Nanney
 [/list]
-The drop pod picture is from the game. The other pictures are renders of the mod's models.
+The drop pod pictures are from the game. The other pictures are renders of the mod's models.
 
 Halo © Microsoft Corporation. Outer Colony Insurgency was created under Microsoft's "Game Content Usage Rules" using assets from Halo, and it is not endorsed by or affiliated with Microsoft.

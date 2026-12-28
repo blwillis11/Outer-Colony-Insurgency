@@ -8,7 +8,9 @@ class CfgFunctions
 			file = "z\OCI\addons\droppod\functions";
 			class drop {};		// server: sends soldiers down, one pod each
 			class fall {};		// every machine: flies one pod and shows its smoke and sounds
+			class preload {};	// every machine: loads the loose parts before the first drop
 			class land {};		// server: the pod is down
+			class loosen {};	// server: a landed pod's doors and pockets move smoothly
 			class door {};		// server: open, close or blow the doors
 			class nextCamera {};	// one player: another picture on the right screen
 			class leaderCamera {postInit = 1;};	// every player: films the team leader for that screen
@@ -27,6 +29,8 @@ class CfgFunctions
 			class ship {};		// server: puts a ship into the sky with the pods in its bays
 			class seat {};		// players in the pods: countdown and shaking before the drop
 			class going {};		// the pods of a console that would drop right now
+			class spotFor {};	// where one of many pods should land
+			class cleanUp {};	// server: used pods go away after a while
 			class placeFor {};	// server: a free spot of ground for one pod
 		};
 	};
