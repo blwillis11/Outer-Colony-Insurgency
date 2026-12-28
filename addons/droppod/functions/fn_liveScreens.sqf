@@ -242,7 +242,7 @@ private _fnc_look = {
         };
         // From orbit down to the real values, which it shows once the chute is out
         private _altitude = if (_told > 0) then {CHUTE_AT * (ORBIT / CHUTE_AT) ^ _told} else {_height};
-        private _pace = if (_told > 0) then {_speed * (ORBIT_SPEED / FAST) ^ _told} else {_speed};
+        private _pace = if (_told > 0) then {FAST * (ORBIT_SPEED / FAST) ^ _told} else {_speed};
         ["way", _way] call _fnc_move;
         ["alt", switch (true) do {
             case (_altitude >= 10000): {format ["%1 KM", round (_altitude / 1000)]};
