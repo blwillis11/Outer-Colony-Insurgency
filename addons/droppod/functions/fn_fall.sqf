@@ -152,7 +152,7 @@ if (hasInterface) then {
                     ["\A3\data_f\ParticleEffects\Universal\Universal", 16, 10, 32, 1], "", "Billboard", 1, 0.3 + random 0.15,
                     ASLToAGL (_foot vectorAdd (_out vectorMultiply (0.5 + random 0.8)) vectorAdd [0, 0, -0.4 - random 0.5]),
                     _speed vectorAdd (_out vectorMultiply 4) vectorAdd [0, 0, 14 + random 6], random 2, 1.275, 1, 0, [1.4, 2.6, 2] apply {_x * (0.4 + 0.6 * _strength)},
-                    [[1, 0.55, 0.2, 0.6 * _strength], [1, 0.4, 0.12, 0.45 * _strength], [0.8, 0.2, 0.05, 0]],
+                    [[1, 0.55, 0.2, 0.9 * _strength], [1, 0.4, 0.12, 0.75 * _strength], [0.8, 0.2, 0.05, 0]],
                     [1.5 + random 1], 0, 0, "", "", "", random 360, false, 0,
                     [[_bright, _bright * 0.45, _bright * 0.12, 0], [_bright * 0.7, _bright * 0.22, _bright * 0.04, 0], [0, 0, 0, 0]]
                 ];
