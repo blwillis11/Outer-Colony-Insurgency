@@ -1,8 +1,8 @@
 /*
     What a player sees and hears between the countdown and the launch. Runs on that player's machine. The sounds are those of OPTRE's HEV drop.
 
-    0: STRING - "tick": one more second of the countdown, "stop": it was stopped, "nobody": it ended with nobody in the pods,
-                "zero": it is over.
+    0: STRING - "tick": one more second of the countdown, "stop": it was stopped, "out": the player got out before its end,
+                "zero": it is over. "nobody": it ended with nobody in the pods, for those near the console.
                 For those in a pod: "engine": the doors close, "dark": the picture goes black, for the move up to the ship,
                 "light": the picture comes back, under the ship, "tone": two seconds until the launch, "launch": the pod is let go
     1: NUMBER - "tick": seconds left
@@ -42,6 +42,10 @@ switch _what do {
     };
     case "stop": {
         ["LAUNCH ABORTED", "#CCFAEB"] call _fnc_text;
+        call _fnc_enginesOff;
+    };
+    case "out": {
+        ["", "#CCFAEB"] call _fnc_text;
         call _fnc_enginesOff;
     };
     case "nobody": {

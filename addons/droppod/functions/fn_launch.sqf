@@ -16,7 +16,7 @@
 #define DARK 8      // from there to the launch
 #define LIGHT 4     // seconds before the launch when the picture comes back: time to see the ship from the seat
 #define ONE_SHIP 500    // meters between landing spots that one ship can serve
-#define NEAR 40     // meters around the console and the pods where the countdown is seen and heard
+#define NEAR 40     // meters around the console where players are told that nobody was in a pod
 
 params ["_console", "_player", ["_extra", []], ["_spot", []], ["_picked", []]];
 if (!isServer || {isNull _console}) exitWith {};
@@ -53,34 +53,36 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + (_all get "cou
     private _ship = configFile >> "OCI_DropPod_Ships" >> (_all get "ship");
     private _hasShip = isClass _ship && {isClass (configFile >> "CfgVehicles" >> (getArray (_ship >> "parts") select 0 select 0))};
 
-    // The countdown: for everyone who can still make it to a pod
-    private _fnc_tellAll = {
-        private _places = [_console] + (_console getVariable ["OCI_DropPod_pods", []]);
-        private _players = allPlayers select {
-            private _one = _x;
-            _places findIf {!isNull _x && {_x distance _one < NEAR}} >= 0
-        };
+    // The countdown: only for players who sit in one of these pods. Whoever gets out no longer sees or hears it
+    private _told = [];
+    private _fnc_tellSeated = {
+        private _pods = _console getVariable ["OCI_DropPod_pods", []];
+        private _players = allPlayers select {alive _x && {vehicle _x in _pods}};
+        private _gone = _told select {!isNull _x && {!(_x in _players)}};
+        if (_gone isNotEqualTo []) then {["out"] remoteExecCall ["OCI_DropPod_fnc_seat", _gone]};
         if (_players isNotEqualTo []) then {_this remoteExecCall ["OCI_DropPod_fnc_seat", _players]};
+        _told = _players;
     };
     private _fnc_stopped = {_console getVariable ["OCI_DropPod_stop", false]};
     for "_left" from (_all get "countdown") to 1 step -1 do {
         waitUntil {CBA_missionTime >= _zero - _left || _fnc_stopped};
         if (call _fnc_stopped) exitWith {};
-        ["tick", _left, _launch - CBA_missionTime] call _fnc_tellAll;
+        ["tick", _left, _launch - CBA_missionTime] call _fnc_tellSeated;
     };
     waitUntil {CBA_missionTime >= _zero || _fnc_stopped};
     if (call _fnc_stopped) exitWith {
-        ["stop"] call _fnc_tellAll;
+        ["stop"] call _fnc_tellSeated;
         _console setVariable ["OCI_DropPod_countdown", [], true];
     };
 
     // Zero: whoever sits in a pod now goes, and the empty pods that were picked
     private _pods = [_console] call OCI_DropPod_fnc_going;
     if (_pods isEqualTo []) exitWith {
-        ["nobody"] call _fnc_tellAll;
+        private _near = allPlayers select {_x distance _console < NEAR};
+        if (_near isNotEqualTo []) then {["nobody"] remoteExecCall ["OCI_DropPod_fnc_seat", _near]};
         _console setVariable ["OCI_DropPod_countdown", [], true];
     };
-    ["zero"] call _fnc_tellAll;
+    ["zero"] call _fnc_tellSeated;
     diag_log text format ["Drop pods: %1 from %2 m, ship %3 (%4)", count _pods, _height, _all get "ship", ["not there", "there"] select _hasShip];
     {
         [_x, "close"] call OCI_DropPod_fnc_door;
