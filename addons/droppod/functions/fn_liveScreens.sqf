@@ -17,11 +17,14 @@
 #define SLOW_AT 380
 #define BRACE_AT 55
 #define FAST 160
+#define ORBIT 300000        // meters: what the DESCENT screen says at the start. The pod really starts a few thousand meters up
+#define ORBIT_SPEED 7800
 #define FONT 1.65           // from the height of a capital letter to that of a line
 
 #define MINT [0.48, 0.93, 0.82, 1]
 #define PALE [0.84, 0.98, 0.94, 1]
 #define AMBER [0.94, 0.59, 0.16, 1]
+#define DARK [0.25, 0.62, 0.55, 1]
 #define RED [0.9, 0.23, 0.16, 1]
 
 params ["_unit", "_pod"];
@@ -41,7 +44,7 @@ private _fnc_text = {
     params ["_name", "_class", "_place", "_color"];
     _place params ["_x", "_y", "_size"];
     private _control = _display ctrlCreate [_class, -1];
-    private _wide = 0.09;
+    private _wide = 0.13;
     private _high = _size * FONT * 1.3;
     private _left = switch _class do {
         case "OCI_DropPod_LiveTextRight": {_x - _wide};
@@ -85,6 +88,9 @@ private _fnc_build = {
         ["seal", AT_POD_SEAL, PALE], ["chute", AT_POD_CHUTE, AMBER], ["jets", AT_POD_JETS, AMBER], ["heat", AT_POD_HEAT, PALE],
         ["door", AT_POD_DOOR, PALE], ["hull", AT_HULL, MINT], ["phase", AT_PHASE, AMBER]
     ];
+    {
+        [format ["stage%1", _forEachIndex], "OCI_DropPod_LiveText", _x, DARK] call _fnc_text;
+    } forEach [AT_STAGE_1, AT_STAGE_2, AT_STAGE_3, AT_STAGE_4, AT_STAGE_5];
     AT_RADAR_LETTER params ["", "_letter"];
     {[_x, "OCI_DropPod_LiveTextCenter", [0, 0, _letter], PALE] call _fnc_text} forEach ["N", "E", "S", "W"];
     for "_i" from 1 to BLIPS do {
@@ -191,13 +197,13 @@ private _fnc_look = {
             _speed = 0;
         };
 
-        // The way down
-        ["alt", format ["%1 M", [round _height, round (_height / 10) * 10] select (_height > 500)]] call _fnc_write;
-        ["speed", format ["%1 M/S", round _speed]] call _fnc_write;
+        // The way down, told as a fall from orbit: high orbit, low orbit, reentry, high atmosphere, low atmosphere
         private _fire = _pod getVariable ["OCI_DropPod_fire", []];
         private _launchIn = ceil ((missionNamespace getVariable ["OCI_DropPod_launchAt", -1]) - time);
         private _left = "-:--";
         private _way = [];
+        private _stage = -1;
+        private _told = 0;      // how far above the chute the story is, 0 to 1
         if (_falling) then {
             // As fn_fall.sqf slows it down. Above the chute it is as fast as it is seen to be, once it has picked up speed
             private _seconds = switch (true) do {
@@ -209,15 +215,18 @@ private _fnc_look = {
             _seconds = ceil _seconds;
             _left = format ["%1:%2%3", floor (_seconds / 60), ["", "0"] select (_seconds % 60 < 10), _seconds % 60];
 
-            // Along the painted line: from the start to the flames, to the chute, to the last meters, to the ground
+            // Along the painted line. Reentry is where the flames are, low atmosphere where the chute opens
             private _top = _pod getVariable ["OCI_DropPod_from", 5000];
-            private _entry = [_top * 0.8, _fire param [0, 0]] select (_fire isNotEqualTo []);
+            private _entry = _fire param [0, _top * 0.6];
+            private _through = _fire param [1, _top * 0.4];
             private _step = switch (true) do {
-                case (_height > _entry): {linearConversion [_top, _entry, _height, 0, 2.8, true]};
-                case (_height > CHUTE_AT): {linearConversion [_entry, CHUTE_AT, _height, 2.8, 12, true]};
-                case (_height > BRACE_AT): {linearConversion [CHUTE_AT, BRACE_AT, _height, 12, 18, true]};
-                default {linearConversion [BRACE_AT, 0, _height, 18, 20, true]};
+                case (_height > _entry): {linearConversion [_top, _entry, _height, 0, 11, true]};
+                case (_height > _through): {linearConversion [_entry, _through, _height, 11, 14.4, true]};
+                case (_height > CHUTE_AT): {linearConversion [_through, CHUTE_AT, _height, 14.4, 17.4, true]};
+                default {linearConversion [CHUTE_AT, 0, _height, 17.4, 20, true]};
             };
+            _stage = {_step >= _x} count [7, 11, 14.4, 17.4];
+            _told = linearConversion [CHUTE_AT, _top, _height, 0, 1, true];
             private _line = AT_WAY;
             private _from = _line select floor _step;
             _way = _from vectorAdd (((_line select ceil _step) vectorDiff _from) vectorMultiply (_step % 1)) select [0, 2];
@@ -225,7 +234,30 @@ private _fnc_look = {
         if (_landed) then {_left = "0:00"};
         if (!_falling && {!_landed} && {_launchIn >= 0}) then {_left = format ["T-%1", _launchIn]};
         ["land", _left] call _fnc_write;
+        if (_landed) then {_stage = 5};
+        if (!_falling && {!_landed} && {_height > CHUTE_AT}) then {   // under the ship
+            _stage = 0;
+            _told = 1;
+            _way = AT_WAY select 0;
+        };
+        // From orbit down to the real values, which it shows once the chute is out
+        private _altitude = if (_told > 0) then {CHUTE_AT * (ORBIT / CHUTE_AT) ^ _told} else {_height};
+        private _pace = if (_told > 0) then {_speed * (ORBIT_SPEED / FAST) ^ _told} else {_speed};
         ["way", _way] call _fnc_move;
+        ["alt", switch (true) do {
+            case (_altitude >= 10000): {format ["%1 KM", round (_altitude / 1000)]};
+            case (_altitude >= 1000): {format ["%1 KM", (_altitude / 1000) toFixed 1]};
+            default {format ["%1 M", round _altitude]};
+        }] call _fnc_write;
+        ["speed", if (_pace >= 1000) then {format ["%1 KM/S", (_pace / 1000) toFixed 1]} else {format ["%1 M/S", round _pace]}] call _fnc_write;
+        {
+            private _color = switch (true) do {
+                case (_forEachIndex > _stage): {DARK};
+                case (_forEachIndex < _stage): {MINT};
+                default {AMBER};
+            };
+            [format ["stage%1", _forEachIndex], _x, _color] call _fnc_write;
+        } forEach ["HIGH ORBIT", "LOW ORBIT", "REENTRY", "HIGH ATMOSPHERE", "LOW ATMOSPHERE"];
 
         // The state of the pod
         private _open = _pod animationSourcePhase "main_door_rotation" > 0.1;
