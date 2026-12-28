@@ -13,7 +13,7 @@ if (isNull _pod) exitWith {};
 #define SMOKE_START 4.6     // above the pod's foot, inside the flames
 #define PUFFS 0.35          // meters from one puff of smoke to the next
 #define PUFFS_AFAR 0.7
-#define BURNS 3             // reentry flames in each picture
+#define BURNS 5             // reentry flames in each picture
 
 private _effects = [];
 private _smokeFrom = [];    // where the last puff was, empty without a screen
@@ -26,7 +26,7 @@ if (hasInterface) then {
 
 [{
     params ["_state", "_handle"];
-    _state params ["_pod", "_ground", "_effects", "_phase", "_timeOut", "_checked", "_last", "_smokeFrom", "_flamesNow", "_fire", "_glow", "_shakeAt", "_started", "_heard", "_loopAt"];
+    _state params ["_pod", "_ground", "_effects", "_phase", "_timeOut", "_checked", "_last", "_smokeFrom", "_flamesNow", "_fire", "_glow", "_shakeAt", "_started", "_heard", "_loopAt", "_seenAt", "_seen"];
 
     private _over = !alive _pod || {!(_pod getVariable ["OCI_DropPod_falling", false])};
     if (_over || {time > _timeOut}) exitWith {
@@ -105,7 +105,7 @@ if (hasInterface) then {
         if (_height < 250) then {["OPTRE_Sounds_HEV_GroundAlarm"] call _fnc_once};
         if (time > _loopAt && {_height > 40} && {_fire isEqualTo [] || {_height < _fire select 0}}) then {
             playSound "OPTRE_sounds_HEV_interiorDropLoop";
-            _state set [14, time + 0.75];
+            _state set [14, time + 1.5];
         };
     };
 
@@ -127,17 +127,34 @@ if (hasInterface) then {
             private _way = linearConversion [_fire select 0, _fire select 1, _height, 0, 1, true];
             private _strength = (linearConversion [0, 0.45, _way, 0.05, 1, true]) min (linearConversion [0.65, 1, _way, 1, 0, true]);
             _glow setLightBrightness (_strength * (2.2 + random 0.8));
-            private _speed = velocity _pod;
+            // As fast as it is really seen to move. The speed it is told to have is higher, and the flames would run ahead of it
             private _foot = getPosASLVisual _pod;
+            private _speed = if (_seenAt isEqualTo [] || {diag_deltaTime <= 0}) then {
+                velocity _pod
+            } else {
+                (_foot vectorDiff _seenAt) vectorMultiply (1 / (diag_deltaTime * accTime max 0.001))
+            };
+            if (_seen isNotEqualTo []) then {_speed = (_seen vectorMultiply 0.8) vectorAdd (_speed vectorMultiply 0.2)};
+            _state set [15, _foot];
+            _state set [16, _speed];
+            // Bright enough to stand out from the sky by day, like the rocket flames
+            private _light = getLighting select 1;
+            private _bright = _strength * (switch (true) do {
+                case (_light > 20000): {20000};
+                case (_light > 3000): {7000};
+                case (_light > 30): {350};
+                default {25};
+            });
             for "_i" from 1 to BURNS do {
                 private _angle = random 360;
                 private _out = [sin _angle, cos _angle, 0];
                 drop [
                     ["\A3\data_f\ParticleEffects\Universal\Universal", 16, 10, 32, 1], "", "Billboard", 1, 0.3 + random 0.15,
-                    ASLToAGL (_foot vectorAdd (_out vectorMultiply random 0.8) vectorAdd [0, 0, -0.6 - random 0.5]),
+                    ASLToAGL (_foot vectorAdd (_out vectorMultiply (0.5 + random 0.8)) vectorAdd [0, 0, -0.4 - random 0.5]),
                     _speed vectorAdd (_out vectorMultiply 4) vectorAdd [0, 0, 14 + random 6], random 2, 1.275, 1, 0, [1.4, 2.6, 2] apply {_x * (0.4 + 0.6 * _strength)},
-                    [[1, 0.75, 0.5, -3 * _strength], [1, 0.5, 0.22, -2 * _strength], [0.8, 0.25, 0.08, 0]],
-                    [1.5 + random 1], 0, 0, "", "", "", random 360
+                    [[1, 0.55, 0.2, 0.6 * _strength], [1, 0.4, 0.12, 0.45 * _strength], [0.8, 0.2, 0.05, 0]],
+                    [1.5 + random 1], 0, 0, "", "", "", random 360, false, 0,
+                    [[_bright, _bright * 0.45, _bright * 0.12, 0], [_bright * 0.7, _bright * 0.22, _bright * 0.04, 0], [0, 0, 0, 0]]
                 ];
             };
             if (player in _pod && {time > _shakeAt}) then {
@@ -158,7 +175,7 @@ if (hasInterface) then {
         };
         // From standing still to full speed in two seconds
         _speed = _speed min (20 + 70 * (time - _started));
-        if (_height < _speed * diag_deltaTime * 1.5 + 0.2 || {_height < 6 && {isTouchingGround _pod}}) then {
+        if (_height < _speed * (diag_deltaTime min 0.05) * 1.5 + 0.2 || {_height < 6 && {isTouchingGround _pod}}) then {
             _pod setVelocity [0, 0, 0];
             _pod setPosASL _ground;
             if !(_pod getVariable ["OCI_DropPod_reported", false]) then {
@@ -226,4 +243,4 @@ if (hasInterface) then {
             }, [_pod], 0.05] call CBA_fnc_waitAndExecute;
         };
     };
-}, 0, [_pod, _ground, _effects, 0, time + 120, time + 1, 1e6, _smokeFrom, "none", _pod getVariable ["OCI_DropPod_fire", []], objNull, 0, time, [], 0]] call CBA_fnc_addPerFrameHandler;
+}, 0, [_pod, _ground, _effects, 0, time + 120, time + 1, 1e6, _smokeFrom, "none", _pod getVariable ["OCI_DropPod_fire", []], objNull, 0, time, [], 0, [], []]] call CBA_fnc_addPerFrameHandler;
