@@ -6,13 +6,15 @@
     1: OBJECT - the player who pressed the button
     2: ARRAY  - pods that go even if nobody sits in them. The players can pick more in the menu
     3: ARRAY  - where the first pod lands. Nothing: stop the countdown
-    4: ARRAY  - what was picked, as [name, value] pairs: "ship", "height", "spread", "countdown". A script can also set "fire" to false for a drop without reentry flames
+    4: ARRAY  - what was picked, as [name, value] pairs: "ship", "height", "spread", "countdown". A script can also set "fire" to false for a drop without reentry flames.
+                "bays" is a list of [bay, landing spot] for bays that land somewhere else
 
     From a script: [myConsole, objNull, [], getMarkerPos "lz", [["ship", "None"], ["height", 5000]]] call OCI_DropPod_fnc_launch
 */
 #define DOORS 1     // seconds for the doors to close
 #define FADE 0.6    // until the picture is black
 #define DARK 5      // from there to the launch
+#define ONE_SHIP 500    // meters between landing spots that one ship can serve
 #define NEAR 40     // meters around the console and the pods where the countdown is seen and heard
 
 params ["_console", "_player", ["_extra", []], ["_spot", []], ["_picked", []]];
@@ -23,17 +25,23 @@ if ((_console getVariable ["OCI_DropPod_countdown", []]) isNotEqualTo []) exitWi
 };
 
 private _settings = createHashMapFromArray (_console getVariable ["OCI_DropPod_console", []]);
-private _all = createHashMapFromArray [["ship", "None"], ["height", 5000], ["spread", 20], ["countdown", 10], ["fire", true]];
+private _all = createHashMapFromArray [["ship", "None"], ["height", 5000], ["spread", 20], ["countdown", 10], ["fire", true], ["bays", []]];
 {_all set _x} forEach _picked;
 private _areas = _settings getOrDefault ["areas", []];
-if (_spot isEqualTo [] || {surfaceIsWater _spot} || {_areas isNotEqualTo [] && {_areas findIf {_spot inArea _x} < 0}}) exitWith {};
+private _fnc_wrong = {
+    params ["_place"];
+    _place isEqualTo [] || {surfaceIsWater _place} || {_areas isNotEqualTo [] && {_areas findIf {_place inArea _x} < 0}}
+};
+if ([_spot] call _fnc_wrong) exitWith {};
+_all set ["bays", (_all get "bays") select {!([_x select 1] call _fnc_wrong)}];
 
 if (_extra isNotEqualTo []) then {
-    (_console getVariable ["OCI_DropPod_choice", [[], []]]) params ["_before", "_skipped"];
-    _console setVariable ["OCI_DropPod_choice", [_before + _extra, _skipped - _extra], true];
+    (_console getVariable ["OCI_DropPod_choice", [[], [], []]]) params ["_before", "_skipped", ["_staying", []]];
+    _console setVariable ["OCI_DropPod_choice", [_before + _extra, _skipped - _extra, _staying], true];
 };
 _console setVariable ["OCI_DropPod_stop", false];
 _console setVariable ["OCI_DropPod_lastSpot", _spot, true];
+_console setVariable ["OCI_DropPod_lastBays", _all get "bays", true];
 _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + (_all get "countdown")], true];
 
 [_console, _spot, _all, _settings] spawn {
@@ -102,12 +110,23 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + (_all get "cou
         };
     };
 
-    private _places = [];
-    private _others = (count _pods - 1) max 1;
+    // One group of pods for each landing spot: the first pod on it, the others in a ring around it
+    private _spots = createHashMapFromArray (_all get "bays");
+    private _groups = [];
     {
-        private _wanted = _spot;
-        if (_forEachIndex > 0) then {
-            _wanted = _spot getPos [(_all get "spread") * (0.8 + random 0.4), 360 / _others * _forEachIndex + random 15];
+        private _where = _spots getOrDefault [_x getVariable ["OCI_DropPod_bay", ""], _spot];
+        private _index = _groups findIf {(_x select 0) distance2D _where < 5};
+        if (_index < 0) then {_index = _groups pushBack [_where, []]};
+        (_groups select _index select 1) pushBack _x;
+    } forEach _pods;
+    private _places = [];
+    {
+        private _pod = _x;
+        (_groups select (_groups findIf {_pod in (_x select 1)})) params ["_where", "_together"];
+        private _index = _together find _pod;
+        private _wanted = _where;
+        if (_index > 0) then {
+            _wanted = _where getPos [(_all get "spread") * (0.8 + random 0.4), 360 / ((count _together - 1) max 1) * _index + random 15];
         };
         _places pushBack ([_wanted, _places] call OCI_DropPod_fnc_placeFor);
     } forEach _pods;
@@ -118,12 +137,22 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + (_all get "cou
     sleep FADE;
     private _vessel = [];
     if (_hasShip) then {
-        _vessel = [_ship, [_spot select 0, _spot select 1, (getTerrainHeightASL _spot max 0) + _height], _pods] call OCI_DropPod_fnc_ship;
+        // Landing spots far from each other get a ship each
+        private _ships = [];
+        {
+            _x params ["_where", "_together"];
+            private _index = _ships findIf {(_x select 0) distance2D _where < ONE_SHIP};
+            if (_index < 0) then {_ships pushBack [_where, +_together]} else {(_ships select _index select 1) append _together};
+        } forEach _groups;
+        {
+            _x params ["_where", "_together"];
+            _vessel append ([_ship, [_where select 0, _where select 1, (getTerrainHeightASL _where max 0) + _height], _together] call OCI_DropPod_fnc_ship);
+        } forEach _ships;
     };
     private _hooks = [];
     {
         // No ship, or no free bay in it: hung up in the air
-        if (!_hasShip || {attachedTo _x != _vessel select 0}) then {
+        if (!_hasShip || {!(attachedTo _x in _vessel)}) then {
             private _up = (_places select _forEachIndex) vectorAdd [0, 0, _height + 15 * _forEachIndex];
             private _hook = createVehicle ["Land_HelipadEmpty_F", ASLToAGL _up, [], 0, "CAN_COLLIDE"];    // see fn_ship.sqf
             _hook setPosASL _up;
@@ -162,6 +191,7 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + (_all get "cou
                 missionNamespace setVariable [_name, _fresh, true];
                 [_fresh, _name] remoteExecCall ["setVehicleVarName", 0, _fresh];    // also for players who join later
             };
+            _fresh setVariable ["OCI_DropPod_bay", _old getVariable ["OCI_DropPod_bay", ""], true];
             _linked set [_index, _fresh];
         } else {
             _linked set [_index, objNull];
@@ -172,7 +202,7 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + (_all get "cou
         _x addCuratorEditableObjects [_linked select {!isNull _x}, true];
     } forEach allCurators;
 
-    _console setVariable ["OCI_DropPod_choice", [[], []], true];
+    _console setVariable ["OCI_DropPod_choice", [[], [], []], true];
 
     sleep 3;
     _console setVariable ["OCI_DropPod_countdown", [], true];

@@ -317,7 +317,7 @@ class CfgVehicles
 			{
 				property = "OCI_DropPod_Console_pods";
 				displayName = "Drop pods";
-				tooltip = "Variable names of the drop pods, with commas between them, such as pod_1, pod_2, pod_3. Empty: the synced ones, or all within 50 m of the console.";
+				tooltip = "Variable names of the drop pods, with commas between them, such as pod_1, pod_2, pod_3. For several bays, name each one: Alpha: pod_1, pod_2; Bravo: pod_3, pod_4. Empty: the synced ones, or all within 50 m of the console.";
 				typeName = "STRING";
 				defaultValue = """""";
 			};

@@ -22,14 +22,35 @@ private _areas = _synced select {_x isKindOf "EmptyDetector"};
 private _pods = _synced select {_x isKindOf "OCI_DropPod"};
 private _consoles = _synced - _areas - _pods select {!(_x isKindOf "Logic") && {!(_x isKindOf "CAManBase")}};
 
-{
-    private _pod = missionNamespace getVariable [_x, objNull];
-    if (_pod isEqualType objNull && {_pod isKindOf "OCI_DropPod"}) then {
-        _pods pushBackUnique _pod;
-    } else {
-        [format ["there is no drop pod with the variable name %1.", _x]] call _fnc_tell;
-    };
-} forEach ((_logic getVariable ["pods", ""]) splitString " ,;" + toString [9, 10, 13]);
+private _fnc_named = {
+    params ["_names"];
+    private _found = [];
+    {
+        private _pod = missionNamespace getVariable [_x, objNull];
+        if (_pod isEqualType objNull && {_pod isKindOf "OCI_DropPod"}) then {
+            _found pushBackUnique _pod;
+        } else {
+            [format ["there is no drop pod with the variable name %1.", _x]] call _fnc_tell;
+        };
+    } forEach (_names splitString " ,;" + toString [9, 10, 13]);
+    _found
+};
+private _names = _logic getVariable ["pods", ""];
+if (":" in _names) then {
+    // Several bays: "Alpha: pod_1, pod_2; Bravo: pod_3, pod_4"
+    {
+        private _parts = _x splitString ":";
+        if (count _parts > 1) then {
+            private _inBay = [_parts select 1] call _fnc_named;
+            _pods = _pods - _inBay;
+            if (_inBay isNotEqualTo []) then {_pods pushBack [trim (_parts select 0), _inBay]};
+        } else {
+            _pods append ([_x] call _fnc_named);
+        };
+    } forEach (_names splitString ";");
+} else {
+    {_pods pushBackUnique _x} forEach ([_names] call _fnc_named);
+};
 
 if (_byZeus && {_consoles isEqualTo []}) then {
     sleep 0.5;  // until it is attached

@@ -5,7 +5,7 @@
     ["load", display]          fills it
     ["update", display]        shows what changed: who sits in which pod, the countdown
     ["pod", display, row]      takes a pod along or leaves it out
-    ["choose", display, idc]   picks a ship or a countdown
+    ["choose", display, idc]   picks a ship, a countdown, or the bay that the list and the map are for
     ["slider", display]        height and spread
     ["map", display, click]    picks the landing spot
     ["draw", display, map]     draws the spot on the map
@@ -90,7 +90,10 @@ switch _mode do {
             ["height", _settings getOrDefault ["height", 5000]],
             ["spread", _last getOrDefault ["spread", 20]],
             ["countdown", _last getOrDefault ["countdown", 10]],
-            ["spot", _console getVariable ["OCI_DropPod_lastSpot", []]]
+            ["spot", _console getVariable ["OCI_DropPod_lastSpot", []]],
+            ["bays", createHashMapFromArray (_console getVariable ["OCI_DropPod_lastBays", []])],   // bays with a landing spot of their own
+            ["bay", ""],    // the one that the list and the map are for. "": all
+            ["rows", []]    // what is in each row of the list: a pod, or a bay
         ];
         uiNamespace setVariable ["OCI_DropPod_menuPicked", _picked];
 
@@ -106,6 +109,32 @@ switch _mode do {
         private _center = if (_spot isEqualTo []) then {getPosWorld _console} else {_spot};
         _map ctrlMapAnimAdd [0, 0.15, _center];
         ctrlMapAnimCommit _map;
+
+        // One button for all, and one for each bay
+        private _bays = _console getVariable ["OCI_DropPod_bays", []];
+        private _buttons = if (count _bays > 1) then {["ALL"] + (_bays apply {toUpper _x})} else {[]};
+        private _list = _display displayCtrl 1500;
+        (ctrlPosition _list) params ["_left", "_top", "_width", "_height"];
+        for "_i" from 0 to 6 do {
+            private _choice = _display displayCtrl (2320 + _i);
+            if (_i >= count _buttons) then {_choice ctrlShow false; continue};
+            private _each = _width / count _buttons;
+            (ctrlPosition _choice) params ["", "", "", "_tall"];
+            _choice ctrlSetPosition [_left + _each * _i, _top, _each * 0.96, _tall];
+            _choice ctrlCommit 0;
+            {
+                private _part = _choice controlsGroupCtrl _x;
+                (ctrlPosition _part) params ["_x0", "_y0", "", "_h0"];
+                _part ctrlSetPosition [_x0, _y0, _each * 0.96 - 2 * _x0, _h0];
+                _part ctrlCommit 0;
+            } forEach [10, 11, 12, 13];
+            (_choice controlsGroupCtrl 12) ctrlSetText (_buttons select _i);
+        };
+        if (_buttons isNotEqualTo []) then {
+            private _tall = (ctrlPosition (_display displayCtrl 2320)) select 3;
+            _list ctrlSetPosition [_left, _top + _tall * 1.15, _width, _height - _tall * 1.15];
+            _list ctrlCommit 0;
+        };
 
         ["update", _display] call OCI_DropPod_fnc_menu;
         [{
@@ -127,14 +156,33 @@ switch _mode do {
         private _list = _display displayCtrl 1500;
         private _pods = _console getVariable ["OCI_DropPod_pods", []];
         private _going = [_console] call OCI_DropPod_fnc_going;
-        while {lbSize _list > count _pods} do {_list lbDelete (lbSize _list - 1)};
+        private _bays = _console getVariable ["OCI_DropPod_bays", []];
+        private _bay = _picked get "bay";
+        private _staying = (_console getVariable ["OCI_DropPod_choice", [[], [], []]]) param [2, []];
+        private _rows = _pods select {_bay == "" || {_x getVariable ["OCI_DropPod_bay", ""] == _bay}};
+        if (_bay != "") then {_rows = [_bay] + _rows};
+        _picked set ["rows", _rows];
+        while {lbSize _list > count _rows} do {_list lbDelete (lbSize _list - 1)};
         {
             if (lbSize _list <= _forEachIndex) then {_list lbAdd ""};
+            if (_x isEqualType "") then {
+                private _goes = !(_x in _staying);
+                _list lbSetText [_forEachIndex, "WHOLE BAY"];
+                _list lbSetTextRight [_forEachIndex, ["Stays", "Goes along"] select _goes];
+                private _color = [MUTED, AMBER] select _goes;
+                _list lbSetColor [_forEachIndex, _color];
+                _list lbSetSelectColor [_forEachIndex, _color];
+                _list lbSetColorRight [_forEachIndex, _color];
+                _list lbSetSelectColorRight [_forEachIndex, _color];
+                continue;
+            };
             private _soldier = gunner _x;
             private _here = !isNull _x && {!(_x getVariable ["OCI_DropPod_falling", false])};
             private _goes = _x in _going;
             private _name = vehicleVarName _x;
-            if (_name == "") then {_name = format ["Pod %1", _forEachIndex + 1]};
+            if (_name == "") then {_name = format ["Pod %1", (_pods find _x) + 1]};
+            private _inBay = _x getVariable ["OCI_DropPod_bay", ""];
+            if (_bay == "" && {_inBay != ""}) then {_name = _name + "  -  " + _inBay};
             _list lbSetText [_forEachIndex, format ["%1  %2", ["   ", "> "] select _goes, toUpper (_name splitString "_" joinString " ")]];
             _list lbSetTextRight [_forEachIndex, if (!_here) then {"Gone"} else {if (isNull _soldier) then {"Empty"} else {name _soldier}}];
             private _color = [MUTED, AMBER] select _goes;
@@ -142,8 +190,11 @@ switch _mode do {
             _list lbSetSelectColor [_forEachIndex, _color];
             _list lbSetColorRight [_forEachIndex, [MUTED, TEXT] select _goes];
             _list lbSetSelectColorRight [_forEachIndex, [MUTED, TEXT] select _goes];
-        } forEach _pods;
+        } forEach _rows;
         _picked set ["going", _going];
+        if (count _bays > 1) then {
+            {[2320 + _forEachIndex, _x == _bay] call _fnc_mark} forEach ([""] + _bays);
+        };
         (_display displayCtrl 1202) ctrlSetText format ["%1 of %2 will drop", count _going, count _pods];
 
         // Choices
@@ -163,7 +214,8 @@ switch _mode do {
         (_display displayCtrl 1204) ctrlSetText format ["%1 m", _picked get "spread"];
 
         // What is still missing, or how the drop is going
-        private _spot = _picked get "spot";
+        private _own = _picked get "bays";
+        private _spot = if (_bay == "") then {_picked get "spot"} else {_own getOrDefault [_bay, _picked get "spot"]};
         (_display displayCtrl 1201) ctrlSetText (if (_spot isEqualTo []) then {"Click the map"} else {"Grid " + mapGridPosition _spot});
         private _countdown = _console getVariable ["OCI_DropPod_countdown", []];
         private _launch = _display displayCtrl 2200;
@@ -182,9 +234,14 @@ switch _mode do {
         _launch ctrlSetText "LAUNCH";
         // People can still get in while it counts down
         private _problem = switch (true) do {
-            case (_spot isEqualTo []): {"Pick a landing spot on the map"};
+            case (_picked get "spot" isEqualTo [] && {_bays isEqualTo [] || {_bays findIf {!(_x in _staying) && {!(_x in _own)}} >= 0}}): {
+                ["Pick a landing spot on the map", "Pick a landing spot for each bay"] select (count _own > 0)
+            };
             case (_going isEqualTo [] && {_picked get "countdown" == 0}): {"Nobody is in a pod yet"};
-            default {[_spot] call _fnc_allowed};
+            default {
+                private _wrong = ([_picked get "spot"] + values _own) select {_x isNotEqualTo [] && {([_x] call _fnc_allowed) != ""}};
+                if (_wrong isEqualTo []) then {""} else {[_wrong select 0] call _fnc_allowed}
+            };
         };
         _launch ctrlEnable (_problem == "");
         if (_problem == "") then {
@@ -201,10 +258,10 @@ switch _mode do {
     case "pod": {
         if (_argument < 0) exitWith {};
         private _console = call _fnc_console;
-        private _pod = (_console getVariable ["OCI_DropPod_pods", []]) param [_argument, objNull];
+        private _pod = ((call _fnc_picked) get "rows") param [_argument, objNull];     // or a whole bay
         // Kept at the console, so that everyone sees the same list and it can change until zero
-        private _choice = +(_console getVariable ["OCI_DropPod_choice", [[], []]]);
-        private _list = _choice select alive gunner _pod;
+        private _choice = +(_console getVariable ["OCI_DropPod_choice", [[], [], []]]);
+        private _list = _choice select (if (_pod isEqualType "") then {2} else {parseNumber alive gunner _pod});
         if (_pod in _list) then {
             _list deleteAt (_list find _pod);
         } else {
@@ -220,7 +277,11 @@ switch _mode do {
         private _picked = call _fnc_picked;
         switch (true) do {
             case (_argument < 2310): {_picked set ["ship", ((call _fnc_ships) param [_argument - 2300, ["None"]]) select 0]};
-            default {_picked set ["countdown", COUNTDOWNS select (_argument - 2310)]};
+            case (_argument < 2320): {_picked set ["countdown", COUNTDOWNS select (_argument - 2310)]};
+            default {
+                private _bay = ([""] + (call _fnc_console getVariable ["OCI_DropPod_bays", []])) param [_argument - 2320, ""];
+                _picked set ["bay", _bay];
+            };
         };
         ["update", _display] call OCI_DropPod_fnc_menu;
     };
@@ -235,7 +296,14 @@ switch _mode do {
     case "map": {
         _argument params ["_map", "_button", "_x", "_y"];
         if (_button != 0) exitWith {};
-        (call _fnc_picked) set ["spot", _map ctrlMapScreenToWorld [_x, _y]];
+        private _picked = call _fnc_picked;
+        private _spot = _map ctrlMapScreenToWorld [_x, _y];
+        if (_picked get "bay" == "") then {
+            _picked set ["spot", _spot];
+            _picked set ["bays", createHashMap];    // everyone goes there
+        } else {
+            (_picked get "bays") set [_picked get "bay", _spot];
+        };
         ["update", _display] call OCI_DropPod_fnc_menu;
     };
 
@@ -253,15 +321,22 @@ switch _mode do {
         } forEach ((call _fnc_settings) getOrDefault ["areas", []]);
         _map drawIcon ["\a3\ui_f\data\map\markers\military\box_ca.paa", [0.33, 0.86, 0.73, 1], getPosWorld _console, 18, 18, 0, "Console", 0, 0.05, "RobotoCondensed", "right"];
 
-        private _spot = _picked getOrDefault ["spot", []];
-        if (_spot isEqualTo []) exitWith {};
-        private _good = ([_spot] call _fnc_allowed) == "";
-        private _color = [RED, AMBER] select _good;
-        if (count (_picked getOrDefault ["going", []]) > 1) then {
-            private _radius = (_picked get "spread") * 1.2;
-            _map drawEllipse [_spot, _radius, _radius, 0, _color, ""];
-        };
-        _map drawIcon ["\a3\ui_f\data\map\markers\military\end_ca.paa", _color, _spot, 28, 28, 0, "LZ", 0, 0.06, "RobotoCondensedBold", "right"];
+        private _own = _picked getOrDefault ["bays", createHashMap];
+        private _bays = _console getVariable ["OCI_DropPod_bays", []];
+        // The spot for all is left out when every bay has its own
+        private _spots = if (_bays isNotEqualTo [] && {_bays findIf {!(_x in _own)} < 0}) then {[]} else {[["LZ", _picked getOrDefault ["spot", []]]]};
+        {_spots pushBack ["LZ " + toUpper _x, _own get _x]} forEach (_bays select {_x in _own});
+        {
+            _x params ["_name", "_spot"];
+            if (_spot isEqualTo []) then {continue};
+            private _good = ([_spot] call _fnc_allowed) == "";
+            private _color = [RED, AMBER] select _good;
+            if (count (_picked getOrDefault ["going", []]) > 1) then {
+                private _radius = (_picked get "spread") * 1.2;
+                _map drawEllipse [_spot, _radius, _radius, 0, _color, ""];
+            };
+            _map drawIcon ["\a3\ui_f\data\map\markers\military\end_ca.paa", _color, _spot, 28, 28, 0, _name, 0, 0.06, "RobotoCondensedBold", "right"];
+        } forEach _spots;
     };
 
     case "launch": {
@@ -271,8 +346,12 @@ switch _mode do {
         };
         private _picked = call _fnc_picked;
         private _settings = ["ship", "height", "spread", "countdown"] apply {[_x, _picked get _x]};
-        profileNamespace setVariable ["OCI_DropPod_menu", _settings];
-        [_console, player, [], _picked get "spot", _settings] remoteExecCall ["OCI_DropPod_fnc_launch", 2];
+        profileNamespace setVariable ["OCI_DropPod_menu", +_settings];
+        private _own = _picked get "bays";
+        _settings pushBack ["bays", (keys _own) apply {[_x, _own get _x]}];
+        private _spot = _picked get "spot";
+        if (_spot isEqualTo []) then {_spot = (values _own) param [0, []]};
+        [_console, player, [], _spot, _settings] remoteExecCall ["OCI_DropPod_fnc_launch", 2];
         // Time to get in. The menu opens again at the console, to stop the countdown
         _display closeDisplay 1;
     };

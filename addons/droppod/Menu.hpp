@@ -326,6 +326,37 @@ class OCI_DropPod_Menu
 			h = GH(11.4);
 			onLBSelChanged = "['pod', ctrlParent (_this select 0), _this select 1] call OCI_DropPod_fnc_menu";
 		};
+		// All pods, and one for each bay. fn_menu.sqf places them above the list if there are several bays
+		class Bay0: OCI_DropPod_MenuChoice
+		{
+			idc = 2320;
+			x = GX(28.2);
+			y = GY(6.6);
+		};
+		class Bay1: Bay0
+		{
+			idc = 2321;
+		};
+		class Bay2: Bay0
+		{
+			idc = 2322;
+		};
+		class Bay3: Bay0
+		{
+			idc = 2323;
+		};
+		class Bay4: Bay0
+		{
+			idc = 2324;
+		};
+		class Bay5: Bay0
+		{
+			idc = 2325;
+		};
+		class Bay6: Bay0
+		{
+			idc = 2326;
+		};
 		class Ship0: OCI_DropPod_MenuChoice
 		{
 			idc = 2300;

@@ -3,7 +3,8 @@
     The module "Drop Pod Console" does this. From a script, on the server:
 
     0: OBJECT or ARRAY - the console, any object. Several consoles share the same pods
-    1: ARRAY  - the pods, as objects or variable names
+    1: ARRAY  - the pods, as objects or variable names. Several bays: [name, [pods]] for each one, up to 6. The players can then
+                pick bays, and a landing spot for each
     2: ARRAY  - what the module can set, as [name, value] pairs. All optional:
         "side"    "ANY", "WEST", "EAST" or "INDEPENDENT": who may use it (Default: "ANY")
         "ship"    a class of OCI_DropPod_Ships, "None", or "" to let the players choose (Default: "")
@@ -13,6 +14,7 @@
         "areas"   triggers. If there are any, pods can only land inside them (Default: [])
 
     Example: [myConsole, ["pod_1", "pod_2"], [["ship", "Frigate"]]] call OCI_DropPod_fnc_console
+    Example: [myConsole, [["Alpha", ["pod_1", "pod_2"]], ["Bravo", ["pod_3", "pod_4"]]]] call OCI_DropPod_fnc_console
 */
 params ["_consoles", "_pods", ["_settings", []]];
 if (!isServer) exitWith {};
@@ -30,18 +32,34 @@ _all set ["areas", (_all get "areas") apply {
     [getPosWorld _x, _a, _b, _angle, _isRectangle]
 }];
 
-_pods = _pods apply {
-    if (_x isEqualType "") then {missionNamespace getVariable [_x, objNull]} else {_x}
-};
-_pods = _pods select {_x isEqualType objNull && {_x isKindOf "OCI_DropPod"}};
-_pods = _pods arrayIntersect _pods;
+private _bays = [];
+private _given = [];
+{
+    if (_x isEqualType []) then {
+        _x params ["_bay", "_inBay"];
+        if (_bay in _bays || {count _bays < 6}) then {_bays pushBackUnique _bay} else {_bay = ""};
+        {_given pushBack [_x, _bay]} forEach _inBay;
+    } else {
+        _given pushBack [_x, ""];
+    };
+} forEach _pods;
+_pods = [];
+{
+    _x params ["_pod", "_bay"];
+    if (_pod isEqualType "") then {_pod = missionNamespace getVariable [_pod, objNull]};
+    if (_pod isEqualType objNull && {_pod isKindOf "OCI_DropPod"} && {!(_pod in _pods)}) then {
+        _pods pushBack _pod;
+        _pod setVariable ["OCI_DropPod_bay", _bay, true];
+    };
+} forEach _given;
 
 // The first console keeps everything, the others point to it
 private _main = _consoles select 0;
 _main setVariable ["OCI_DropPod_console", (keys _all) apply {[_x, _all get _x]}, true];
 _main setVariable ["OCI_DropPod_pods", _pods, true];
 _main setVariable ["OCI_DropPod_countdown", [], true];
-_main setVariable ["OCI_DropPod_choice", [[], []], true];   // empty pods that go, pods with someone in them that stay
+_main setVariable ["OCI_DropPod_bays", _bays, true];
+_main setVariable ["OCI_DropPod_choice", [[], [], []], true];   // empty pods that go, pods with someone in them that stay, bays that stay
 {
     _x setVariable ["OCI_DropPod_main", _main, true];
     ["action", _x] remoteExecCall ["OCI_DropPod_fnc_menu", 0, _x];
