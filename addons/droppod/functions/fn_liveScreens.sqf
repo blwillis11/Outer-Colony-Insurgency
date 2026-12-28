@@ -92,8 +92,18 @@ private _fnc_build = {
     {
         [format ["stage%1", _forEachIndex], "OCI_DropPod_LiveText", _x, DARK] call _fnc_text;
     } forEach [AT_STAGE_1, AT_STAGE_2, AT_STAGE_3, AT_STAGE_4, AT_STAGE_5];
-    ["count", "OCI_DropPod_LiveTextCenter", AT_COUNT, MINT] call _fnc_text;
-    ["countWhat", "OCI_DropPod_LiveTextCenter", AT_COUNT_WHAT, AMBER] call _fnc_text;
+    {
+        _x params ["_name", "_place", "_color"];
+        [_name, "OCI_DropPod_LiveTextCenter", _place, _color] call _fnc_text;
+    } forEach [
+        ["zoneState", AT_ZONE, MINT], ["zoneCount", AT_ZONE_COUNT, PALE], ["zoneNear", AT_ZONE_NEAR, AMBER],
+        ["next1", AT_NEXT_1, AMBER], ["next2", AT_NEXT_2, AMBER], ["nextIn", AT_NEXT_IN, PALE]
+    ];
+    ["gun", "", AT_GUN, [1, 1, 1, 1]] call _fnc_picture;
+    {
+        _x params ["_name", "_place", "_color"];
+        [_name, "OCI_DropPod_LiveText", _place, _color] call _fnc_text;
+    } forEach [["gunName", AT_GUN_NAME, MINT], ["mags", AT_MAGS, PALE], ["loaded", AT_LOADED, PALE]];
     AT_RADAR_LETTER params ["", "_letter"];
     {[_x, "OCI_DropPod_LiveTextCenter", [0, 0, _letter], PALE] call _fnc_text} forEach ["N", "E", "S", "W"];
     for "_i" from 1 to BLIPS do {
@@ -109,7 +119,7 @@ private _fnc_build = {
     {
         _x params ["_name", "_place"];
         [_name, _place, [0.015, 0.1, 0.095, 0.85]] call _fnc_box;
-    } forEach [["bars", AT_BARS], ["thrust", AT_THRUST], ["hot", AT_HEAT]];
+    } forEach [["bars", AT_BARS], ["hot", AT_HEAT]];
     _display setVariable ["OCI_DropPod_controls", values _controls];
 };
 
@@ -160,6 +170,8 @@ private _wasFalling = false;
 private _fellAt = 0;
 private _others = [];
 private _othersAt = 0;
+private _gunAt = 0;
+private _loadUntil = 0;
 private _heat = 0;
 private _guess = [];        // the first time to landing it showed, for the log
 
@@ -205,14 +217,24 @@ private _fnc_look = {
         private _launchIn = ceil ((missionNamespace getVariable ["OCI_DropPod_launchAt", -1]) - time);
         private _left = "-:--";
         private _way = [];
+        private _next = ["STAND", "BY", -1, PALE];     // two lines, in how many seconds, color
         private _stage = -1;
         private _told = 0;      // how far above the chute the story is, 0 to 1
         if (_falling) then {
             // As fn_fall.sqf slows it down. Above the chute it is as fast as it is seen to be, once it has picked up speed
-            private _seconds = switch (true) do {
-                case (_height > SLOW_AT): {7 + (_height - SLOW_AT) / ([(_speed min FAST) max 90, FAST] select (time < _fellAt + 4))};
-                case (_height > BRACE_AT): {2.8 + 2.5 * ln (1 + 13 / 3 * (_height - BRACE_AT) / (SLOW_AT - BRACE_AT))};
-                default {_height / 20};
+            private _full = [(_speed min FAST) max 90, FAST] select (time < _fellAt + 4);
+            private _fnc_seconds = {     // from this height to the ground
+                switch (true) do {
+                    case (_this > SLOW_AT): {7 + (_this - SLOW_AT) / _full};
+                    case (_this > BRACE_AT): {2.8 + 2.5 * ln (1 + 13 / 3 * (_this - BRACE_AT) / (SLOW_AT - BRACE_AT))};
+                    default {_this / 20};
+                }
+            };
+            private _seconds = _height call _fnc_seconds;
+            _next = switch (true) do {
+                case (_fire isNotEqualTo [] && {_height > _fire select 0}): {["REENTRY", "AHEAD", _seconds - ((_fire select 0) call _fnc_seconds), AMBER]};
+                case (_height > CHUTE_AT): {["CHUTE", "OPENS", _seconds - (CHUTE_AT call _fnc_seconds), AMBER]};
+                default {["BRACE", "IMPACT", _seconds, RED]};
             };
             if (_guess isEqualTo [] && {time > _started + 5} && {_speed > 80}) then {_guess = [time, _seconds]};
             _seconds = ceil _seconds;
@@ -262,8 +284,60 @@ private _fnc_look = {
             [format ["stage%1", _forEachIndex], _x, _color] call _fnc_write;
         } forEach ["HIGH ORBIT", "LOW ORBIT", "REENTRY", "HIGH ATMOSPHERE", "LOW ATMOSPHERE"];
 
-        // The state of the pod
         private _open = _pod animationSourcePhase "main_door_rotation" > 0.1;
+        if (!_falling && {!_landed} && {_launchIn >= 0}) then {_next = ["HOLD", "ON", _launchIn, AMBER]};
+        if (_landed) then {_next = [["BLOW", "DOOR", 0, MINT], ["GET", "OUT", 0, MINT]] select _open};
+        _next params ["_next1", "_next2", "_nextIn", "_color"];
+        ["next1", _next1, _color] call _fnc_write;
+        ["next2", _next2, _color] call _fnc_write;
+        ["nextIn", switch (true) do {
+            case (_nextIn < 0): {""};
+            case (_nextIn < 1): {"NOW"};
+            default {format ["IN %1 S", round _nextIn]};
+        }] call _fnc_write;
+
+        // Enemies whom the player's side has spotted around the landing spot, see fn_threat.sqf. Hidden ones stay hidden
+        private _zoneText = ["---", "", "", PALE];
+        if (_ground isNotEqualTo []) then {
+            private _side = side group _unit;
+            private _spotted = (missionNamespace getVariable ["OCI_DropPod_threats", []]) select {(_x select 1) isEqualTo _side && {(_x select 0) distance2D _ground < 150}};
+            if (_spotted isEqualTo []) exitWith {};     // nobody has looked, so it can't say that it is clear
+            _spotted = _spotted select 0 select 2;
+            if (_spotted isEqualTo []) then {
+                _zoneText = ["CLEAR", "0 SPOTTED", "", MINT];
+            } else {
+                private _byDistance = [_spotted, [_ground], {_x distance2D _input0}, "ASCEND"] call BIS_fnc_sortBy;
+                private _closest = _byDistance select 0;
+                private _wind = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] select (round ((_ground getDir _closest) / 45) % 8);
+                _zoneText = ["HOT", format ["%1 SPOTTED", count _spotted], format ["%1 M %2", (round ((_closest distance2D _ground) / 10)) * 10, _wind], RED];
+            };
+        };
+        ["zoneState", _zoneText select 0, _zoneText select 3] call _fnc_write;
+        ["zoneCount", _zoneText select 1] call _fnc_write;
+        ["zoneNear", _zoneText select 2] call _fnc_write;
+
+        // The player's own weapon, once a second
+        if (time > _gunAt) then {
+            _gunAt = time + 1;
+            private _gun = [primaryWeapon _unit, handgunWeapon _unit] select {_x != ""} param [0, ""];
+            private _config = configFile >> "CfgWeapons" >> _gun;
+            private _fits = if (_gun == "") then {[]} else {(compatibleMagazines _gun) apply {toLower _x}};
+            private _mags = {toLower _x in _fits} count magazines _unit;
+            private _loaded = if (_gun == "") then {0} else {_unit ammo _gun};
+            private _picture = if (_gun == "") then {""} else {getText (_config >> "picture")};
+            if ((_shown getOrDefault ["gun", [""]]) select 0 != _picture) then {_loadUntil = time + 3};
+            ["gun", _picture] call _fnc_write;
+            ["gunName", [toUpper getText (_config >> "displayName"), "NONE"] select (_gun == "") select [0, 18]] call _fnc_write;
+            ["mags", str _mags, switch (true) do {
+                case (_mags == 0): {RED};
+                case (_mags < 3): {AMBER};
+                default {PALE};
+            }] call _fnc_write;
+            ["loaded", str _loaded, [PALE, RED] select (_loaded == 0)] call _fnc_write;
+        };
+        if (time < _loadUntil) then {_changed = true};  // the picture of the weapon takes a moment to load
+
+        // The state of the pod
         private _burns = _falling && {_height > CHUTE_AT};
         private _hot = if (_falling && {_fire isNotEqualTo []} && {_height < _fire select 0} && {_height > _fire select 1}) then {
             private _part = linearConversion [_fire select 0, _fire select 1, _height, 0, 1, true];
@@ -300,17 +374,11 @@ private _fnc_look = {
         (["phase"] + _phase) call _fnc_write;
         ["bars", AT_BARS, if (_falling) then {1 - (_height / ((_pod getVariable ["OCI_DropPod_from", 5000]) max 1) min 1)} else {[0, 1] select _landed}, 8] call _fnc_bar;
         ["hot", AT_HEAT, _heat, 20] call _fnc_bar;
-        ["thrust", AT_THRUST, [0, 1] select _burns, 1] call _fnc_bar;
 
         // The radar: the group, others who fall, and the landing spot. Ahead is up
         if (time > _othersAt) then {
             _othersAt = time + 1;
             private _all = (units _unit) select {alive _x};
-            private _down = _all select {private _in = vehicle _x; _in getVariable ["OCI_DropPod_landed", false] || {_landed && {_in == _x}}};
-            private _seated = _all select {vehicle _x isKindOf "OCI_DropPod"};
-            ["count", format ["%1/%2", count ([_seated, _down] select _landed), count _all]] call _fnc_write;
-            ["countWhat", ["IN PODS", "LANDED"] select _landed] call _fnc_write;
-
             // Whoever stayed behind would only make the radar's circle useless
             private _group = (_all - [_unit]) select {vehicle _x isKindOf "OCI_DropPod" || {_x distance2D _pod < 500}};
             private _pods = (entities "OCI_DropPod") select {_x != _pod && {_x getVariable ["OCI_DropPod_falling", false]}};

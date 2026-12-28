@@ -14,6 +14,7 @@ class CfgFunctions
 			class leaderCamera {postInit = 1;};	// every player: films the team leader for that screen
 			class groupList {};	// the player's group on the tall screen
 			class liveScreens {};	// the player in a pod: real values on the lit screens
+			class threat {};		// enemies spotted around the landing spots
 			class nameTag {};	// a name for those screens
 			class rack {postInit = 1;};	// every player: shows the stored weapons on the racks
 			class start {};		// server: lets one pod go

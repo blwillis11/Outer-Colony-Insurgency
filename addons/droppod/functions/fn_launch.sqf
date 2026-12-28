@@ -170,6 +170,9 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + (_all get "cou
         [_x, _drop] call OCI_DropPod_fnc_moveCargo;
         if (!isNull _soldier) then {
             _moving pushBack [_soldier, _drop];
+            // For the LZ screen, already while they hang there
+            _drop setVariable ["OCI_DropPod_ground", _places select _forEachIndex, true];
+            ["watch", _places select _forEachIndex, side group _soldier] call OCI_DropPod_fnc_threat;
             [_soldier, _drop] remoteExec ["OCI_DropPod_fnc_changePod", _soldier];
         };
     } forEach _pods;
