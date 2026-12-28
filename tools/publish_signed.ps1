@@ -22,8 +22,6 @@ Set-Location $root
 $Key = (Resolve-Path -LiteralPath $Key).Path
 if ([IO.Path]::GetExtension($Key) -ne '.biprivatekey') { throw "$Key is not a .biprivatekey file" }
 if ($Key.StartsWith("$root\", 'OrdinalIgnoreCase')) { throw 'Keep the private key outside the project folder' }
-$public = [IO.Path]::ChangeExtension($Key, '.bikey')
-if (-not (Test-Path -LiteralPath $public)) { throw "The public key $public is missing" }
 if (-not $Tools) { throw 'Arma 3 Tools not found, pass its folder with -Tools' }
 $signer = Join-Path $Tools 'DSSignFile\DSSignFile.exe'
 foreach ($file in $signer, $Hemtt) { if (-not (Test-Path -LiteralPath $file)) { throw "$file not found" } }
@@ -46,17 +44,25 @@ try {
     }
 
     New-Item "$release\keys" -ItemType Directory -Force | Out-Null
-    Copy-Item -LiteralPath $public "$release\keys"
-    $bikey = Join-Path "$release\keys" (Split-Path $public -Leaf)
+    $bikey = $null
     $pbos = @(Get-ChildItem $release -Recurse -Filter *.pbo)
     if (-not $pbos) { throw 'No PBOs to sign' }
     foreach ($pbo in $pbos) {
         & $signer $Key $pbo.FullName | Out-Null
         if ($LASTEXITCODE) { throw "DSSignFile failed on $($pbo.Name)" }
+        if (-not $bikey) {
+            # A signature starts with the public key: name, zero byte, length, key
+            $signature = [IO.File]::ReadAllBytes((Get-ChildItem "$($pbo.FullName).*.bisign").FullName)
+            $end = [Array]::IndexOf($signature, [byte]0)
+            $name = [Text.Encoding]::ASCII.GetString($signature, 0, $end)
+            $length = $end + 5 + [BitConverter]::ToInt32($signature, $end + 1)
+            $bikey = "$release\keys\$name.bikey"
+            [IO.File]::WriteAllBytes($bikey, [byte[]]$signature[0..($length - 1)])
+        }
         $result = (& $Hemtt utils verify $pbo.FullName $bikey) -join "`n"
         if ($LASTEXITCODE -or $result -notmatch 'Verified') { throw "The signature of $($pbo.Name) does not match the public key" }
     }
-    Write-Host "Signed and verified $($pbos.Count) PBOs with $(Split-Path $public -Leaf)"
+    Write-Host "Signed and verified $($pbos.Count) PBOs with $(Split-Path $bikey -Leaf)"
     New-Item "$signing\done" -ItemType File | Out-Null
     $build.WaitForExit()
     if ($build.ExitCode) { throw "HEMTT ended with code $($build.ExitCode)" }
