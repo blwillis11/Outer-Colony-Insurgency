@@ -161,7 +161,7 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + (_all get "cou
     } forEach _drops;
 
     // Everyone and everything stored goes over into the new pods
-    private _back = CBA_missionTime + DARK - LIGHT;
+    private _back = _launch - LIGHT;
     private _soldiers = _pods apply {if (alive gunner _x) then {gunner _x} else {objNull}};
     private _moving = [];
     {
