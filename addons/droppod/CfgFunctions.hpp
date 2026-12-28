@@ -21,7 +21,7 @@ class CfgFunctions
 			class launch {};	// server: countdown, ship, and the drop picked in the menu
 			class ship {};		// server: puts a ship into the sky with the pods in its bays
 			class seat {};		// players in the pods: countdown and shaking before the drop
-			class stock {};		// server: notes what is stored in a pod, or puts it into another
+			class going {};		// the pods of a console that would drop right now
 			class placeFor {};	// server: a free spot of ground for one pod
 		};
 	};

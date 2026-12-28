@@ -8,6 +8,7 @@
 params ["_pod"];
 if (!isServer || {isNull _pod} || {!(_pod getVariable ["OCI_DropPod_falling", false])}) exitWith {};
 _pod setVariable ["OCI_DropPod_falling", false, true];
+_pod setVariable ["OCI_DropPod_sealed", false, true];
 
 // Tied to a spot on the ground, or it slides down slopes
 private _ground = _pod getVariable "OCI_DropPod_ground";
@@ -64,12 +65,7 @@ if (isPlayer _soldier) exitWith {
     params ["_pod", "_soldier"];
     sleep (1 + random 1.5);
     [_pod, "blow"] call OCI_DropPod_fnc_door;
-    sleep 2.7;  // the bolts first, then the door
-    private _out = _pod modelToWorld [0, 2.6, 0];
-    _out set [2, 0];
-    moveOut _soldier;
-    [_soldier, _out] remoteExecCall ["setPosATL", _soldier];
-    [_soldier, getDir _pod] remoteExecCall ["setDir", _soldier];
+    waitUntil {sleep 0.5; isNull _pod || {isNull gunner _pod}};     // the door takes care of that
     [[_soldier], {
         params ["_soldier"];
         unassignVehicle _soldier;

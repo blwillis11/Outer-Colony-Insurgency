@@ -98,6 +98,7 @@ if (hasInterface) then {
         if (_heard isEqualTo []) then {
             {deleteVehicle _x} forEach (_effects select {typeOf _x != "#lightpoint"});
         };
+        ["OPTRE_Sounds_Engine"] call _fnc_once;
         ["OPTRE_Sounds_WindLoopNewLong"] call _fnc_once;
         if (time > _started + 21) then {["OPTRE_Sounds_WindLoopNewLong", "again"] call _fnc_once};   // it lasts 22 seconds
         if (_fire isNotEqualTo [] && {_height < _fire select 0}) then {["OPTRE_Sounds_ReEntryBuildUp"] call _fnc_once};

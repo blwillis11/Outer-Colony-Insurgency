@@ -121,6 +121,8 @@ class OCI_DropPod_MenuChoice: RscControlsGroupNoScrollbars
 			y = 0;
 			w = GW(5.3);
 			h = GH(1.7);
+			// Already when the button goes down: the menu is refreshed several times a second, and a click could get lost in it
+			onMouseButtonDown = "['choose', ctrlParent (_this select 0), ctrlIDC ctrlParentControlsGroup (_this select 0)] call OCI_DropPod_fnc_menu";
 			onButtonClick = "['choose', ctrlParent (_this select 0), ctrlIDC ctrlParentControlsGroup (_this select 0)] call OCI_DropPod_fnc_menu";
 		};
 	};

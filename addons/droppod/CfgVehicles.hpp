@@ -231,13 +231,13 @@ class CfgVehicles
 				displayNameDefault = "";
 				priority = 5;
 				showWindow = 0;
-				condition = "!(this getVariable ['OCI_DropPod_falling', false]) && {this animationSourcePhase 'left_door_rotation' < 0.5}";
+				condition = "!(this getVariable ['OCI_DropPod_falling', false]) && {!(this getVariable ['OCI_DropPod_sealed', false])} && {this animationSourcePhase 'left_door_rotation' < 0.5}";
 				statement = "[this, 'open'] remoteExecCall ['OCI_DropPod_fnc_door', 2]";
 			};
 			class CloseDoors: OpenDoors
 			{
 				displayName = "Close the doors";
-				condition = "!(this getVariable ['OCI_DropPod_falling', false]) && {this animationSourcePhase 'left_door_rotation' >= 0.5}";
+				condition = "!(this getVariable ['OCI_DropPod_falling', false]) && {!(this getVariable ['OCI_DropPod_sealed', false])} && {this animationSourcePhase 'left_door_rotation' >= 0.5}";
 				statement = "[this, 'close'] remoteExecCall ['OCI_DropPod_fnc_door', 2]";
 			};
 		};
@@ -355,7 +355,7 @@ class CfgVehicles
 			{
 				property = "OCI_DropPod_Console_refill";
 				displayName = "Refill the pods";
-				tooltip = "A fresh pod, with the same name and the same stored weapons, takes the place of each one that dropped.";
+				tooltip = "A fresh, empty pod with the same name takes the place of each one that dropped. What was stored goes down with the old one.";
 				typeName = "BOOL";
 				defaultValue = "true";
 			};
@@ -373,7 +373,7 @@ class CfgVehicles
 		{
 			description[] =
 			{
-				"Players who use the synced object, such as a terminal, get the drop menu: who is in which pod, a map for the landing spot, ship, height, spread and countdown.",
+				"Players who use the synced object, such as a terminal, get the drop menu: who is in which pod, a map for the landing spot, ship, height, spread and countdown. Whoever sits in the pods at zero drops.",
 				"Enter the variable names of the drop pods below. Sync triggers to allow landing only inside them.",
 				"Zeus: drop it on an object. It gets all drop pods within 50 m."
 			};

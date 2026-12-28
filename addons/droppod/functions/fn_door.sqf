@@ -3,7 +3,7 @@
 
     0: OBJECT - the pod
     1: STRING - "open": all three swing open, "close": they swing shut,
-                "blow": the bolts go, and 1.5 seconds later the front one flies off and the side ones open
+                "blow": the bolts go, and 1.5 seconds later the front one flies off, the side ones open and whoever sits in the pod gets out
 
     Server only.
 */
@@ -35,6 +35,20 @@ if (_what == "blow" && {_pod animationSourcePhase "main_door_hide" < 0.5}) exitW
         _door addTorque (_pod vectorModelToWorld [-150 - random 150, 0, random 60 - 30]);
         playSound3D ["OPTRE_core\data\sounds\OPTRE_Sounds_HEV_Pop.ogg", _pod, false, getPosASL _pod, 5, 1, 250];
         _pod lock 0;
+        // Out behind it
+        [{
+            params ["_pod"];
+            private _soldier = gunner _pod;
+            if (!alive _soldier) exitWith {};
+            private _out = _pod modelToWorld [0, 2.6, 0];
+            _out set [2, 0];
+            [[_soldier, _out, getDir _pod], {
+                params ["_soldier", "_out", "_direction"];
+                moveOut _soldier;
+                _soldier setPosATL _out;
+                _soldier setDir _direction;
+            }] remoteExec ["call", _soldier];
+        }, [_pod], 0.8] call CBA_fnc_waitAndExecute;
         [{deleteVehicle _this}, _door, 300] call CBA_fnc_waitAndExecute;
     }, [_pod], 1.5] call CBA_fnc_waitAndExecute;
 };

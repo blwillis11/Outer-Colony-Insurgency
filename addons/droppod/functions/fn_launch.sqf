@@ -1,53 +1,90 @@
 /*
-    Starts the drop picked in the menu (fn_menu.sqf), or stops the countdown. Server only.
+    Starts the countdown of the drop menu (fn_menu.sqf), or stops it. At zero whoever sits in the linked pods is taken along.
+    Until then the pods stay open: people can still get in and out. Server only.
 
     0: OBJECT - the console
     1: OBJECT - the player who pressed the button
-    2: ARRAY  - the pods that go. Nothing: stop the countdown
-    3: ARRAY  - where the first pod lands
+    2: ARRAY  - pods that go even if nobody sits in them. The players can pick more in the menu
+    3: ARRAY  - where the first pod lands. Nothing: stop the countdown
     4: ARRAY  - what was picked, as [name, value] pairs: "ship", "height", "spread", "countdown". A script can also set "fire" to false for a drop without reentry flames
 
-    From a script: [myConsole, objNull, [pod_1, pod_2], getMarkerPos "lz", [["ship", "None"], ["height", 5000]]] call OCI_DropPod_fnc_launch
+    From a script: [myConsole, objNull, [], getMarkerPos "lz", [["ship", "None"], ["height", 5000]]] call OCI_DropPod_fnc_launch
 */
-#define DARK 5   // seconds from the move up to the launch
+#define DOORS 1     // seconds for the doors to close
+#define FADE 0.6    // until the picture is black
+#define DARK 5      // from there to the launch
+#define NEAR 40     // meters around the console and the pods where the countdown is seen and heard
 
-params ["_console", "_player", ["_pods", []], ["_spot", []], ["_picked", []]];
+params ["_console", "_player", ["_extra", []], ["_spot", []], ["_picked", []]];
 if (!isServer || {isNull _console}) exitWith {};
 
 if ((_console getVariable ["OCI_DropPod_countdown", []]) isNotEqualTo []) exitWith {
-    if (_pods isEqualTo []) then {_console setVariable ["OCI_DropPod_stop", true]};
+    if (_spot isEqualTo []) then {_console setVariable ["OCI_DropPod_stop", true]};
 };
 
 private _settings = createHashMapFromArray (_console getVariable ["OCI_DropPod_console", []]);
 private _all = createHashMapFromArray [["ship", "None"], ["height", 5000], ["spread", 20], ["countdown", 10], ["fire", true]];
 {_all set _x} forEach _picked;
 private _areas = _settings getOrDefault ["areas", []];
+if (_spot isEqualTo [] || {surfaceIsWater _spot} || {_areas isNotEqualTo [] && {_areas findIf {_spot inArea _x} < 0}}) exitWith {};
 
-_pods = _pods select {
-    !isNull _x && {_x in (_console getVariable ["OCI_DropPod_pods", []])} && {!(_x getVariable ["OCI_DropPod_falling", false])}
+if (_extra isNotEqualTo []) then {
+    (_console getVariable ["OCI_DropPod_choice", [[], []]]) params ["_before", "_skipped"];
+    _console setVariable ["OCI_DropPod_choice", [_before + _extra, _skipped - _extra], true];
 };
-if (
-    _pods isEqualTo [] || {_spot isEqualTo []} || {surfaceIsWater _spot}
-    || {_areas isNotEqualTo [] && {_areas findIf {_spot inArea _x} < 0}}
-) exitWith {};
-
-private _ship = configFile >> "OCI_DropPod_Ships" >> (_all get "ship");
-private _hasShip = isClass _ship && {isClass (configFile >> "CfgVehicles" >> (getArray (_ship >> "parts") select 0 select 0))};
-private _countdown = _all get "countdown";
 _console setVariable ["OCI_DropPod_stop", false];
 _console setVariable ["OCI_DropPod_lastSpot", _spot, true];
-_console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + _countdown + 1], true];
+_console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + (_all get "countdown")], true];
 
-[_console, _pods, _spot, _all, _settings, _ship, _hasShip] spawn {
-    params ["_console", "_pods", "_spot", "_all", "_settings", "_ship", "_hasShip"];
+[_console, _spot, _all, _settings] spawn {
+    params ["_console", "_spot", "_all", "_settings"];
     private _height = _all get "height";
-    private _countdown = _all get "countdown";
+    private _zero = (_console getVariable "OCI_DropPod_countdown") select 0;
+    private _launch = _zero + DOORS + FADE + DARK;
+    private _ship = configFile >> "OCI_DropPod_Ships" >> (_all get "ship");
+    private _hasShip = isClass _ship && {isClass (configFile >> "CfgVehicles" >> (getArray (_ship >> "parts") select 0 select 0))};
 
-    // Whoever sits in the pods, asked again every time: they can still get in until the doors are shut
+    // The countdown: for everyone who can still make it to a pod
+    private _fnc_tellAll = {
+        private _places = [_console] + (_console getVariable ["OCI_DropPod_pods", []]);
+        private _players = allPlayers select {
+            private _one = _x;
+            _places findIf {!isNull _x && {_x distance _one < NEAR}} >= 0
+        };
+        if (_players isNotEqualTo []) then {_this remoteExecCall ["OCI_DropPod_fnc_seat", _players]};
+    };
+    private _fnc_stopped = {_console getVariable ["OCI_DropPod_stop", false]};
+    for "_left" from (_all get "countdown") to 1 step -1 do {
+        waitUntil {CBA_missionTime >= _zero - _left || _fnc_stopped};
+        if (call _fnc_stopped) exitWith {};
+        ["tick", _left, _launch - CBA_missionTime] call _fnc_tellAll;
+    };
+    waitUntil {CBA_missionTime >= _zero || _fnc_stopped};
+    if (call _fnc_stopped) exitWith {
+        ["stop"] call _fnc_tellAll;
+        _console setVariable ["OCI_DropPod_countdown", [], true];
+    };
+
+    // Zero: whoever sits in a pod now goes, and the empty pods that were picked
+    private _pods = [_console] call OCI_DropPod_fnc_going;
+    if (_pods isEqualTo []) exitWith {
+        ["nobody"] call _fnc_tellAll;
+        _console setVariable ["OCI_DropPod_countdown", [], true];
+    };
+    ["zero"] call _fnc_tellAll;
+    diag_log text format ["Drop pods: %1 from %2 m, ship %3 (%4)", count _pods, _height, _all get "ship", ["not there", "there"] select _hasShip];
+    {
+        [_x, "close"] call OCI_DropPod_fnc_door;
+        [_x, 2] remoteExecCall ["lock", _x];
+        _x setVariable ["OCI_DropPod_sealed", true, true];  // its doors stay shut until it has landed
+    } forEach _pods;
+
     private _fnc_tell = {
         private _players = (_pods apply {gunner _x}) select {!isNull _x && {isPlayer _x}};
         if (_players isNotEqualTo []) then {_this remoteExecCall ["OCI_DropPod_fnc_seat", _players]};
     };
+    ["engine", 0, _launch - CBA_missionTime] call _fnc_tell;
+
     // Where each pod stands: a fresh one takes its place later
     private _homes = _pods apply {
         private _parent = attachedTo _x;
@@ -56,35 +93,13 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + _countdown + 1
     private _fnc_putInPlace = {
         params ["_pod", "_home"];
         _home params ["_position", "_dir", "_up", "_parent", "_offset"];
-        detach _pod;
         if (isNull _parent) then {
-            [_pod, [_dir, _up]] remoteExecCall ["setVectorDirAndUp", _pod];
+            _pod setVectorDirAndUp [_dir, _up];
             _pod setPosASL _position;
         } else {
             _pod attachTo [_parent, _offset];
-            [_pod, [_parent vectorWorldToModel _dir, _parent vectorWorldToModel _up]] remoteExecCall ["setVectorDirAndUp", _pod];
+            _pod setVectorDirAndUp [_parent vectorWorldToModel _dir, _parent vectorWorldToModel _up];
         };
-    };
-
-    {
-        [_x, "close"] call OCI_DropPod_fnc_door;
-        _x lock 2;
-    } forEach _pods;
-    sleep 1;
-
-    private _stopped = false;
-    for "_left" from _countdown to 1 step -1 do {
-        _stopped = _console getVariable ["OCI_DropPod_stop", false];
-        if (_stopped) exitWith {};
-        // 24 seconds long, and OPTRE has it run about 20 seconds before the launch
-        if (_left == (_countdown min 14)) then {["engine"] call _fnc_tell};
-        ["tick", _left] call _fnc_tell;
-        sleep 1;
-    };
-    if (_stopped || {_console getVariable ["OCI_DropPod_stop", false]}) exitWith {
-        {_x lock 0} forEach _pods;
-        ["stop"] call _fnc_tell;
-        _console setVariable ["OCI_DropPod_countdown", [], true];
     };
 
     private _places = [];
@@ -96,11 +111,11 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + _countdown + 1
         };
         _places pushBack ([_wanted, _places] call OCI_DropPod_fnc_placeFor);
     } forEach _pods;
+    sleep DOORS;
 
-    // Black while they are moved up. They hang there in the dark, and see the ship and the ground once they are let go
+    // Black while they are moved up. They hang there in the dark, and see the ship and the ground in the last two seconds
     ["dark"] call _fnc_tell;
-    if (_countdown < 1) then {["engine"] call _fnc_tell};
-    sleep 0.6;
+    sleep FADE;
     private _vessel = [];
     if (_hasShip) then {
         _vessel = [_ship, [_spot select 0, _spot select 1, (getTerrainHeightASL _spot max 0) + _height], _pods] call OCI_DropPod_fnc_ship;
@@ -115,8 +130,9 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + _countdown + 1
             _hooks pushBack _hook;
         };
     } forEach _pods;
+    // The sounds must end with the launch, however long the ship took to load
     sleep (DARK - 2);
-    ["tone"] call _fnc_tell;
+    ["tone", 0, 2] call _fnc_tell;
     sleep 2;
 
     {
@@ -132,24 +148,19 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + _countdown + 1
     } forEach _pods;
     {deleteVehicle _x} forEach _hooks;
 
-    // Fresh pods in the bay, with the same names and the same things in them
+    // Fresh pods in the bay, with the same names. They are empty: what was stored in the old ones went down with them
     private _linked = _console getVariable ["OCI_DropPod_pods", []];
     {
         private _old = _x;
         private _index = _linked find _old;
         private _name = vehicleVarName _old;
-        _old setVariable ["OCI_DropPod_main", objNull, true];   // no longer this console's
         if (_settings getOrDefault ["refill", true]) then {
             private _fresh = createVehicle ["OCI_DropPod", [0, 0, 1000 + 20 * _forEachIndex], [], 0, "CAN_COLLIDE"];
             [_fresh, _homes select _forEachIndex] call _fnc_putInPlace;
-            [_fresh, _old getVariable ["OCI_DropPod_stock", []]] call OCI_DropPod_fnc_stock;
             if (_name != "") then {
                 missionNamespace setVariable [_name, _fresh, true];
+                [_fresh, _name] remoteExecCall ["setVehicleVarName", 0, _fresh];    // also for players who join later
             };
-            _fresh setVariable ["OCI_DropPod_stock", _old getVariable ["OCI_DropPod_stock", []]];
-            _fresh setVariable ["OCI_DropPod_main", _console, true];
-            // The name goes along, so that players who join later get both
-            ["action", _fresh, _name] remoteExecCall ["OCI_DropPod_fnc_menu", 0, _fresh];
             _linked set [_index, _fresh];
         } else {
             _linked set [_index, objNull];
@@ -159,6 +170,8 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + _countdown + 1
     {
         _x addCuratorEditableObjects [_linked select {!isNull _x}, true];
     } forEach allCurators;
+
+    _console setVariable ["OCI_DropPod_choice", [[], []], true];
 
     sleep 3;
     _console setVariable ["OCI_DropPod_countdown", [], true];

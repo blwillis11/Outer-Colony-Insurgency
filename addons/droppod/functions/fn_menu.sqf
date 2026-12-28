@@ -1,6 +1,6 @@
 /*
     The drop menu at a console (Menu.hpp). Runs on the machine of the player who uses it; fn_launch.sqf does the rest on the server.
-    ["action", object]         gives a console, or a pod for whoever sits in it, the action that opens the menu
+    ["action", object]         gives a console the action that opens the menu
     ["open", object]           opens the menu
     ["load", display]          fills it
     ["update", display]        shows what changed: who sits in which pod, the countdown
@@ -51,9 +51,7 @@ private _fnc_mark = {
 switch _mode do {
     case "action": {
         private _console = _display;    // no menu yet
-        if (isNull _console) exitWith {};
-        if (_argument isEqualType "" && {_argument != ""}) then {_console setVehicleVarName _argument};
-        if (!hasInterface) exitWith {};
+        if (!hasInterface || {isNull _console}) exitWith {};
         _console addAction [
             "<t color='#FF9E33'>Drop pod control</t>",
             {["open", _this select 0] call OCI_DropPod_fnc_menu},
@@ -65,7 +63,7 @@ switch _mode do {
 
     case "allowed": {
         private _main = _display getVariable ["OCI_DropPod_main", objNull];
-        if (isNull _main || {_display isKindOf "OCI_DropPod" && {vehicle _argument != _display}}) exitWith {false};
+        if (isNull _main) exitWith {false};
         private _side = (createHashMapFromArray (_main getVariable ["OCI_DropPod_console", []])) getOrDefault ["side", "ANY"];
         _side == "ANY" || {side group _argument == ([west, east, independent] param [["WEST", "EAST", "INDEPENDENT"] find _side, civilian])}
     };
@@ -92,9 +90,7 @@ switch _mode do {
             ["height", _settings getOrDefault ["height", 5000]],
             ["spread", _last getOrDefault ["spread", 20]],
             ["countdown", _last getOrDefault ["countdown", 10]],
-            ["spot", _console getVariable ["OCI_DropPod_lastSpot", []]],
-            ["skipped", []],    // pods with someone in them that stay
-            ["extra", []]       // empty pods that go
+            ["spot", _console getVariable ["OCI_DropPod_lastSpot", []]]
         ];
         uiNamespace setVariable ["OCI_DropPod_menuPicked", _picked];
 
@@ -121,7 +117,7 @@ switch _mode do {
 
     case "update": {
         private _console = call _fnc_console;
-        if (isNull _console || {!alive player} || {player distance (uiNamespace getVariable ["OCI_DropPod_menuFrom", _console]) > 12 && {!(vehicle player in (_console getVariable ["OCI_DropPod_pods", []]))}}) exitWith {
+        if (isNull _console || {!alive player} || {player distance (uiNamespace getVariable ["OCI_DropPod_menuFrom", _console]) > 12}) exitWith {
             _display closeDisplay 2;
         };
         private _picked = call _fnc_picked;
@@ -130,14 +126,13 @@ switch _mode do {
         // Pods
         private _list = _display displayCtrl 1500;
         private _pods = _console getVariable ["OCI_DropPod_pods", []];
-        private _going = [];
+        private _going = [_console] call OCI_DropPod_fnc_going;
         while {lbSize _list > count _pods} do {_list lbDelete (lbSize _list - 1)};
         {
             if (lbSize _list <= _forEachIndex) then {_list lbAdd ""};
             private _soldier = gunner _x;
             private _here = !isNull _x && {!(_x getVariable ["OCI_DropPod_falling", false])};
-            private _goes = _here && {if (isNull _soldier) then {_x in (_picked get "extra")} else {!(_x in (_picked get "skipped"))}};
-            if (_goes) then {_going pushBack _x};
+            private _goes = _x in _going;
             private _name = vehicleVarName _x;
             if (_name == "") then {_name = format ["Pod %1", _forEachIndex + 1]};
             _list lbSetText [_forEachIndex, format ["%1  %2", ["   ", "> "] select _goes, toUpper (_name splitString "_" joinString " ")]];
@@ -158,7 +153,7 @@ switch _mode do {
             private _choice = _display displayCtrl (2300 + _i);
             private _ship = _ships param [_i, []];
             private _show = _ship isNotEqualTo [] && {!_fixed || {_ship select 0 == _picked get "ship"}};
-            _choice ctrlShow _show;
+            if (ctrlShown _choice isNotEqualTo _show) then {_choice ctrlShow _show};
             if (_show) then {[2300 + _i, _ship select 0 == _picked get "ship", _ship select 1] call _fnc_mark};
         };
         {
@@ -185,28 +180,37 @@ switch _mode do {
             [if (_left > 0) then {format ["LAUNCH IN %1", _left]} else {"PODS AWAY"}, AMBER] call _say;
         };
         _launch ctrlSetText "LAUNCH";
-        private _problem = if (_going isEqualTo []) then {
-            "Nobody is in a pod yet"
-        } else {
-            if (_spot isEqualTo []) then {"Pick a landing spot on the map"} else {[_spot] call _fnc_allowed}
+        // People can still get in while it counts down
+        private _problem = switch (true) do {
+            case (_spot isEqualTo []): {"Pick a landing spot on the map"};
+            case (_going isEqualTo [] && {_picked get "countdown" == 0}): {"Nobody is in a pod yet"};
+            default {[_spot] call _fnc_allowed};
         };
         _launch ctrlEnable (_problem == "");
         if (_problem == "") then {
-            [format ["Ready. About %1 s to the ground.", round ((_picked get "height") / 160 + 6)], TEXT] call _say;
+            [if (_going isEqualTo []) then {
+                "Get in the pods before it reaches zero"
+            } else {
+                format ["Ready. About %1 s to the ground.", round ((_picked get "height") / 160 + 6)]
+            }, TEXT] call _say;
         } else {
-            [_problem, [MUTED, RED] select (_going isNotEqualTo [] && {_spot isNotEqualTo []})] call _say;
+            [_problem, [MUTED, RED] select (_spot isNotEqualTo [] && {([_spot] call _fnc_allowed) != ""})] call _say;
         };
     };
 
     case "pod": {
         if (_argument < 0) exitWith {};
-        private _pod = (call _fnc_console getVariable ["OCI_DropPod_pods", []]) param [_argument, objNull];
-        private _list = (call _fnc_picked) get (["skipped", "extra"] select isNull gunner _pod);
+        private _console = call _fnc_console;
+        private _pod = (_console getVariable ["OCI_DropPod_pods", []]) param [_argument, objNull];
+        // Kept at the console, so that everyone sees the same list and it can change until zero
+        private _choice = +(_console getVariable ["OCI_DropPod_choice", [[], []]]);
+        private _list = _choice select alive gunner _pod;
         if (_pod in _list) then {
             _list deleteAt (_list find _pod);
         } else {
             _list pushBack _pod;
         };
+        _console setVariable ["OCI_DropPod_choice", _choice, true];
         // So that the same row can be clicked again
         (_display displayCtrl 1500) lbSetCurSel -1;
         ["update", _display] call OCI_DropPod_fnc_menu;
@@ -268,8 +272,8 @@ switch _mode do {
         private _picked = call _fnc_picked;
         private _settings = ["ship", "height", "spread", "countdown"] apply {[_x, _picked get _x]};
         profileNamespace setVariable ["OCI_DropPod_menu", _settings];
-        [_console, player, _picked get "going", _picked get "spot", _settings] remoteExecCall ["OCI_DropPod_fnc_launch", 2];
-        // Whoever goes along wants to see it. The menu opens again from the seat, to stop the countdown
-        if (vehicle player in (_picked get "going")) then {_display closeDisplay 1};
+        [_console, player, [], _picked get "spot", _settings] remoteExecCall ["OCI_DropPod_fnc_launch", 2];
+        // Time to get in. The menu opens again at the console, to stop the countdown
+        _display closeDisplay 1;
     };
 };

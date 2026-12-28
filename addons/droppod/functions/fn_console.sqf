@@ -1,5 +1,5 @@
 /*
-    Makes an object the console of some drop pods: whoever uses it gets the drop menu, and so does whoever sits in one of the pods.
+    Makes an object the console of some drop pods: whoever uses it gets the drop menu.
     The module "Drop Pod Console" does this. From a script, on the server:
 
     0: OBJECT or ARRAY - the console, any object. Several consoles share the same pods
@@ -8,7 +8,7 @@
         "side"    "ANY", "WEST", "EAST" or "INDEPENDENT": who may use it (Default: "ANY")
         "ship"    a class of OCI_DropPod_Ships, "None", or "" to let the players choose (Default: "")
         "height"  meters over the ground the slider starts at (Default: 5000)
-        "refill"  true: a fresh pod takes the place of each one that dropped (Default: true)
+        "refill"  true: a fresh, empty pod takes the place of each one that dropped (Default: true)
         "cleanUp" minutes after landing until an empty pod goes away, 0 for never (Default: 10)
         "areas"   triggers. If there are any, pods can only land inside them (Default: [])
 
@@ -36,15 +36,13 @@ _pods = _pods apply {
 _pods = _pods select {_x isEqualType objNull && {_x isKindOf "OCI_DropPod"}};
 _pods = _pods arrayIntersect _pods;
 
-// The first console keeps everything, the others and the pods point to it
+// The first console keeps everything, the others point to it
 private _main = _consoles select 0;
 _main setVariable ["OCI_DropPod_console", (keys _all) apply {[_x, _all get _x]}, true];
 _main setVariable ["OCI_DropPod_pods", _pods, true];
 _main setVariable ["OCI_DropPod_countdown", [], true];
-{
-    _x setVariable ["OCI_DropPod_stock", [_x] call OCI_DropPod_fnc_stock];
-} forEach _pods;
+_main setVariable ["OCI_DropPod_choice", [[], []], true];   // empty pods that go, pods with someone in them that stay
 {
     _x setVariable ["OCI_DropPod_main", _main, true];
     ["action", _x] remoteExecCall ["OCI_DropPod_fnc_menu", 0, _x];
-} forEach (_consoles + _pods);
+} forEach _consoles;

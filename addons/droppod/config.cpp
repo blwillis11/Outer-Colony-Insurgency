@@ -8,7 +8,7 @@ class CfgPatches
 		authors[] = {"Yngvar", "Salmon"};
 		units[] = {"OCI_DropPod", "OCI_DropPod_Console"};
 		weapons[] = {};
-		requiredVersion = 2.10;
+		requiredVersion = 2.12;
 		requiredAddons[] = {"A3_Static_F", "cba_common"};
 	};
 };
@@ -18,3 +18,15 @@ class CfgPatches
 #include "CfgVehicles.hpp"
 #include "Ships.hpp"
 #include "Menu.hpp"
+
+// Getting out opens the doors
+class Extended_GetOut_EventHandlers
+{
+	class OCI_DropPod
+	{
+		class OCI_DropPod
+		{
+			getOut = "if (isServer && {(_this select 0) animationSourcePhase 'main_door_hide' < 0.5} && {!((_this select 0) getVariable ['OCI_DropPod_sealed', false])}) then {[_this select 0, 'open'] call OCI_DropPod_fnc_door}";
+		};
+	};
+};
