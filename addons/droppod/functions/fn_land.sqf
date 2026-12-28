@@ -51,14 +51,16 @@ playSound3D ["OPTRE_FunctionsLibrary\sound\OPTRE_HEV_ImpactDebris.ogg", _pod, fa
 // Its inventory can be reached from now on
 [_pod, 0] remoteExecCall ["lock", _pod];
 
+// The racks in the side pockets slide out with the side hatches
+_pod animateSource ["hatches", 1];
+
 private _soldier = _pod getVariable ["OCI_DropPod_soldier", objNull];
 if (isNull _soldier) exitWith {
     // Sent down with supplies only: open for everyone
     [_pod, "blow"] call OCI_DropPod_fnc_door;
 };
-// The side hatches slide out with ammunition for the weapons the soldier carries
 _pod animateSource ["altimeter", 1, true];
-_pod animateSource ["hatches", 1];
+// Ammunition for the weapons the soldier carries, into the pod's storage
 [[_pod, _soldier], {
     // On the soldier's own machine: only that one is sure to know what is loaded
     params ["_pod", "_soldier"];
