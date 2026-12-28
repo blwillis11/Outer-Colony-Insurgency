@@ -29,9 +29,9 @@ for "_i" from 0 to 7 do {
             case (vehicle _member isKindOf "OCI_DropPod"): {"#2fd04a"};
             default {"#a8e8d8"};
         };
-        // The strips on the screen show the middle eighth of this square
+        // The strips on the screen show the middle eighth of this square. The first number in text() is up and down (1: middle), the second left and right (0: left)
         _line = format [
-            "#(argb,256,256,3)text(0,1,""RobotoCondensed"",0.11,""#00000000"",""%1"",""%2 %3"")",
+            "#(argb,256,256,3)text(1,0,""RobotoCondensed"",0.11,""#000000b0"",""%1"",""%2 %3"")",
             _color, [" ", "+"] select (_member == leader _member), (_words param [count _words - 1, "UNKNOWN"]) select [0, 14]
         ];
     };
