@@ -197,10 +197,11 @@ class CfgVehicles
 			{
 				animPeriod = 1;
 			};
-			class hatches: main_door_rotation	// 1: the ones in the sides are out
+			class hatches: main_door_rotation	// 1: the ones in the sides are out, with the side pockets
 			{
 				animPeriod = 2;
 			};
+			class ammo: main_door_hide {};	// 1: magazines show in the side pockets
 			class brake_deploy
 			{
 				source = "user";
