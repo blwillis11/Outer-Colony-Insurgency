@@ -124,8 +124,9 @@ _console setVariable ["OCI_DropPod_countdown", [CBA_missionTime + (_all get "cou
     {
         // No ship, or no free bay in it: hung up in the air
         if (!_hasShip || {attachedTo _x != _vessel select 0}) then {
-            private _hook = createVehicle ["Land_HelipadEmpty_F", [0, 0, 0], [], 0, "CAN_COLLIDE"];
-            _hook setPosASL ((_places select _forEachIndex) vectorAdd [0, 0, _height + 15 * _forEachIndex]);
+            private _up = (_places select _forEachIndex) vectorAdd [0, 0, _height + 15 * _forEachIndex];
+            private _hook = createVehicle ["Land_HelipadEmpty_F", ASLToAGL _up, [], 0, "CAN_COLLIDE"];    // see fn_ship.sqf
+            _hook setPosASL _up;
             _x attachTo [_hook, [0, 0, 0]];
             _hooks pushBack _hook;
         };
