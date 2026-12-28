@@ -9,7 +9,7 @@ if (!hasInterface) exitWith {};
 
 #define SHOWN_WITHIN 60
 #define LONGEST 1.3
-#define LONGEST_SHORT 0.6
+#define LONGEST_SHORT 0.56   // longer ones would hit the hull when the pocket slides out
 #define UNDER_BARREL 0.17
 // Where a weapon's own middle lies in a holder: muzzle to the right, sights forward, its left side down
 #define HOLDER_RIGHT 0.103
@@ -35,7 +35,7 @@ OCI_DropPod_fnc_rackPlace = {
     // First back, then out, as in model.cfg
     private _phase = _pod animationSourcePhase "hatches";
     private _back = 0.19 * ((_phase / 0.3) min 1);
-    private _out = 0.56 * (((_phase - 0.3) / 0.7) max 0);
+    private _out = 0.54 * (((_phase - 0.3) / 0.7) max 0);
     {
         _x params ["_holder", "_slot", "_butt"];
         _slot params ["_position", "_muzzle", "_sights"];
