@@ -13,6 +13,7 @@ if (!isServer || {isNull _pod}) exitWith {};
 if (_what == "blow" && {_pod animationSourcePhase "main_door_hide" < 0.5}) exitWith {
     if (_pod getVariable ["OCI_DropPod_blowing", false]) exitWith {};
     _pod setVariable ["OCI_DropPod_blowing", true];
+    [_pod, 3.4] call OCI_DropPod_fnc_loosen;      // before the doors move, or they start with a jerk
     // The sounds of OPTRE's HEV door
     private _place = getPosASL _pod;
     playSound3D ["OPTRE_FunctionsLibrary\sound\OPTRE_HEV_DoorBolts.ogg", _pod, false, _place, 1.5, 1, 350];
@@ -44,6 +45,12 @@ if (_what == "blow" && {_pod animationSourcePhase "main_door_hide" < 0.5}) exitW
             _out set [2, 0];
             [[_soldier, _out, getDir _pod], {
                 params ["_soldier", "_out", "_direction"];
+                // The hull and the loose door can bump into whoever steps out, so nothing hurts for the first two seconds
+                private _canBeHurt = isDamageAllowed _soldier;
+                _soldier allowDamage false;
+                if (_canBeHurt) then {
+                    [{_this allowDamage true}, _soldier, 2] call CBA_fnc_waitAndExecute;
+                };
                 moveOut _soldier;
                 _soldier setPosATL _out;
                 _soldier setDir _direction;
@@ -54,6 +61,7 @@ if (_what == "blow" && {_pod animationSourcePhase "main_door_hide" < 0.5}) exitW
 };
 
 private _open = parseNumber (_what != "close");
+[_pod, 1.9] call OCI_DropPod_fnc_loosen;
 _pod animateSource ["left_door_rotation", _open];
 _pod animateSource ["right_door_rotation", _open];
 _pod animateSource ["main_door_rotation", _open];
