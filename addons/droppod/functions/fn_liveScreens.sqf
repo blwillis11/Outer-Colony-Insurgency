@@ -332,7 +332,7 @@ private _fnc_look = {
             {
                 if (_name != "" && {count _name + count _x > 11}) exitWith {};
                 _name = _name + ([" ", ""] select (_name == "")) + _x;
-            } forEach ((toUpper getText (_config >> "displayName")) splitString " /");
+            } forEach (((toUpper getText (_config >> "displayName")) splitString " /") select {_x select [0, 1] != "["});  // without tags such as [OCI]
             ["gunName", [_name select [0, 12], "NONE"] select (_gun == "")] call _fnc_write;
             ["mags", str _mags, switch (true) do {
                 case (_mags == 0): {RED};
