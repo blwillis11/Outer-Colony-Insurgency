@@ -48,14 +48,23 @@ private _crack = createVehicle ["Land_RoadCrack_01_4x4_F", _position, [], 0, "CA
 _crack setVectorUp surfaceNormal _position;
 ["landed", _bunker] remoteExec ["OCI_fnc_squadPodEffects", [0, -2] select isDedicated];
 
-private _group = [_bunker modelToWorld [0, 0, 0.5], _side, _soldiers] call BIS_fnc_spawnGroup;
+// The squad starts at the foot of the ramp, in two rows. Inside the bunker the AI often doesn't find its way out.
+private _ramp = getDir _bunker + 180;
+private _group = [_bunker getPos [10, _ramp], _side, _soldiers] call BIS_fnc_spawnGroup;
 _group deleteGroupWhenEmpty true;
+{
+    private _place = _bunker getPos [9 + 2 * (_forEachIndex mod 2), _ramp];
+    _place = _place getPos [2 * floor (_forEachIndex / 2) - 3, _ramp + 90];
+    _x setDir _ramp;
+    _x setVehiclePosition [_place, [], 0, "NONE"];
+} forEach units _group;
+_group setFormDir _ramp;
 {
     _x addCuratorEditableObjects [units _group, true];
 } forEach allCurators;
 
-// Out of the bunker first
-[_group, _bunker getPos [35, random 360], _markers, _task] call OCI_fnc_squadTask;
+// Away from the bunker first
+[_group, _bunker getPos [35, _ramp - 60 + random 120], _markers, _task] call OCI_fnc_squadTask;
 
 // The bunker goes when nobody is around to see it vanish
 [_bunker, _crack] spawn {

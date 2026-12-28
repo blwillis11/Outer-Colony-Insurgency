@@ -66,7 +66,8 @@ A compact .45 ACP submachine gun by Hannibal, with or without a stock. It has it
 [*][b]Militia roadside bombs[/b] hidden next to garbage, junk or tires, which players can find and defuse
 [*][b]Militia radio chatter[/b]: ten conversations in synthetic voices with subtitles, played by the radio item or a module
 [*][b]Modules[/b]: Pelican air assault with a choice of faction for the Pelican and its squads, ORCS drop and OCLF squad drop for Eden and Zeus, and an HEV drop for Eden. You can pick the side the squads fight for
-[*][b]Drop pod[/b]: a one-man pod by Yngvar with a cockpit, weapon racks, doors that open or blow off, an air brake and live camera screens. The ORCS arrive in it, and you can place it by itself
+[*][b]Drop pod[/b]: a one-man pod by Yngvar with live cockpit screens, weapon storage, doors that open or blow off and an air brake. The ORCS arrive in it, and you can place it by itself
+[*][b]Drop Pod Console[/b]: turn any object into a console where players pick a landing spot, a ship and a countdown, then drop together in the pods you linked to it
 [*][b]OCLF field gear[/b]: stocked crates, a radio set, a command table and camo nets
 [*][b]Over 150 props[/b]: propaganda posters, graffiti, banners, checkpoint signs, wanted posters, and shop and street signs for colony towns, many with damaged versions
 [*][b]Flags and spray logos[/b] for dressing up a map
