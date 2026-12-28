@@ -10,21 +10,24 @@ if (!isServer || {isNull _pod} || {!(_pod getVariable ["OCI_DropPod_falling", fa
 _pod setVariable ["OCI_DropPod_falling", false, true];
 _pod setVariable ["OCI_DropPod_sealed", false, true];
 
-// Tied to a spot on the ground, or it slides down slopes
+// Tied to a spot on the ground, or it slides down slopes. fn_loosen.sqf does it once the side pockets are out
 private _ground = _pod getVariable "OCI_DropPod_ground";
 private _direction = getDir _pod;
 private _anchor = createVehicle ["Land_HelipadEmpty_F", ASLToATL _ground, [], 0, "CAN_COLLIDE"];
 _anchor setPosASL _ground;
 _anchor setDir _direction;
-_pod attachTo [_anchor, [0, 0, 0]];
+_pod setVariable ["OCI_DropPod_anchor", _anchor];
+[_pod, 2.4] call OCI_DropPod_fnc_loosen;
 _pod setVariable ["OCI_DropPod_landed", true, true];
-_pod addEventHandler ["Deleted", {
-    params ["_pod"];
-    deleteVehicle attachedTo _pod;
-}];
 
 private _crater = createVehicle ["CraterLong_small", ASLToATL _ground, [], 0, "CAN_COLLIDE"];
 _crater setPosASL _ground;
+_pod setVariable ["OCI_DropPod_crater", _crater];
+_pod addEventHandler ["Deleted", {
+    params ["_pod"];
+    deleteVehicle (_pod getVariable ["OCI_DropPod_anchor", objNull]);
+    deleteVehicle (_pod getVariable ["OCI_DropPod_crater", objNull]);
+}];
 
 [[_pod], {
     params ["_pod"];
@@ -87,7 +90,7 @@ if (isPlayer _soldier) exitWith {
         params ["_soldier"];
         unassignVehicle _soldier;
         [_soldier] orderGetIn false;
-        _soldier allowDamage true;
+        [{_this allowDamage true}, _soldier, 2] call CBA_fnc_waitAndExecute;   // as for players, see fn_door.sqf
     }] remoteExec ["call", _soldier];
     // Nobody else needs a used pod
     _pod lockTurret [[0], true];

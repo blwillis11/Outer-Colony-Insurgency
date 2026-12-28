@@ -114,7 +114,10 @@ OCI_DropPod_fnc_rackSize = {
     if (diag_tickTime < OCI_DropPod_rackPaused || {!isNull findDisplay 602}) exitWith {};
 
     private _eye = positionCameraToWorld [0, 0, 0];
-    private _near = (_eye nearEntities ["OCI_DropPod", SHOWN_WITHIN]) select {!isObjectHidden _x};
+    private _near = (_eye nearEntities ["OCI_DropPod", SHOWN_WITHIN]) select {
+        // Nobody sees into the other pods while their doors are shut for a drop
+        !isObjectHidden _x && {player in _x || {!(_x getVariable ["OCI_DropPod_falling", false]) && {!(_x getVariable ["OCI_DropPod_sealed", false])}}}
+    };
 
     // Out of sight, gone, or something was taken or put back
     OCI_DropPod_racked = OCI_DropPod_racked select {
@@ -159,7 +162,7 @@ OCI_DropPod_fnc_rackSize = {
         } forEach _weapons;
         OCI_DropPod_racked pushBack [_pod, _weapons, _holders];
         [_pod, _holders] call OCI_DropPod_fnc_rackPlace;
-    } forEach (_near - _done);
+    } forEach ((_near - _done) select [0, 3]);     // a few at a time, or 28 pods that land together stop the picture
 
     // Pods can still settle a little after landing
     {[_x select 0, _x select 2] call OCI_DropPod_fnc_rackPlace} forEach OCI_DropPod_racked;
