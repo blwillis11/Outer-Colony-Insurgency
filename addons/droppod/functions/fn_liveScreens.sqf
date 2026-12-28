@@ -327,7 +327,13 @@ private _fnc_look = {
             private _picture = if (_gun == "") then {""} else {getText (_config >> "picture")};
             if ((_shown getOrDefault ["gun", [""]]) select 0 != _picture) then {_loadUntil = time + 3};
             ["gun", _picture] call _fnc_write;
-            ["gunName", [toUpper getText (_config >> "displayName"), "NONE"] select (_gun == "") select [0, 18]] call _fnc_write;
+            // Whole words, as many as the screen has room for
+            private _name = "";
+            {
+                if (_name != "" && {count _name + count _x > 11}) exitWith {};
+                _name = _name + ([" ", ""] select (_name == "")) + _x;
+            } forEach ((toUpper getText (_config >> "displayName")) splitString " /");
+            ["gunName", [_name select [0, 12], "NONE"] select (_gun == "")] call _fnc_write;
             ["mags", str _mags, switch (true) do {
                 case (_mags == 0): {RED};
                 case (_mags < 3): {AMBER};
