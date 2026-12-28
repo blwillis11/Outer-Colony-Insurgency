@@ -245,15 +245,12 @@ switch _mode do {
         };
         _launch ctrlEnable (_problem == "");
         if (_problem == "") then {
+            private _ship = (_ships select {_x select 0 == _picked get "ship"}) param [0, ["None"]];
+            private _from = if (_ship select 0 == "None") then {"No ship"} else {"From the " + toLower (_ship select 1)};
             [if (_going isEqualTo []) then {
-                "Get in the pods before it reaches zero"
+                _from + ". Get in the pods before it reaches zero."
             } else {
-                private _name = (_ships select {_x select 0 == _picked get "ship"}) param [0, ["None"]];
-                format [
-                    "Ready. %1, about %2 s to the ground.",
-                    if (_name select 0 == "None") then {"No ship"} else {"From the " + toLower (_name select 1)},
-                    round ((_picked get "height") / 160 + 6)
-                ]
+                format ["%1, about %2 s to the ground.", _from, round ((_picked get "height") / 160 + 6)]
             }, TEXT] call _say;
         } else {
             [_problem, [MUTED, RED] select (_spot isNotEqualTo [] && {([_spot] call _fnc_allowed) != ""})] call _say;
