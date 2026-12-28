@@ -59,7 +59,6 @@ if (isNull _soldier) exitWith {
     // Sent down with supplies only: open for everyone
     [_pod, "blow"] call OCI_DropPod_fnc_door;
 };
-_pod animateSource ["altimeter", 1, true];
 // Ammunition for the weapons the soldier carries, into the pod's storage
 [[_pod, _soldier], {
     // On the soldier's own machine: only that one is sure to know what is loaded

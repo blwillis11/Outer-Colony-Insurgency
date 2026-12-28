@@ -194,10 +194,6 @@ class CfgVehicles
 				initPhase = 1;
 			};
 			class jets_hide: brake_hide {};
-			class altimeter: main_door_rotation	// 0: all of its red blocks, 1: none
-			{
-				animPeriod = 1;
-			};
 			class hatches: main_door_rotation	// 1: the ones in the sides are out, with the side pockets
 			{
 				animPeriod = 2;

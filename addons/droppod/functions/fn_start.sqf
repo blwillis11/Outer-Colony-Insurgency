@@ -18,8 +18,7 @@ _pod setVariable ["OCI_DropPod_ground", _place, true];
 // Burns from 3000 to 2000 m like OPTRE's HEV pods, and lower on a drop from less than 4000 m
 private _height = ((getPosASL _pod) select 2) - (_place select 2);
 _pod setVariable ["OCI_DropPod_fire", [[], [3000 min (_height * 0.75), 2000 min (_height * 0.5)]] select _burns, true];
-_pod setVariable ["OCI_DropPod_from", _height, true];     // where the altimeter is full
-_pod animateSource ["altimeter", 0, true];
+_pod setVariable ["OCI_DropPod_from", _height, true];     // for the screens inside, see fn_liveScreens.sqf
 _pod setVariable ["OCI_DropPod_landed", false, true];
 _pod setVariable ["OCI_DropPod_reported", false, true];
 _pod setVariable ["OCI_DropPod_falling", true, true];

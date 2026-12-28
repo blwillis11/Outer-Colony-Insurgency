@@ -24,7 +24,7 @@
 #define MINT [0.48, 0.93, 0.82, 1]
 #define PALE [0.84, 0.98, 0.94, 1]
 #define AMBER [0.94, 0.59, 0.16, 1]
-#define DARK [0.25, 0.62, 0.55, 1]
+#define DARK [0.33, 0.7, 0.62, 1]
 #define RED [0.9, 0.23, 0.16, 1]
 
 params ["_unit", "_pod"];
@@ -33,7 +33,8 @@ disableSerialization;
 
 // The painted screens come back when the player leaves
 private _painted = getArray (configOf _pod >> "hiddenSelectionsTextures") param [SCREENS, ""];
-_pod setObjectTexture [SCREENS, format ["#(rgb,2048,2048,1)ui('OCI_DropPod_Live','%1')", NAME]];
+// The 6: smaller versions for looking from further away, or small text turns ragged
+_pod setObjectTexture [SCREENS, format ["#(rgb,2048,2048,6)ui('OCI_DropPod_Live','%1')", NAME]];
 
 private _controls = createHashMap;
 private _shown = createHashMap;     // what each control shows now, so that only changes are written
@@ -91,12 +92,14 @@ private _fnc_build = {
     {
         [format ["stage%1", _forEachIndex], "OCI_DropPod_LiveText", _x, DARK] call _fnc_text;
     } forEach [AT_STAGE_1, AT_STAGE_2, AT_STAGE_3, AT_STAGE_4, AT_STAGE_5];
+    ["count", "OCI_DropPod_LiveTextCenter", AT_COUNT, MINT] call _fnc_text;
+    ["countWhat", "OCI_DropPod_LiveTextCenter", AT_COUNT_WHAT, AMBER] call _fnc_text;
     AT_RADAR_LETTER params ["", "_letter"];
     {[_x, "OCI_DropPod_LiveTextCenter", [0, 0, _letter], PALE] call _fnc_text} forEach ["N", "E", "S", "W"];
     for "_i" from 1 to BLIPS do {
         [format ["blip%1", _i], "\A3\ui_f\data\map\markers\military\dot_ca.paa", [0, 0, 0.016, 0.016], MINT] call _fnc_picture;
     };
-    ["zone", "\A3\ui_f\data\map\markers\military\objective_ca.paa", [0, 0, 0.022, 0.022], AMBER] call _fnc_picture;
+    ["zone", "\A3\ui_f\data\map\markers\military\circle_ca.paa", [0, 0, 0.022, 0.022], AMBER] call _fnc_picture;
     ["zoneName", "OCI_DropPod_LiveText", [0, 0, _letter], AMBER] call _fnc_text;
     ["way", "\A3\ui_f\data\map\markers\military\dot_ca.paa", [0, 0, 0.024, 0.024], AMBER] call _fnc_picture;
     for "_i" from 0 to 28 do {[format ["tick%1", _i], [0, 0, 0.001, 0.01], MINT] call _fnc_box};
@@ -302,7 +305,14 @@ private _fnc_look = {
         // The radar: the group, others who fall, and the landing spot. Ahead is up
         if (time > _othersAt) then {
             _othersAt = time + 1;
-            private _group = (units _unit) - [_unit];
+            private _all = (units _unit) select {alive _x};
+            private _down = _all select {private _in = vehicle _x; _in getVariable ["OCI_DropPod_landed", false] || {_landed && {_in == _x}}};
+            private _seated = _all select {vehicle _x isKindOf "OCI_DropPod"};
+            ["count", format ["%1/%2", count ([_seated, _down] select _landed), count _all]] call _fnc_write;
+            ["countWhat", ["IN PODS", "LANDED"] select _landed] call _fnc_write;
+
+            // Whoever stayed behind would only make the radar's circle useless
+            private _group = (_all - [_unit]) select {vehicle _x isKindOf "OCI_DropPod" || {_x distance2D _pod < 500}};
             private _pods = (entities "OCI_DropPod") select {_x != _pod && {_x getVariable ["OCI_DropPod_falling", false]}};
             _others = _group + (((_pods apply {gunner _x}) select {!isNull _x && {side group _x == side group _unit}}) - _group);
             _others = _others select {alive _x && {_x distance2D _pod < 2500}};
@@ -328,7 +338,7 @@ private _fnc_look = {
         private _zone = if (_hasZone) then {_ground call _fnc_place} else {[]};
         ["zone", _zone] call _fnc_move;
         ["zoneName", ["", "LZ"] select _hasZone] call _fnc_write;
-        if (_hasZone) then {["zoneName", [(_zone select 0) + 0.058, _zone select 1]] call _fnc_move};
+        if (_hasZone) then {["zoneName", [(_zone select 0) + 0.079, _zone select 1]] call _fnc_move};
         AT_RADAR_LETTER params ["_out"];
         {
             private _angle = 90 * _forEachIndex - _heading;
