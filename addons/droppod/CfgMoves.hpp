@@ -1,0 +1,24 @@
+// The pose in the pod's seat: hands on the two control sticks, feet on the floor. Made for this seat, from the rest points of the game's own skeleton.
+class CfgMovesBasic
+{
+	class ManActions
+	{
+		OCI_DropPod_Seat = "OCI_DropPod_Seat";
+	};
+};
+class CfgMovesMaleSdr: CfgMovesBasic
+{
+	class States
+	{
+		class Crew;
+		class OCI_DropPod_Seat: Crew
+		{
+			file = "\z\OCI\addons\droppod\data\droppod_seat.rtm";
+			looped = 0;
+			leftHandIKCurve[] = {1};
+			rightHandIKCurve[] = {1};
+			leftLegIKCurve[] = {1};
+			rightLegIKCurve[] = {1};
+		};
+	};
+};

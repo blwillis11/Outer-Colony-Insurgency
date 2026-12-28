@@ -143,8 +143,8 @@ class CfgVehicles
 				gun = "";
 				weapons[] = {};
 				magazines[] = {};
-				gunnerAction = "OPTRE_Driver_HEV";
-				gunnerInAction = "OPTRE_Driver_HEV";
+				gunnerAction = "OCI_DropPod_Seat";
+				gunnerInAction = "OCI_DropPod_Seat";
 				gunnerGetInAction = "GetInLow";
 				gunnerGetOutAction = "GetOutLow";
 				memoryPointsGetInGunner = "pos gunner";

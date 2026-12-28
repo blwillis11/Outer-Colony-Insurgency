@@ -1,4 +1,4 @@
-// Drop pod modeled by Yngvar. This folder works on its own: it needs only the game, CBA and Operation TREBUCHET (for the seated pose).
+// Drop pod modeled by Yngvar. This folder works on its own: it needs only the game, CBA and Operation TREBUCHET (for the sounds of its HEV pods and the ships).
 class CfgPatches
 {
 	class OCI_DropPod
@@ -9,11 +9,12 @@ class CfgPatches
 		units[] = {"OCI_DropPod", "OCI_DropPod_Console"};
 		weapons[] = {};
 		requiredVersion = 2.12;
-		requiredAddons[] = {"A3_Static_F", "cba_common"};
+		requiredAddons[] = {"A3_Static_F", "A3_Anims_F_Config_Sdr", "cba_common"};
 	};
 };
 
 #include "CfgFunctions.hpp"
+#include "CfgMoves.hpp"
 #include "CfgSounds.hpp"
 #include "CfgVehicles.hpp"
 #include "Ships.hpp"
