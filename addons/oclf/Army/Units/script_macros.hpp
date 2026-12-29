@@ -23,8 +23,8 @@
 #define SHOTGUN	                OCI_M45
 #define SHOTGUN_MAG				OCI_6Rnd_12Gauge_Pellets
 
-#define SMG						OCI_HVAP1
-#define SMG_CREW				OCI_HVAP1_NoStock
+#define SMG						HWS_HVAP1
+#define SMG_CREW				HWS_HVAP1_NoStock
 #define SMG_MAG					OCI_32Rnd_45ACP_Mag
 
 #define SMG_SPECOPS				OCI_M6J

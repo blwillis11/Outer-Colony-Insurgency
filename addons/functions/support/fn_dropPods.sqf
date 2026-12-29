@@ -1,5 +1,5 @@
 /*
-    Drops new soldiers in our own drop pods (addons/droppod), one each, in a ring around a position. They need about half a minute to land.
+    Drops new soldiers in Hannibal Weapon Systems' drop pods, one each, in a ring around a position. They need about half a minute to land.
 
     0: ARRAY  - classes of the soldiers, the leader first
     1: ARRAY  - position
@@ -19,7 +19,7 @@ private _group = [[0, 0, 0], _side, _classes] call BIS_fnc_spawnGroup;
 _group deleteGroupWhenEmpty true;
 private _soldiers = units _group;
 
-[_position, _soldiers] call OCI_DropPod_fnc_drop;
+[_position, _soldiers] call HWS_DropPod_fnc_drop;
 
 {
     _x addCuratorEditableObjects [_soldiers, true];

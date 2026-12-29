@@ -17,6 +17,7 @@ class CfgPatches {
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {
 			"OCI_Main",
+			"HWS_DropPod", // Hannibal Weapon Systems: the pods of the squad drops
 			"OPTRE_UNSC_Units_Army",
             "OPTRE_FunctionsLibrary",
             "OPTRE_modules"

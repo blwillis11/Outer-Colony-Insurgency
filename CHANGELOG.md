@@ -6,6 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+
+- HVAP-1: the magazine shows its own model on the ground, and it has a reworked reload: the new magazine arrives with its rounds in it, and the charging handle is worked by hand
+- Drop pod: pods placed in Eden or Zeus start with their doors open
+- The 40mm HE and white smoke rounds and the 12 gauge shells also fit the launcher and shotgun of Hannibal's AUG A7
+
+### Changed
+
+- Hannibal Weapon Systems is now a required mod. The HVAP-1, the drop pod, the Drop Pod Console and the Drop Master Panel come from it. OCLF and ORCS Medics and OCLF Crewmen and Pilots carry its HVAP-1, and the ORCS drop and the OCLF squad drop use its pods
+- HVAP-1: this mod's .45 ACP magazine, with its slightly lower damage, stays and fits Hannibal's HVAP-1. Our units and crates use it
+
+### Fixed
+
+- Drop pod: the blown door lies flat about 5 m in front of the pod instead of rolling away, and no light shapes glow through the windows from outside
+
+### Removed
+
+- This mod's own HVAP-1, drop pod and Drop Pod Console. Missions and saved loadouts that use them need the ones from Hannibal Weapon Systems instead
 
 ## [1.4.0] - 2026-12-28
 ### Added

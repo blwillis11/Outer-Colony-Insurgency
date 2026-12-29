@@ -57,7 +57,7 @@ Colonists with whatever they could find.
 [/list]
 
 [h1]The HVAP-1[/h1]
-A compact .45 ACP submachine gun by Hannibal, with or without a stock. It has its own reload and sounds, a fire selector that turns, and a window in the magazine that shows how many rounds are left. It takes optics, suppressors, lasers and flashlights. You will find both versions in the arsenal.
+A compact .45 ACP submachine gun from the required Hannibal Weapon Systems mod, with or without a stock. It has its own reload and sounds, a fire selector that turns, and a window in the magazine that shows how many rounds are left. It takes optics, suppressors, lasers and flashlights. You will find both versions in the arsenal.
 
 [h1]For mission makers[/h1]
 [list]
@@ -66,8 +66,8 @@ A compact .45 ACP submachine gun by Hannibal, with or without a stock. It has it
 [*][b]Militia roadside bombs[/b] hidden next to garbage, junk or tires, which players can find and defuse
 [*][b]Militia radio chatter[/b]: ten conversations in synthetic voices with subtitles, played by the radio item or a module
 [*][b]Modules[/b]: Pelican air assault with a choice of faction for the Pelican and its squads, ORCS drop and OCLF squad drop for Eden and Zeus, and an HEV drop for Eden. You can pick the side the squads fight for
-[*][b]Drop pod[/b]: a one-man pod by Yngvar with live cockpit screens, weapon storage that slides out after landing, doors that open or blow off and an air brake. The ORCS arrive in it, and you can place it by itself
-[*][b]Drop Pod Console[/b]: turn any object into a console for the pods you link to it. In its Drop Master Panel, players pick a landing spot, a ship and a countdown, then up to 28 people drop together
+[*][b]Drop pod[/b] (from Hannibal Weapon Systems): a one-man pod by Yngvar with live cockpit screens, weapon storage that slides out after landing, doors that open or blow off and an air brake. The ORCS arrive in it, and you can place it by itself
+[*][b]Drop Pod Console[/b] (from Hannibal Weapon Systems): turn any object into a console for the pods you link to it. In its Drop Master Panel, players pick a landing spot, a ship and a countdown, then up to 28 people drop together
 [*][b]OCLF field gear[/b]: stocked crates, a radio set, a command table and camo nets
 [*][b]Over 150 props[/b]: propaganda posters, graffiti, banners, checkpoint signs, wanted posters, and shop and street signs for colony towns, many with damaged versions
 [*][b]Flags and spray logos[/b] for dressing up a map
@@ -83,6 +83,7 @@ A compact .45 ACP submachine gun by Hannibal, with or without a stock. It has it
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=769440155]Operation TREBUCHET[/url]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=1572627279]Operation TREBUCHET First Contact[/url] (Blackhorse)
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3539476763]Scifi Vehicles Pack[/url] (Bearcat, Dragonfly and Mallard)
+[*]Hannibal Weapon Systems (HVAP-1 and drop pod)
 [/list]
 [b]Recommended:[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=463939057]ACE3[/url]. Medics and riflemen carry ACE medical supplies.
 [b]Optional:[/b] Chemical Warfare PLUS, which adds a chemical warhead for the Archer missile system.
@@ -95,6 +96,7 @@ A few vehicles use models from Arma 3 DLC (Apex, Jets and Tanks), and you may ne
 [*]The Cole Protocol by Black Element
 [*]Operation TREBUCHET by Article 2 Studios
 [*]Scifi Vehicles Pack by its authors
+[*]Hannibal Weapon Systems by Salmon
 [*]"[url=https://skfb.ly/ouIYY]HVAP-1[/url]" by valterjherson1, licensed under [url=http://creativecommons.org/licenses/by/4.0/]Creative Commons Attribution 4.0[/url], changed for Arma 3
 [*]Drop pod modeled by Yngvar
 [*]HVAP-1 sounds cut from [url=https://opengameart.org/content/the-free-firearm-sound-library]The Free Firearm Sound Library[/url] by Ben Jaszczak, Brian Nelson, Kevin Heras and Matthew Nanney
