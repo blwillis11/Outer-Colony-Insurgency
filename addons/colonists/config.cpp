@@ -88,5 +88,4 @@ class CfgPatches
 #include "CfgEditor.hpp"
 #include "CfgGroups.hpp"
 #include "CfgVehicles.hpp"
-#include "CfgCars.hpp"
 #include "CfgWeapons.hpp"
