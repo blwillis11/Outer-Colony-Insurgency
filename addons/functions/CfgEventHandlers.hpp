@@ -12,6 +12,18 @@ class Extended_PreInit_EventHandlers
     };
 };
 
+class Extended_Init_EventHandlers
+{
+    // Arma's other civilian vehicles pick a random color from their textureList by themselves, this truck doesn't
+    class OCI_Colonist_HeavyTruck
+    {
+        class OCI_Colors
+        {
+            init = "if (local (_this select 0)) then {[_this select 0, '', [], false] call BIS_fnc_initVehicle}";
+        };
+    };
+};
+
 // These also apply to the units based on the ones named here
 class Extended_InitPost_EventHandlers
 {
