@@ -401,6 +401,7 @@
         typicalCargo[] = {"OCI_Colonist_ShuttlePilot"};
         weapons[] = {};
         magazines[] = {};
+        class Components {}; // no pylons, so no missiles
         hiddenSelectionsTextures[] =
         {
             "\z\OCI\addons\colonists\data\vehicles\Falcon_Shuttle_Main_CO.paa",
