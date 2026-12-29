@@ -23,6 +23,22 @@ class CfgGroups
                 #include "layouts\Checkpoint.hpp"
                 #undef COLOR
                 };
+
+                class OCI_Peacekeeper_Police_Station
+                {
+                    name = "[OCI] Peacekeeper Police Station";
+                    side = 8;
+                    icon = "\a3\Ui_f\data\Map\VehicleIcons\iconVehicle_ca.paa";
+                #include "layouts\Police.hpp"
+                };
+
+                class OCI_Peacekeeper_Detention_Center
+                {
+                    name = "[OCI] Peacekeeper Detention Center";
+                    side = 8;
+                    icon = "\a3\Ui_f\data\Map\VehicleIcons\iconVehicle_ca.paa";
+                #include "layouts\Detention.hpp"
+                };
             };
 
             class Militia
@@ -59,6 +75,19 @@ class CfgGroups
                 #undef CAMP_NET_OPEN
                 #undef CAMP_MORTAR
                 #undef CAMP_FLAG
+                };
+            };
+
+            class Blackhorse
+            {
+                name = "Blackhorse Paramilitary Group";
+
+                class OCI_Blackhorse_Mining_Post
+                {
+                    name = "[OCI] Blackhorse Mining Security Post";
+                    side = 8;
+                    icon = "\a3\Ui_f\data\Map\VehicleIcons\iconVehicle_ca.paa";
+                #include "layouts\MiningPost.hpp"
                 };
             };
 
@@ -112,6 +141,62 @@ class CfgGroups
                 #define OUTPOST_GENERATOR Land_TCP_Generator_01_Olive
                 #include "layouts\Outpost.hpp"
                 #undef OUTPOST_GENERATOR
+                #undef COLOR
+                };
+
+                class OCI_OCLF_Hospital_Woodland
+                {
+                    name = "[OCI] OCLF Field Hospital (Woodland)";
+                    side = 8;
+                    icon = "\a3\Ui_f\data\Map\VehicleIcons\iconVehicle_ca.paa";
+                #define COLOR Olive
+                #define HOSPITAL_CRATE OCI_OCLF_Crate_Medical_Olive
+                #define HOSPITAL_LIGHT Land_PortableLight_02_double_olive_F
+                #include "layouts\Hospital.hpp"
+                #undef HOSPITAL_LIGHT
+                #undef HOSPITAL_CRATE
+                #undef COLOR
+                };
+
+                class OCI_OCLF_Hospital_Desert
+                {
+                    name = "[OCI] OCLF Field Hospital (Desert)";
+                    side = 8;
+                    icon = "\a3\Ui_f\data\Map\VehicleIcons\iconVehicle_ca.paa";
+                #define COLOR Tan
+                #define HOSPITAL_CRATE OCI_OCLF_Crate_Medical_Tan
+                #define HOSPITAL_LIGHT Land_PortableLight_02_double_sand_F
+                #include "layouts\Hospital.hpp"
+                #undef HOSPITAL_LIGHT
+                #undef HOSPITAL_CRATE
+                #undef COLOR
+                };
+
+                class OCI_OCLF_Hospital_Arctic
+                {
+                    name = "[OCI] OCLF Field Hospital (Arctic)";
+                    side = 8;
+                    icon = "\a3\Ui_f\data\Map\VehicleIcons\iconVehicle_ca.paa";
+                #define COLOR White
+                #define HOSPITAL_CRATE OCI_OCLF_Crate_Medical_White
+                #define HOSPITAL_LIGHT Land_PortableLight_02_double_black_F
+                #include "layouts\Hospital.hpp"
+                #undef HOSPITAL_LIGHT
+                #undef HOSPITAL_CRATE
+                #undef COLOR
+                };
+
+                class OCI_OCLF_Hospital_Tropic
+                {
+                    name = "[OCI] OCLF Field Hospital (Tropic)";
+                    side = 8;
+                    icon = "\a3\Ui_f\data\Map\VehicleIcons\iconVehicle_ca.paa";
+                #define COLOR Green
+                #define HOSPITAL_CRATE OCI_OCLF_Crate_Medical_Olive
+                #define HOSPITAL_LIGHT Land_PortableLight_02_double_olive_F
+                #include "layouts\Hospital.hpp"
+                #undef HOSPITAL_LIGHT
+                #undef HOSPITAL_CRATE
                 #undef COLOR
                 };
             };

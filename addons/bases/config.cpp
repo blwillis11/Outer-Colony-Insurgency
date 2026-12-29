@@ -12,6 +12,8 @@ class CfgPatches
         {
             "OCI_Main",
             "OCI_Objects",
+            "OCI_Propaganda",
+            "OCI_FieldGear",
             "A3_Data_F_Curator" // the game's own compositions
         };
         author = AUTHOR;

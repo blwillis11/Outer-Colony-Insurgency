@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - The mod has its own logo, and shows it with its name and a short description in the Arma 3 launcher
+- Ready-made places for Eden and Zeus, under Compositions > Empty > [OCI] Outer Colony Insurgency: a Peacekeeper police station and detention center, a Blackhorse mining security post, and an OCLF field hospital with a helipad in woodland, desert, arctic and tropic versions. They come without people or vehicles
+- Name signs for buildings (Police, Detention Center, Blackhorse) and a Field Hospital sign, on posts or for walls
 
 ## [1.5.0] - 2026-12-29
 ### Changed
