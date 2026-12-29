@@ -45,10 +45,37 @@ if (isClass (configFile >> "CfgPatches" >> "HWS_DropPod")) then {
 [_group, _position, _markers, _task] spawn {
     params ["_group", "_position", "_markers", "_task"];
     private _end = time + 180;
+    private _pods = [];
     waitUntil {
         sleep 1;
-        time > _end || {units _group findIf {alive _x && {!isNull objectParent _x || {(getPosATL _x) select 2 > 3}}} < 0}
+        {
+            if (!isNull objectParent _x) then {
+                _pods pushBackUnique objectParent _x;
+            };
+        } forEach units _group;
+        // Someone who stands still a few meters up has landed on top of something
+        time > _end || {units _group findIf {
+            alive _x && {!isNull objectParent _x || {
+                private _height = (getPosATL _x) select 2;
+                _height > 3 && {_height > 15 || {abs ((velocity _x) select 2) > 0.5}}
+            }}
+        } < 0}
     };
+
+    // Down from there, or they never reach their first waypoint
+    {
+        if (alive _x && {isNull objectParent _x} && {(getPosATL _x) select 2 > 3}) then {
+            _x setVehiclePosition [_x getPos [5, random 360], [], 5, "NONE"];
+        };
+    } forEach units _group;
+
+    // HEV pods count as static weapons, so soldiers told to garrison would man them again. Hannibal's pods lock their own seat.
+    {
+        if (typeOf _x != "HWS_DropPod" && {crew _x isEqualTo []}) then {
+            [_x, 2] remoteExecCall ["lock", _x];
+        };
+    } forEach (_pods select {!isNull _x});
+
     [_group, _position, _markers, _task] call OCI_fnc_squadTask;
 };
 
