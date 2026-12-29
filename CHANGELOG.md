@@ -6,20 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
-### Added
 
-- Support for Hannibal Weapon Systems, an optional mod that now holds the HVAP-1, the drop pod, the Drop Pod Console and the Drop Master Panel. With it loaded:
-  - OCLF and ORCS Medics, OCLF Crewmen and Pilots and the OCLF crates have its HVAP-1, with this mod's own .45 ACP magazine and its slightly lower damage
-  - The ORCS drop, and the OCLF squad drop without Sci-fi Support Plus, use its drop pods
-  - This mod's 40mm HE and white smoke rounds and 12 gauge shells also fit the launcher and shotgun of its AUG A7
-
+## [1.5.0] - 2026-12-29
 ### Changed
 
-- Without Hannibal Weapon Systems, those soldiers and crates have the M7 again, and the drops use Operation TREBUCHET's HEV pods
+- The HVAP-1, the drop pod, the Drop Pod Console and the Drop Master Panel moved to a separate, optional mod: Hannibal Weapon Systems. It isn't on the Workshop yet
+- Without Hannibal Weapon Systems, OCLF and ORCS Medics, OCLF Crewmen and Pilots and the OCLF crates have the M7 again. The ORCS drop, and the OCLF squad drop without Sci-fi Support Plus, use Operation TREBUCHET's HEV pods
+- With Hannibal Weapon Systems loaded, those soldiers and crates have its HVAP-1, with this mod's own .45 ACP magazine and its slightly lower damage, and the drops use its drop pods
+- This mod's 40mm HE and white smoke rounds and 12 gauge shells also fit the launcher and shotgun of Hannibal's AUG A7
+
+### Fixed
+
+- Squad drops: soldiers told to garrison don't climb back into their empty HEV pods
+- Squad drops: a soldier who lands on a roof is put on the ground and no longer holds up the squad
 
 ### Removed
 
-- This mod's own HVAP-1, drop pod, Drop Pod Console and Drop Master Panel. Missions and saved loadouts that use them need Hannibal Weapon Systems and its versions
+- This mod's own HVAP-1, drop pod, Drop Pod Console and Drop Master Panel. Missions and saved loadouts that use them will break: before you update, take them out or replace them
 
 ## [1.4.0] - 2026-12-28
 ### Added

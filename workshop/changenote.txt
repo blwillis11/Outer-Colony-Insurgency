@@ -1,36 +1,17 @@
-[h1]Version 1.4.0[/h1]
-[b]Added[/b]
-[list]
-[*]Drop pod (SOEIV): a new one-man pod modeled by Yngvar, with a detailed cockpit, control sticks, doors that open or blow off, and an air brake that folds out above it. The ORCS arrive in it, and it can be placed by itself in Eden and Zeus
-[*]Drop pod: lit screens with live values for whoever sits in it: a radar with the group and the landing spot, the way down from high orbit, what comes next, time to landing, enemies your side has spotted at the landing spot, your weapon and magazines, a compass, your group and the state of the pod
-[*]Drop pod: two live camera screens in the door, with names: your own face, and the view outside or your team leader if they are in a pod too
-[*]Drop pod: weapons and magazines can be stored in it, from the seat or after landing. Up to four stored weapons show in it, with their attachments: two beside the seat and two in the side pockets. After landing the pockets slide out of the sides with their guns, and with magazines for the weapons you carry
-[*]Drop Pod Console module, for Eden, Zeus and scripts: turns any object, such as a terminal, into the console for the drop pods you name
-[*]Drop Master Panel, the menu at the console: players pick the landing spot on a map, the ship (Frigate, Corvette or none), height, spread and countdown, and see who is in which pod. Whoever sits in a linked pod when the countdown ends drops from the ship, and the linked pods stay behind for the next drop. One console can serve up to six pod bays, each with its own landing spot, and one launch up to 28 people
-[*]Drop pod: used pods and their craters go away after ten minutes, but not while a player is near
-[*]Colonists: a new civilian faction with 11 unarmed people in random clothing (Townsperson, a cold weather version, Dock Worker, Dock Foreman, Miner, Farmer, Mechanic, Medic, Reporter, Scientist and Colony Official) and 9 groups, for Eden and Zeus. Some townspeople wear the same shirts as Militia fighters
-[*]Blackhorse polo: a black shirt with orange trim, the Blackhorse Group logo on the chest and the name across the back, also in the arsenal
-[*]Pelicans in each faction's own paint: white and blue for the Peacekeepers, black and M81 camo with the Blackhorse Group logo for Blackhorse, and plain dark green with small blue-green markings for the OCLF
-[*]Pelican squads for the Peacekeepers and Blackhorse
-[*]Pelican Air Assault module: Peacekeepers and Blackhorse can be picked as the Pelican style and as the squads, and OCLF Desert, Arctic and Tropic as the squads
-[*]Modules: the side can be picked in the Eden and Zeus modules, and a second squad for the Pelican Air Assault
-[/list]
+[h1]Version 1.5.0[/h1]
 [b]Changed[/b]
 [list]
-[*]Blackhorse: the VIP protection team (leader, bodyguards and medic) wears the Blackhorse polo instead of the blue Rangemaster shirt
-[*]Air assaults arrive in the right faction's Pelican instead of always the insurgent one. The 23rd Marines arrive in the stock Marine Pelican
-[*]ORCS drop: the ORCS come down in the new drop pods. They burn with reentry flames on the way down. The OCLF squad drop still uses the drop bunker with Sci-fi Support Plus, and now the pods without it
-[*]Modules: the Zeus windows are redone, with fewer and clearer choices that remember what was picked last
+[*]The HVAP-1, the drop pod, the Drop Pod Console and the Drop Master Panel moved to a separate, optional mod: Hannibal Weapon Systems. It isn't on the Workshop yet
+[*]Without Hannibal Weapon Systems, OCLF and ORCS Medics, OCLF Crewmen and Pilots and the OCLF crates have the M7 again. The ORCS drop, and the OCLF squad drop without Sci-fi Support Plus, use Operation TREBUCHET's HEV pods
+[*]With Hannibal Weapon Systems loaded, those soldiers and crates have its HVAP-1, with this mod's own .45 ACP magazine and its slightly lower damage, and the drops use its drop pods
+[*]This mod's 40mm HE and white smoke rounds and 12 gauge shells also fit the launcher and shotgun of Hannibal's AUG A7
 [/list]
 [b]Fixed[/b]
 [list]
-[*]OCLF Squad Drop: soldiers, often the squad leader, no longer get stuck in the drop bunker. The squad starts at the foot of its ramp
-[*]ORCS drop, OCLF squad drop and HEV drop: they needed UNSC Foundries or Sci-fi Support Plus and did little or nothing without them. They now work with only the required mods
-[*]OCLF squads from the modules no longer arrive on the BLUFOR side by default, and always have a leader
-[*]Pelican Air Assault: the Pelican lands on the chosen spot, waits until everyone is out and leaves. The vehicle it carries no longer drives over its own squad
-[*]Cancelling a Zeus module window no longer leaves the module behind
-[*]The Blackhorse headset no longer needs another mod (O&T Expansion Eden). Without that mod it filled the log with errors
-[*]HVAP-1 (both versions): optics clamp onto the rail instead of floating above it, suppressors join the barrel instead of leaving a gap, and lasers and flashlights now show, on the left side of the handguard
-[*]HVAP-1: a loaded gun lying on the ground no longer shows an empty magazine. It always shows a full one there, whatever is left in it
-[*]HVAP-1: the fire selector turns all the way to A in full auto
+[*]Squad drops: soldiers told to garrison don't climb back into their empty HEV pods
+[*]Squad drops: a soldier who lands on a roof is put on the ground and no longer holds up the squad
+[/list]
+[b]Removed[/b]
+[list]
+[*]This mod's own HVAP-1, drop pod, Drop Pod Console and Drop Master Panel. Missions and saved loadouts that use them will break: before you update, take them out or replace them
 [/list]
