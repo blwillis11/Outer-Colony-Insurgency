@@ -8,22 +8,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Added
 
-- HVAP-1: the magazine shows its own model on the ground, and it has a reworked reload: the new magazine arrives with its rounds in it, and the charging handle is worked by hand
-- Drop pod: pods placed in Eden or Zeus start with their doors open
-- The 40mm HE and white smoke rounds and the 12 gauge shells also fit the launcher and shotgun of Hannibal's AUG A7
+- Support for Hannibal Weapon Systems, an optional mod that now holds the HVAP-1, the drop pod, the Drop Pod Console and the Drop Master Panel. With it loaded:
+  - OCLF and ORCS Medics, OCLF Crewmen and Pilots and the OCLF crates have its HVAP-1, with this mod's own .45 ACP magazine and its slightly lower damage
+  - The ORCS drop, and the OCLF squad drop without Sci-fi Support Plus, use its drop pods
+  - This mod's 40mm HE and white smoke rounds and 12 gauge shells also fit the launcher and shotgun of its AUG A7
 
 ### Changed
 
-- Hannibal Weapon Systems is now a required mod. The HVAP-1, the drop pod, the Drop Pod Console and the Drop Master Panel come from it. OCLF and ORCS Medics and OCLF Crewmen and Pilots carry its HVAP-1, and the ORCS drop and the OCLF squad drop use its pods
-- HVAP-1: this mod's .45 ACP magazine, with its slightly lower damage, stays and fits Hannibal's HVAP-1. Our units and crates use it
-
-### Fixed
-
-- Drop pod: the blown door lies flat about 5 m in front of the pod instead of rolling away, and no light shapes glow through the windows from outside
+- Without Hannibal Weapon Systems, those soldiers and crates have the M7 again, and the drops use Operation TREBUCHET's HEV pods
 
 ### Removed
 
-- This mod's own HVAP-1, drop pod and Drop Pod Console. Missions and saved loadouts that use them need the ones from Hannibal Weapon Systems instead
+- This mod's own HVAP-1, drop pod, Drop Pod Console and Drop Master Panel. Missions and saved loadouts that use them need Hannibal Weapon Systems and its versions
 
 ## [1.4.0] - 2026-12-28
 ### Added

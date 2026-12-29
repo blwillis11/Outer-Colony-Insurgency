@@ -23,9 +23,10 @@
 #define SHOTGUN	                OCI_M45
 #define SHOTGUN_MAG				OCI_6Rnd_12Gauge_Pellets
 
-#define SMG						HWS_HVAP1
-#define SMG_CREW				HWS_HVAP1_NoStock
-#define SMG_MAG					OCI_32Rnd_45ACP_Mag
+// The HVAP-1 with Hannibal Weapon Systems, see compats\HWS_Compat
+#define SMG						OCI_M7_SMG
+#define SMG_CREW				OCI_M7_SMG
+#define SMG_MAG					OCI_48Rnd_5x23Caseless_FMJ_Mag
 
 #define SMG_SPECOPS				OCI_M6J
 #define SMG_SPECOPS_MAG			OCI_36Rnd_127x30_SAP_Mag

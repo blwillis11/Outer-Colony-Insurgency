@@ -181,18 +181,6 @@ class OCI_36Rnd_127x30_SAP_Mag: TCP_36Rnd_127x30_Mag
 };
 
 
-// .45 ACP magazines
-
-class HWS_32Rnd_45ACP_Mag;
-
-// For Hannibal's HVAP-1, with our damage: about 5% under vanilla like our other guns
-class OCI_32Rnd_45ACP_Mag: HWS_32Rnd_45ACP_Mag
-{
-    author=AUTHOR;
-    displayName="[OCI] 32Rnd .45 ACP Magazine";
-    ammo="OCI_B_45ACP_Ball";
-};
-
 // 5x23mm Caseless magazines
 
 class TCP_48Rnd_5x23_Mag;

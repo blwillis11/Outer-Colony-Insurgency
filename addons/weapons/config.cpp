@@ -25,8 +25,7 @@ class CfgPatches {
         };
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {
-            "OCI_Main",
-            "HWS_Weapons" // Hannibal Weapon Systems: HVAP-1
+            "OCI_Main"
         };
         authors[] = {"Salmon"}; // sub array of authors, considered for the specific addon, can be removed or left empty {}
         author = AUTHOR; // primary author name, either yours or your team's, considered for the whole mod
@@ -126,25 +125,6 @@ class cfgMagazineWells{
 	class OCI_36Rnd_127x30_MagWell{
 		OCI_Magazines[] = {
 			"OCI_36Rnd_127x30_SAP_Mag"
-		};
-	};
-	// Hannibal's guns also take our magazines
-	class HWS_32Rnd_45ACP_MagWell{
-		OCI_Magazines[] = {
-			"OCI_32Rnd_45ACP_Mag"
-		};
-	};
-	class HWS_40mm_M301_MagWell{
-		OCI_Magazines[] = {
-			"OCI_1Rnd_40mm_Shell_HE",
-			"OCI_1Rnd_40mm_Shell_Smoke_White"
-		};
-	};
-	class HWS_12Gauge_SCQS_MagWell{
-		OCI_Magazines[] = {
-			"OCI_6Rnd_12Gauge_Pellets",
-			"OCI_6Rnd_12Gauge_Slugs",
-			"OCI_6Rnd_12Gauge_Smoke"
 		};
 	};
 	class OCI_4Rnd_127x99_MagWell{
