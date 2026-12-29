@@ -12,6 +12,8 @@ class CfgPatches
 			Q(DOUBLES(PFACTION,Soldier_A)),
 			Q(DOUBLES(PFACTION,Soldier_AR)),
 			Q(DOUBLES(PFACTION,Soldier_Medic)),
+			Q(DOUBLES(PFACTION,Soldier_Surgeon)),
+			Q(DOUBLES(PFACTION,Soldier_Stretcher)),
 			Q(DOUBLES(PFACTION,Soldier_Engineer)),
 			Q(DOUBLES(PFACTION,Soldier_Exp)),
 			Q(DOUBLES(PFACTION,Soldier_GL)),
