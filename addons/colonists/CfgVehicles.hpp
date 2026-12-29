@@ -750,4 +750,6 @@ class CfgVehicles
             postInit = "[(_this select 0), 1, nil, 1, 1, nil] call OCI_fnc_RandomizeGear";
         };
     };
+
+    #include "CfgCars.hpp"
 };

@@ -1,5 +1,4 @@
-class CfgVehicles
-{
+// Included inside class CfgVehicles, in CfgVehicles.hpp
     class OPTRE_Genet;
     class C_Offroad_02_unarmed_F;
     class C_Offroad_01_F;
@@ -302,4 +301,3 @@ class CfgVehicles
         };
         textureList[] = {"OCI_Work_Yellow", 1};
     };
-};
