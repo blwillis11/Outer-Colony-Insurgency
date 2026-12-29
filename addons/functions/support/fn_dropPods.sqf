@@ -62,10 +62,10 @@ if (isClass (configFile >> "CfgPatches" >> "HWS_DropPod")) then {
         } < 0}
     };
 
-    // Down from there, or they never reach their first waypoint
+    // Back to the landing spot, which is open ground, or they never reach their first waypoint
     {
         if (alive _x && {isNull objectParent _x} && {(getPosATL _x) select 2 > 3}) then {
-            _x setVehiclePosition [_x getPos [5, random 360], [], 5, "NONE"];
+            _x setVehiclePosition [_position, [], 5, "NONE"];
         };
     } forEach units _group;
 
