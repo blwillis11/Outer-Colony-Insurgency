@@ -1,0 +1,14 @@
+name = "Outer Colony Insurgency";
+author = "OCI Dev Team";
+picture = "logo_co.paa";
+logo = "logo_co.paa";
+logoOver = "logo_co.paa";
+logoSmall = "logo_co.paa";
+tooltip = "Outer Colony Insurgency";
+tooltipOwned = "Outer Colony Insurgency";
+overviewPicture = "logo_co.paa";
+overview = "Outer Colony Insurgency adds the human side of the Halo universe's wars to Arma 3: insurrectionist armies, local militias, paramilitaries and the UNSC units stuck in a cycle of conflict with them.";
+action = "https://steamcommunity.com/sharedfiles/filedetails/?id=3720714705";
+actionName = "Workshop page";
+hideName = 0;
+hidePicture = 0;
