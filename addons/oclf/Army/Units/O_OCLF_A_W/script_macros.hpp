@@ -27,6 +27,7 @@
 #define VEST_PILOT				            OCLF_V_M43A_Light_1_Olive
 
 #define UNIFORM_TSHIRT                      OCLF_U_B_CBUU_TShirt_Tucked_Woodland
+#define UNIFORM_TSHIRT_G                    OCLF_U_B_CBUU_TShirt_Tucked_Gloves_Woodland
 
 #define UNIFORM_F					        OCLF_U_B_CBUU_FieldTop_Full_Woodland
 #define UNIFORM_F_K					        OCLF_U_B_CBUU_FieldTop_Full_Kneepads_Woodland
