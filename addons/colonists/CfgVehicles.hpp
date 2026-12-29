@@ -17,6 +17,25 @@ class CfgVehicles
         class TransportWeapons {};
     };
 
+    // Priest's suit: Arma's own suit with a white collar and a small cross
+    class C_Uniform_FormalSuit_01_tshirt_black_F;
+    class OCI_C_Priest_Black: C_Uniform_FormalSuit_01_tshirt_black_F
+    {
+        author = AUTHOR;
+        displayName = "[OCI] Priest Suit (Black)";
+        scope = 1;
+        scopeCurator = 0;
+        modelSides[] = {0,1,2,3};
+        uniformClass = "OCI_U_Priest_Black";
+        hiddenSelectionsTextures[] = {"\z\OCI\addons\colonists\data\uniforms\priest_black_CO.paa"};
+    };
+    class OCI_C_Priest_Gray: OCI_C_Priest_Black
+    {
+        displayName = "[OCI] Priest Suit (Gray)";
+        uniformClass = "OCI_U_Priest_Gray";
+        hiddenSelectionsTextures[] = {"\z\OCI\addons\colonists\data\uniforms\priest_gray_CO.paa"};
+    };
+
     class Civilian_F;
     class OCI_Colonist_Base: Civilian_F
     {
@@ -434,6 +453,297 @@ class CfgVehicles
             "None", 1,
             "G_Spectacles", 0.5,
             "G_WirelessEarpiece_F", 0.5
+        };
+        class EventHandlers: EventHandlers
+        {
+            postInit = "[(_this select 0), 1, nil, 1, 1, nil] call OCI_fnc_RandomizeGear";
+        };
+    };
+
+    class OCI_Colonist_CraneOperator: OCI_Colonist_Base
+    {
+        SCOPE_S
+        SCOPEC_S
+        displayName = "[OCI] Crane Operator";
+        uniformClass = "U_C_ConstructionCoverall_Red_F";
+        linkedItems[] = {"H_Construction_headset_orange_F","ItemMap","ItemCompass","ItemWatch","ItemRadio"};
+        respawnLinkedItems[] = {"H_Construction_headset_orange_F","ItemMap","ItemCompass","ItemWatch","ItemRadio"};
+        uniformList[] =
+        {
+            "U_C_ConstructionCoverall_Red_F", 1
+        };
+        headgearList[] =
+        {
+            "H_Construction_headset_orange_F", 0.5,
+            "H_Construction_headset_yellow_F", 0.5
+        };
+        facewearList[] =
+        {
+            "None", 1,
+            "G_Shades_Black", 0.1,
+            "OPTRE_Glasses_Cigarette", 0.1
+        };
+        class EventHandlers: EventHandlers
+        {
+            postInit = "[(_this select 0), 1, nil, 1, 1, nil] call OCI_fnc_RandomizeGear";
+        };
+    };
+
+    class OCI_Colonist_CargoLoader: OCI_Colonist_Base
+    {
+        SCOPE_S
+        SCOPEC_S
+        displayName = "[OCI] Cargo Loader";
+        uniformClass = "U_C_Man_casual_3_F";
+        linkedItems[] = {"V_Safety_blue_F","H_EarProtectors_orange_F","ItemMap","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Safety_blue_F","H_EarProtectors_orange_F","ItemMap","ItemCompass","ItemWatch"};
+        uniformList[] =
+        {
+            "U_C_Man_casual_3_F", 1,
+            "U_C_Man_casual_1_F", 0.5
+        };
+        vestList[] =
+        {
+            "V_Safety_blue_F", 1
+        };
+        headgearList[] =
+        {
+            "H_EarProtectors_orange_F", 1,
+            "H_EarProtectors_yellow_F", 0.5
+        };
+        facewearList[] =
+        {
+            "None", 1,
+            "G_EyeProtectors_F", 0.25,
+            "OPTRE_Glasses_Cigarette", 0.1
+        };
+        class EventHandlers: EventHandlers
+        {
+            postInit = "[(_this select 0), 1, 1, 1, 1, nil] call OCI_fnc_RandomizeGear";
+        };
+    };
+
+    class OCI_Colonist_DrillOperator: OCI_Colonist_Base
+    {
+        SCOPE_S
+        SCOPEC_S
+        displayName = "[OCI] Drill Operator";
+        uniformClass = "U_C_ConstructionCoverall_Black_F";
+        linkedItems[] = {"V_Safety_orange_F","H_Construction_earprot_black_F","ItemMap","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"V_Safety_orange_F","H_Construction_earprot_black_F","ItemMap","ItemCompass","ItemWatch"};
+        uniformList[] =
+        {
+            "U_C_ConstructionCoverall_Black_F", 1
+        };
+        vestList[] =
+        {
+            "V_Safety_orange_F", 1
+        };
+        headgearList[] =
+        {
+            "H_Construction_earprot_black_F", 1,
+            "H_Construction_earprot_orange_F", 0.5
+        };
+        facewearList[] =
+        {
+            "G_Respirator_yellow_F", 1,
+            "G_Respirator_white_F", 0.5,
+            "G_EyeProtectors_F", 0.25
+        };
+        class EventHandlers: EventHandlers
+        {
+            postInit = "[(_this select 0), 1, 1, 1, 1, nil] call OCI_fnc_RandomizeGear";
+        };
+    };
+
+    class OCI_Colonist_MineForeman: OCI_Colonist_Base
+    {
+        SCOPE_S
+        SCOPEC_S
+        displayName = "[OCI] Mine Foreman";
+        uniformClass = "U_C_ConstructionCoverall_Black_F";
+        linkedItems[] = {"V_Pocketed_coyote_F","H_Construction_headset_white_F","ItemMap","ItemCompass","ItemWatch","ItemRadio"};
+        respawnLinkedItems[] = {"V_Pocketed_coyote_F","H_Construction_headset_white_F","ItemMap","ItemCompass","ItemWatch","ItemRadio"};
+        uniformList[] =
+        {
+            "U_C_ConstructionCoverall_Black_F", 1
+        };
+        vestList[] =
+        {
+            "V_Pocketed_coyote_F", 1,
+            "V_Pocketed_olive_F", 0.5
+        };
+        headgearList[] =
+        {
+            "H_Construction_headset_white_F", 1
+        };
+        facewearList[] =
+        {
+            "None", 1,
+            "G_Spectacles", 0.1,
+            "G_Squares", 0.1,
+            "G_Aviator", 0.1,
+            "G_Shades_Black", 0.1,
+            "OPTRE_Glasses_Cigarette", 0.1
+        };
+        class EventHandlers: EventHandlers
+        {
+            postInit = "[(_this select 0), 1, 1, 1, 1, nil] call OCI_fnc_RandomizeGear";
+        };
+    };
+
+    class OCI_Colonist_MineRescue: OCI_Colonist_Base
+    {
+        SCOPE_S
+        SCOPEC_S
+        displayName = "[OCI] Mine Rescue";
+        uniformClass = "U_C_Paramedic_01_F";
+        backpack = "OCI_Colonist_Backpack_Medic";
+        attendant = 1;
+        role = "CombatLifeSaver";
+        icon = "iconManMedic";
+        linkedItems[] = {"H_Construction_earprot_red_F","ItemMap","ItemCompass","ItemWatch","ItemRadio"};
+        respawnLinkedItems[] = {"H_Construction_earprot_red_F","ItemMap","ItemCompass","ItemWatch","ItemRadio"};
+        uniformList[] =
+        {
+            "U_C_Paramedic_01_F", 1
+        };
+        headgearList[] =
+        {
+            "H_Construction_earprot_red_F", 1
+        };
+        facewearList[] =
+        {
+            "None", 1,
+            "G_Respirator_white_F", 0.5,
+            "G_EyeProtectors_F", 0.25
+        };
+        class EventHandlers: EventHandlers
+        {
+            postInit = "[(_this select 0), 1, nil, 1, 1, nil] call OCI_fnc_RandomizeGear";
+        };
+    };
+
+    class OCI_Colonist_PoliceOfficer: OCI_Colonist_Base
+    {
+        SCOPE_S
+        SCOPEC_S
+        displayName = "[OCI] Police Officer";
+        uniformClass = "U_B_GEN_Soldier_F";
+        weapons[] = {"OPTRE_M6G", "Throw", "Put"};
+        respawnWeapons[] = {"OPTRE_M6G", "Throw", "Put"};
+        magazines[] = {"OPTRE_8Rnd_127x40_Mag", "OPTRE_8Rnd_127x40_Mag", "OPTRE_8Rnd_127x40_Mag"};
+        respawnMagazines[] = {"OPTRE_8Rnd_127x40_Mag", "OPTRE_8Rnd_127x40_Mag", "OPTRE_8Rnd_127x40_Mag"};
+        linkedItems[] = {"V_TacVest_blk_POLICE","H_Cap_police","ItemMap","ItemCompass","ItemWatch","ItemRadio"};
+        respawnLinkedItems[] = {"V_TacVest_blk_POLICE","H_Cap_police","ItemMap","ItemCompass","ItemWatch","ItemRadio"};
+        uniformList[] =
+        {
+            "U_B_GEN_Soldier_F", 1
+        };
+        vestList[] =
+        {
+            "V_TacVest_blk_POLICE", 1
+        };
+        headgearList[] =
+        {
+            "H_Cap_police", 1
+        };
+        facewearList[] =
+        {
+            "None", 1,
+            "G_Shades_Black", 0.25,
+            "G_Aviator", 0.25
+        };
+        class EventHandlers: EventHandlers
+        {
+            postInit = "[(_this select 0), 1, 1, 1, 1, nil] call OCI_fnc_RandomizeGear";
+        };
+    };
+
+    class OCI_Colonist_PoliceSergeant: OCI_Colonist_Base
+    {
+        SCOPE_S
+        SCOPEC_S
+        displayName = "[OCI] Police Sergeant";
+        uniformClass = "U_B_GEN_Commander_F";
+        weapons[] = {"OPTRE_M6G", "Throw", "Put"};
+        respawnWeapons[] = {"OPTRE_M6G", "Throw", "Put"};
+        magazines[] = {"OPTRE_8Rnd_127x40_Mag", "OPTRE_8Rnd_127x40_Mag"};
+        respawnMagazines[] = {"OPTRE_8Rnd_127x40_Mag", "OPTRE_8Rnd_127x40_Mag"};
+        linkedItems[] = {"H_Cap_police","ItemMap","ItemCompass","ItemWatch","ItemRadio"};
+        respawnLinkedItems[] = {"H_Cap_police","ItemMap","ItemCompass","ItemWatch","ItemRadio"};
+        uniformList[] =
+        {
+            "U_B_GEN_Commander_F", 1
+        };
+        headgearList[] =
+        {
+            "H_Cap_police", 1
+        };
+        facewearList[] =
+        {
+            "None", 1,
+            "G_Shades_Black", 0.25,
+            "G_Aviator", 0.25
+        };
+        class EventHandlers: EventHandlers
+        {
+            postInit = "[(_this select 0), 1, nil, 1, 1, nil] call OCI_fnc_RandomizeGear";
+        };
+    };
+
+    class OCI_Colonist_Detective: OCI_Colonist_Base
+    {
+        SCOPE_S
+        SCOPEC_S
+        displayName = "[OCI] Detective";
+        uniformClass = "U_C_FormalSuit_01_khaki_F";
+        linkedItems[] = {"ItemMap","ItemCompass","ItemWatch","ItemRadio"};
+        respawnLinkedItems[] = {"ItemMap","ItemCompass","ItemWatch","ItemRadio"};
+        uniformList[] =
+        {
+            "U_C_FormalSuit_01_khaki_F", 1,
+            "U_C_FormalSuit_01_blue_F", 0.5
+        };
+        headgearList[] =
+        {
+            "None", 1,
+            "H_Hat_brown", 0.25
+        };
+        facewearList[] =
+        {
+            "None", 1,
+            "G_WirelessEarpiece_F", 0.25,
+            "G_Spectacles", 0.25
+        };
+        class EventHandlers: EventHandlers
+        {
+            postInit = "[(_this select 0), 1, nil, 1, 1, nil] call OCI_fnc_RandomizeGear";
+        };
+    };
+
+    class OCI_Colonist_Priest: OCI_Colonist_Base
+    {
+        SCOPE_S
+        SCOPEC_S
+        displayName = "[OCI] Priest";
+        uniformClass = "OCI_U_Priest_Black";
+        linkedItems[] = {"ItemMap","ItemCompass","ItemWatch"};
+        respawnLinkedItems[] = {"ItemMap","ItemCompass","ItemWatch"};
+        uniformList[] =
+        {
+            "OCI_U_Priest_Black", 1,
+            "OCI_U_Priest_Gray", 0.5
+        };
+        headgearList[] =
+        {
+            "None", 1
+        };
+        facewearList[] =
+        {
+            "None", 1,
+            "G_Spectacles", 0.25,
+            "G_Squares", 0.25
         };
         class EventHandlers: EventHandlers
         {
