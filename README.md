@@ -6,7 +6,4 @@ This is a retexture mod utilizing mostly The Cole Protocol, with a few items fro
 
 Gear randomization code by Crisco.
 
-## Credits
-
-- Drop pod model by Yngvar, commissioned for this mod
-- HVAP-1 rifle model: "HVAP-1" (https://skfb.ly/ouIYY) by valterjherson1, licensed under Creative Commons Attribution 4.0 (http://creativecommons.org/licenses/by/4.0/), changed for Arma 3
+Optional: Hannibal Weapon Systems, a separate mod that is not on the Workshop yet. With it loaded, OCLF medics, crewmen and pilots carry the HVAP-1 and the squad drops use its drop pods. Without it they carry the M7 and drop in Operation TREBUCHET's HEV pods.

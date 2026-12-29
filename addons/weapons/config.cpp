@@ -18,8 +18,6 @@ class CfgPatches {
             "OCI_MA40GL",
             "OCI_MA40",
             "OCI_MA37K",
-            "OCI_HVAP1",
-            "OCI_HVAP1_NoStock",
             "OCI_M41_SSR",
             "OCI_Fang2",
 			"OCI_HMG_M250",
@@ -34,11 +32,7 @@ class CfgPatches {
         VERSION_CONFIG;
     };
 };
-class Single;
-class Mode_SemiAuto;
-class Mode_FullAuto;
 // configs go here
-#include "data\AR\hvap1_sounds.hpp"
 #include "CfgWeapons.hpp"
 #include "CfgVehicles.hpp"
 
@@ -133,80 +127,9 @@ class cfgMagazineWells{
 			"OCI_36Rnd_127x30_SAP_Mag"
 		};
 	};
-	class OCI_32Rnd_45ACP_MagWell{
-		OCI_Magazines[] = {
-			"OCI_32Rnd_45ACP_Mag"
-		};
-	};
 	class OCI_4Rnd_127x99_MagWell{
 		OCI_Magazines[] = {
 			"OCI_4Rnd_127x99_Mag_APFSDS"
-		};
-	};
-};
-
-class CfgMovesBasic
-{
-	class ManActions
-	{
-		// empty, the stances below set the gesture
-		GestureReloadHVAP1="";
-	};
-	class Actions
-	{
-		class RifleBaseStandActions;
-		class NoActions: ManActions
-		{
-			GestureReloadHVAP1[]={"GestureReloadHVAP1","Gesture"};
-		};
-		class RifleProneActions: RifleBaseStandActions
-		{
-			GestureReloadHVAP1[]={"GestureReloadHVAP1_Prone","Gesture"};
-		};
-		class RifleAdjustProneBaseActions;
-		class RifleAdjustRProneActions: RifleAdjustProneBaseActions
-		{
-			GestureReloadHVAP1[]={"GestureReloadHVAP1_Prone","Gesture"};
-		};
-		class RifleAdjustLProneActions: RifleAdjustProneBaseActions
-		{
-			GestureReloadHVAP1[]={"GestureReloadHVAP1_Context","Gesture"};
-		};
-		class RifleAdjustFProneActions: RifleAdjustProneBaseActions
-		{
-			GestureReloadHVAP1[]={"GestureReloadHVAP1_Context","Gesture"};
-		};
-	};
-};
-class CfgGesturesMale
-{
-	class States
-	{
-		class GestureReloadBase;
-		class GestureReloadHVAP1: GestureReloadBase
-		{
-			file="\z\OCI\addons\weapons\anims\hvap1reload.rtm";
-			looped=0;
-			speed=0.41667; // 2.4 s
-			mask="handsWeapon";
-			weaponIK=1;
-			headBobStrength=0.1;
-			headBobMode=2;
-			// 1 = hand stays where handAnim puts it on the gun, 0 = hand follows this animation
-			leftHandIKBeg=1;
-			leftHandIKEnd=1;
-			leftHandIKCurve[]={0,1, 0.02,1, 0.06,0, 0.96,0, 1,1};
-			rightHandIKBeg=1;
-			rightHandIKEnd=1;
-			rightHandIKCurve[]={1};
-		};
-		class GestureReloadHVAP1_Context: GestureReloadHVAP1
-		{
-			mask="handsWeapon_context";
-		};
-		class GestureReloadHVAP1_Prone: GestureReloadHVAP1
-		{
-			file="\z\OCI\addons\weapons\anims\hvap1reload_prone.rtm";
 		};
 	};
 };

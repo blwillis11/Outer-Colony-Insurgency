@@ -10,7 +10,6 @@ The main insurrectionist force, the Outer Colony Liberation Front.
 [list]
 [*]Four regional forces: [b]Woodland, Desert, Arctic and Tropic[/b], each with 31 soldier types and its own camouflage
 [*]12 ground vehicles in each region's camo: Bearcat IFV, APC, FSV and SHORAD, M700 Viper light tank, M705 Porcupine, MAP118 Alpaca artillery, covered MT13 truck and four Warthogs
-[*]Medics, crewmen and pilots with the new [b]HVAP-1[/b] submachine gun
 [*]Wren drones in every region's colors
 [*][b]ORCS[/b], the Orbital Recon Commando Shocktroops, with breachers, marksmen and suppressed weapons
 [*][b]Air Assault Corps[/b] raiders with their own groups, and pathfinders who jump in first and mark landing zones
@@ -56,8 +55,13 @@ Colonists with whatever they could find.
 [*]Ready-made groups, from a dock crew to a mixed crowd
 [/list]
 
-[h1]The HVAP-1[/h1]
-A compact .45 ACP submachine gun by Hannibal, with or without a stock. It has its own reload and sounds, a fire selector that turns, and a window in the magazine that shows how many rounds are left. It takes optics, suppressors, lasers and flashlights. You will find both versions in the arsenal.
+[h1]With Hannibal Weapon Systems[/h1]
+Hannibal Weapon Systems is a separate, optional mod that isn't on the Workshop yet. This mod doesn't need it. If you have it loaded:
+[list]
+[*]OCLF medics, crewmen and pilots carry its HVAP-1 submachine gun instead of the M7
+[*]The ORCS arrive in its drop pods instead of HEV pods
+[/list]
+The HVAP-1, the drop pod and the Drop Pod Console were part of this mod until version 1.4.0. Missions and saved loadouts that use the old ones no longer work.
 
 [h1]For mission makers[/h1]
 [list]
@@ -66,8 +70,6 @@ A compact .45 ACP submachine gun by Hannibal, with or without a stock. It has it
 [*][b]Militia roadside bombs[/b] hidden next to garbage, junk or tires, which players can find and defuse
 [*][b]Militia radio chatter[/b]: ten conversations in synthetic voices with subtitles, played by the radio item or a module
 [*][b]Modules[/b]: Pelican air assault with a choice of faction for the Pelican and its squads, ORCS drop and OCLF squad drop for Eden and Zeus, and an HEV drop for Eden. You can pick the side the squads fight for
-[*][b]Drop pod[/b]: a one-man pod by Yngvar with live cockpit screens, weapon storage that slides out after landing, doors that open or blow off and an air brake. The ORCS arrive in it, and you can place it by itself
-[*][b]Drop Pod Console[/b]: turn any object into a console for the pods you link to it. In its Drop Master Panel, players pick a landing spot, a ship and a countdown, then up to 28 people drop together
 [*][b]OCLF field gear[/b]: stocked crates, a radio set, a command table and camo nets
 [*][b]Over 150 props[/b]: propaganda posters, graffiti, banners, checkpoint signs, wanted posters, and shop and street signs for colony towns, many with damaged versions
 [*][b]Flags and spray logos[/b] for dressing up a map
@@ -85,7 +87,7 @@ A compact .45 ACP submachine gun by Hannibal, with or without a stock. It has it
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3539476763]Scifi Vehicles Pack[/url] (Bearcat, Dragonfly and Mallard)
 [/list]
 [b]Recommended:[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=463939057]ACE3[/url]. Medics and riflemen carry ACE medical supplies.
-[b]Optional:[/b] Chemical Warfare PLUS, which adds a chemical warhead for the Archer missile system.
+[b]Optional:[/b] Hannibal Weapon Systems, see above, and Chemical Warfare PLUS, which adds a chemical warhead for the Archer missile system.
 A few vehicles use models from Arma 3 DLC (Apex, Jets and Tanks), and you may need to own that DLC to drive or fly them.
 
 [h1]Credits[/h1]
@@ -95,10 +97,7 @@ A few vehicles use models from Arma 3 DLC (Apex, Jets and Tanks), and you may ne
 [*]The Cole Protocol by Black Element
 [*]Operation TREBUCHET by Article 2 Studios
 [*]Scifi Vehicles Pack by its authors
-[*]"[url=https://skfb.ly/ouIYY]HVAP-1[/url]" by valterjherson1, licensed under [url=http://creativecommons.org/licenses/by/4.0/]Creative Commons Attribution 4.0[/url], changed for Arma 3
-[*]Drop pod modeled by Yngvar
-[*]HVAP-1 sounds cut from [url=https://opengameart.org/content/the-free-firearm-sound-library]The Free Firearm Sound Library[/url] by Ben Jaszczak, Brian Nelson, Kevin Heras and Matthew Nanney
 [/list]
-The drop pod pictures are from the game. The other pictures are renders of the mod's models.
+The pictures are renders of the mod's models.
 
 Halo © Microsoft Corporation. Outer Colony Insurgency was created under Microsoft's "Game Content Usage Rules" using assets from Halo, and it is not endorsed by or affiliated with Microsoft.
