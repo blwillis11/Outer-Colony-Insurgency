@@ -52,6 +52,7 @@ Colonists with whatever they could find.
 [h2]Colonists (Civilian)[/h2]
 [list]
 [*]11 kinds of unarmed colonists in random clothing: townspeople, dock workers, miners, farmers, mechanics, medics, reporters, scientists and officials
+[*]15 civilian vehicles with drivers, from city cars and work trucks to an Intersystem News van and a yellow work Warthog
 [*]Ready-made groups, from a dock crew to a mixed crowd
 [/list]
 
