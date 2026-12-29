@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The mod has its own logo, and shows it with its name and a short description in the Arma 3 launcher
 - Colonists: 15 civilian vehicles with their own drivers, for Eden and Zeus: City Car, Jeep, Pickup, Minibus, Ambulance, Cargo Van, Intersystem News van, Flatbed, Box, Fuel and Heavy Trucks, Forklift, Tractor, Mongoose and a yellow work Warthog. Most come in random colors
 - Colonists: nine new people for Eden and Zeus: Crane Operator, Cargo Loader, Drill Operator, Mine Foreman, Mine Rescue, Police Officer, Police Sergeant, Detective and Priest, with five new groups. The police carry an M6 pistol; everyone else is unarmed
+- Colonists: a Motorboat, Harbor Boat, Water Scooter, orange Work Boat and a white and teal Shuttle (an unarmed Falcon) with its own Shuttle Pilot
+- Peacekeepers: a Police Car and a Prisoner Van, both with lights and a siren. The driver can lock the back of the van so prisoners can't get out; the driver or anyone outside can unlock it
+- Blackhorse: covered, repair, fuel and ammo Stallion trucks and an MRAP with a machine gun, plus two ready-made groups: Supply Convoy and Small Escort
 - Priest suits in black and gray, with a white collar and a cross, in the arsenal
 
 ## [1.5.0] - 2026-12-29

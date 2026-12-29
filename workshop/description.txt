@@ -30,6 +30,7 @@ Colonists with whatever they could find.
 [*]18 soldier types, from checkpoint guards to medics and pilots
 [*]Riot control team with shields
 [*]White and blue Warthogs, Stallion trucks, a transport Falcon and a Pelican, plus matching patrol boats
+[*]Police car and prisoner van with lights and sirens; the back of the van can be locked
 [*]Checkpoint teams, relief convoys, medical and air teams
 [/list]
 
@@ -37,8 +38,8 @@ Colonists with whatever they could find.
 [list]
 [*]17 soldier types in M81 camo
 [*]VIP protection team in Blackhorse polo shirts, with a client to guard
-[*]MRAP, armed and unarmed LSV, M411 APC, two Falcons and a Pelican in black and M81 camo
-[*]Infantry, motorized, mechanized and air groups
+[*]MRAP with or without a machine gun, armed and unarmed LSV, Stallion trucks, M411 APC, two Falcons and a Pelican in black and M81 camo
+[*]Infantry, motorized, mechanized and air groups, and supply convoys with escorts
 [/list]
 
 [h2]23rd Marine Battalion (BLUFOR)[/h2]
@@ -51,8 +52,9 @@ Colonists with whatever they could find.
 
 [h2]Colonists (Civilian)[/h2]
 [list]
-[*]20 kinds of colonists in random clothing: townspeople, dock and mine crews, farmers, mechanics, medics, reporters, scientists, officials, detectives and priests. All unarmed, except the colony police with a pistol on the hip
+[*]21 kinds of colonists in random clothing: townspeople, dock and mine crews, farmers, mechanics, medics, reporters, scientists, officials, shuttle pilots, detectives and priests. All unarmed, except the colony police with a pistol on the hip
 [*]15 civilian vehicles with drivers, from city cars and work trucks to an Intersystem News van and a yellow work Warthog
+[*]Four boats and an unarmed Falcon as a shuttle
 [*]Ready-made groups, from a dock crew to a police squad or a mixed crowd
 [/list]
 

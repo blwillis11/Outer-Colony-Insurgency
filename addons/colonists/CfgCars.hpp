@@ -14,6 +14,11 @@ class CfgVehicles
     class C_Tractor_01_F;
     class TCP_B_UNSC_A_M274R;
     class OPTRE_M12_CIV;
+    class C_Boat_Civil_01_F;
+    class C_Boat_Transport_02_F;
+    class C_Scooter_Transport_01_F;
+    class optre_catfish_unarmed_f;
+    class OPTRE_UNSC_falcon;
 
     class OCI_Colonist_CityCar: OPTRE_Genet
     {
@@ -301,5 +306,129 @@ class CfgVehicles
             };
         };
         textureList[] = {"OCI_Work_Yellow", 1};
+    };
+
+    class OCI_Colonist_Motorboat: C_Boat_Civil_01_F
+    {
+        SCOPE_S
+        SCOPEC_S
+        author = AUTHOR;
+        displayName = "[OCI] Motorboat";
+        side = 3;
+        faction = "OCI_Colonists_Fac";
+        editorCategory = "OCI_Colonists_EdCat";
+        editorSubcategory = "EdSubcat_Boats";
+        crew = "OCI_Colonist_Townsperson";
+        typicalCargo[] = {"OCI_Colonist_Townsperson"};
+    };
+
+    class OCI_Colonist_HarborBoat: C_Boat_Transport_02_F
+    {
+        SCOPE_S
+        SCOPEC_S
+        author = AUTHOR;
+        displayName = "[OCI] Harbor Boat";
+        side = 3;
+        faction = "OCI_Colonists_Fac";
+        editorCategory = "OCI_Colonists_EdCat";
+        editorSubcategory = "EdSubcat_Boats";
+        crew = "OCI_Colonist_DockWorker";
+        typicalCargo[] = {"OCI_Colonist_DockWorker"};
+    };
+
+    class OCI_Colonist_WaterScooter: C_Scooter_Transport_01_F
+    {
+        SCOPE_S
+        SCOPEC_S
+        author = AUTHOR;
+        displayName = "[OCI] Water Scooter";
+        side = 3;
+        faction = "OCI_Colonists_Fac";
+        editorCategory = "OCI_Colonists_EdCat";
+        editorSubcategory = "EdSubcat_Boats";
+        crew = "OCI_Colonist_Townsperson";
+        typicalCargo[] = {"OCI_Colonist_Townsperson"};
+    };
+
+    class OCI_Colonist_WorkBoat: optre_catfish_unarmed_f
+    {
+        SCOPE_S
+        SCOPEC_S
+        author = AUTHOR;
+        displayName = "[OCI] Work Boat (Catfish)";
+        side = 3;
+        faction = "OCI_Colonists_Fac";
+        editorCategory = "OCI_Colonists_EdCat";
+        editorSubcategory = "EdSubcat_Boats";
+        crew = "OCI_Colonist_DockWorker";
+        typicalCargo[] = {"OCI_Colonist_DockWorker"};
+        hiddenSelectionsTextures[] =
+        {
+            "\z\OCI\addons\colonists\data\vehicles\Catfish_Work_CO.paa",
+            "\OPTRE_Vehicles\catfish\data\optre_catfish_interior_co.paa",
+            "\OPTRE_Vehicles\catfish\data\optre_catfish_seats_co.paa",
+            "\OPTRE_Vehicles\catfish\data\optre_catfish_windscreen_ca.paa"
+        };
+        class TextureSources
+        {
+            class OCI_Work_Orange
+            {
+                displayName = "Work orange";
+                author = AUTHOR;
+                textures[] =
+                {
+                    "\z\OCI\addons\colonists\data\vehicles\Catfish_Work_CO.paa",
+                    "\OPTRE_Vehicles\catfish\data\optre_catfish_interior_co.paa",
+                    "\OPTRE_Vehicles\catfish\data\optre_catfish_seats_co.paa",
+                    "\OPTRE_Vehicles\catfish\data\optre_catfish_windscreen_ca.paa"
+                };
+                factions[] = {"OCI_Colonists_Fac"};
+            };
+        };
+        textureList[] = {"OCI_Work_Orange", 1};
+    };
+
+    class OCI_Colonist_Shuttle: OPTRE_UNSC_falcon
+    {
+        SCOPE_S
+        SCOPEC_S
+        author = AUTHOR;
+        displayName = "[OCI] Shuttle (Falcon)";
+        side = 3;
+        faction = "OCI_Colonists_Fac";
+        editorCategory = "OCI_Colonists_EdCat";
+        editorSubcategory = "EdSubcat_Helicopters";
+        crew = "OCI_Colonist_ShuttlePilot";
+        typicalCargo[] = {"OCI_Colonist_ShuttlePilot"};
+        weapons[] = {};
+        magazines[] = {};
+        hiddenSelectionsTextures[] =
+        {
+            "\z\OCI\addons\colonists\data\vehicles\Falcon_Shuttle_Main_CO.paa",
+            "\z\OCI\addons\colonists\data\vehicles\Falcon_Shuttle_Attachments_CO.paa",
+            "\OPTRE_Vehicles_Air\Falcon\data\falcon_interior_co.paa",
+            "\OPTRE_Vehicles_Air\Falcon\data\falcon_glass_ca.paa",
+            "\OPTRE_Vehicles_Air\Falcon\data\falcon_glass_ca.paa",
+            ""
+        };
+        class TextureSources
+        {
+            class OCI_Shuttle
+            {
+                displayName = "Shuttle";
+                author = AUTHOR;
+                textures[] =
+                {
+                    "\z\OCI\addons\colonists\data\vehicles\Falcon_Shuttle_Main_CO.paa",
+                    "\z\OCI\addons\colonists\data\vehicles\Falcon_Shuttle_Attachments_CO.paa",
+                    "\OPTRE_Vehicles_Air\Falcon\data\falcon_interior_co.paa",
+                    "\OPTRE_Vehicles_Air\Falcon\data\falcon_glass_ca.paa",
+                    "\OPTRE_Vehicles_Air\Falcon\data\falcon_glass_ca.paa",
+                    ""
+                };
+                factions[] = {"OCI_Colonists_Fac"};
+            };
+        };
+        textureList[] = {"OCI_Shuttle", 1};
     };
 };
