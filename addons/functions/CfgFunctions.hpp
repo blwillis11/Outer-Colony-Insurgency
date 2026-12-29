@@ -47,5 +47,12 @@ class CfgFunctions{
             class landingZoneMarker {};
             class roadsideBomb {};
         };
+        class Vehicles
+        {
+            file = "z\OCI\addons\functions\vehicles";
+            class prisonerLock {};
+            class prisonerOut {};
+            class prisonerSeat {};
+        };
     };
 };

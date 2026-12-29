@@ -26,6 +26,7 @@ class CfgPatches
             "OCI_Colonist_PoliceOfficer",
             "OCI_Colonist_PoliceSergeant",
             "OCI_Colonist_Detective",
+            "OCI_Colonist_ShuttlePilot",
             "OCI_Colonist_Priest",
             "OCI_Colonist_CityCar",
             "OCI_Colonist_Jeep",
@@ -41,7 +42,12 @@ class CfgPatches
             "OCI_Colonist_Forklift",
             "OCI_Colonist_Tractor",
             "OCI_Colonist_Mongoose",
-            "OCI_Colonist_Warthog"
+            "OCI_Colonist_Warthog",
+            "OCI_Colonist_Motorboat",
+            "OCI_Colonist_HarborBoat",
+            "OCI_Colonist_WaterScooter",
+            "OCI_Colonist_WorkBoat",
+            "OCI_Colonist_Shuttle"
         };
         weapons[] = {"OCI_U_Priest_Black","OCI_U_Priest_Gray"};
         requiredVersion = REQUIRED_VERSION;
@@ -67,7 +73,12 @@ class CfgPatches
             "OPTRE_Vehicles_genet",
             "OPTRE_Vehicles_Cart",
             "OPTRE_Vehicles_Warthog",
-            "TCP_Soft_M274R"
+            "TCP_Soft_M274R",
+            "A3_Boat_F_Gamma_Boat_Civil_01",
+            "A3_Boat_F_Exp_Boat_Transport_02",
+            "A3_Boat_F_Exp_Scooter_Transport_01",
+            "optre_catfish",
+            "OPTRE_Vehicles_Air_Falcon"
         };
         author = AUTHOR;
         VERSION_CONFIG;

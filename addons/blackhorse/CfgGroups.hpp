@@ -579,6 +579,82 @@ class CfgGroups
                     };
                 };
 
+                class OCI_Blackhorse_Supply_Convoy
+                {
+                    name = "[OCI] Blackhorse Supply Convoy";
+                    side = 2;
+                    faction = "OCI_Blackhorse";
+                    icon = "\A3\ui_f\data\map\markers\nato\n_motor_inf.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 2;
+                        vehicle = "OCI_Blackhorse_MRAP_01_hmg";
+                    };
+                    class Unit1
+                    {
+                        position[] = {0,-15,0};
+                        rank = "CORPORAL";
+                        side = 2;
+                        vehicle = "OCI_Blackhorse_Stallion_Covered";
+                    };
+                    class Unit2
+                    {
+                        position[] = {0,-30,0};
+                        rank = "CORPORAL";
+                        side = 2;
+                        vehicle = "OCI_Blackhorse_Stallion_Repair";
+                    };
+                    class Unit3
+                    {
+                        position[] = {0,-45,0};
+                        rank = "CORPORAL";
+                        side = 2;
+                        vehicle = "OCI_Blackhorse_Stallion_Fuel";
+                    };
+                    class Unit4
+                    {
+                        position[] = {0,-60,0};
+                        rank = "CORPORAL";
+                        side = 2;
+                        vehicle = "OCI_Blackhorse_MRAP_01_hmg";
+                    };
+                };
+
+                class OCI_Blackhorse_Convoy_Escort
+                {
+                    name = "[OCI] Blackhorse Small Escort";
+                    side = 2;
+                    faction = "OCI_Blackhorse";
+                    icon = "\A3\ui_f\data\map\markers\nato\n_motor_inf.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 2;
+                        vehicle = "OCI_Blackhorse_MRAP_01_hmg";
+                    };
+                    class Unit1
+                    {
+                        position[] = {0,-15,0};
+                        rank = "CORPORAL";
+                        side = 2;
+                        vehicle = "OCI_Blackhorse_Stallion_Repair";
+                    };
+                    class Unit2
+                    {
+                        position[] = {0,-30,0};
+                        rank = "CORPORAL";
+                        side = 2;
+                        vehicle = "OCI_Blackhorse_MRAP_01_hmg";
+                    };
+                };
+
                 class OCI_Blackhorse_Motorized_Convoy
                 {
                     name = "[OCI] Blackhorse Motorized Convoy";
