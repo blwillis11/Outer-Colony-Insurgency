@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+
+- Colonists: 15 civilian vehicles with their own drivers, for Eden and Zeus: City Car, Jeep, Pickup, Minibus, Ambulance, Cargo Van, Intersystem News van, Flatbed, Box, Fuel and Heavy Trucks, Forklift, Tractor, Mongoose and a yellow work Warthog. Most come in random colors
+- Colonists: nine new people for Eden and Zeus: Crane Operator, Cargo Loader, Drill Operator, Mine Foreman, Mine Rescue, Police Officer, Police Sergeant, Detective and Priest, with five new groups. The police carry an M6 pistol; everyone else is unarmed
+- Priest suits in black and gray, with a white collar and a cross, in the arsenal
 
 ## [1.5.2] - 2026-12-30
 ### Added

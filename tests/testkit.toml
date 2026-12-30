@@ -1,0 +1,35 @@
+# Tests that need no game. Run them from the mod's folder with: python3 ../Hannibal-Weapon-Systems/tools/hws.py test
+[suite]
+name     = "Outer Colony Insurgency"
+requires = ">=1.0, <2"
+out      = "results"
+workers  = 3                      # the stages don't depend on each other
+
+[settings]
+base = "origin/main"              # what the files are compared with; change it with --set base=<branch>
+
+[[stage]]                         # units, crews and groups that don't exist or that a Zeus can't see, patches without units[], per addon
+module = "addons:Configs"
+name   = "Configs"
+
+[[stage]]                         # missing files, damaged models and textures, lost sharpness, one case per addon
+module = "addons:Files"
+name   = "Files"
+
+[[stage]]                         # skipped where HEMTT isn't installed
+module  = "modtool"
+name    = "HEMTT check"
+command = ["hemtt", "check"]
+missing = "skip"
+faults  = "^error"
+count   = { warnings = "^warning" }
+
+[[use]]
+module = "console"
+
+[[use]]
+module      = "window"            # progress window where there is a screen; --without window leaves it out
+close_after = 5                   # seconds
+
+[[use]]
+module = "report"
