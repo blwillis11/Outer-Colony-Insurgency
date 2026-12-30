@@ -14,6 +14,18 @@ if str(TOOLS) not in sys.path:
 from hwslib import check, configs, mods  # noqa: E402
 
 
+def unlisted(root):
+    """CfgPatches classes without units[]. The game shows "No entry ... .units" for one (HWS_Compat in 1.5.0)."""
+    bad = []
+    for path in sorted((root / "addons").rglob("config.cpp")):
+        text = re.sub(r"//.*", "", path.read_text(errors="replace"))
+        patches = re.search(r"class\s+CfgPatches\s*\{(.*?)^\};", text, re.S | re.M)
+        for _, name, body in re.findall(r"^([ \t]+)class\s+([^\n{]+?)\s*\{(.*?)^\1\};", patches[1] if patches else "", re.S | re.M):
+            if not re.search(r"\bunits\[\]\s*=", body):
+                bad.append(f"{path.relative_to(root).as_posix()}: CfgPatches {name} has no units[]")
+    return bad
+
+
 def report(suite, emit, found, looks=()):
     """One case per addon from lines that name a file. A line that names no addon goes into a case of its own, so nothing gets lost."""
     addons = sorted(p.name for p in (mod_folder(suite) / "addons").iterdir() if p.is_dir())
@@ -43,7 +55,7 @@ class Configs(Module):
             if error.filename != "cpp":
                 raise
             return emit.result("all addons", "skip", "needs cpp, which is easiest on Linux (apt install cpp)")
-        report(self.suite, emit, found)
+        report(self.suite, emit, found + unlisted(root))
 
 
 class Files(Module):

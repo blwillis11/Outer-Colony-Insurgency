@@ -9,7 +9,8 @@ class CfgPatches
         addonRootClass = QUOTE(ADDON);
 
         name = QUOTE(SUBCOMPONENT_NAME);
-        // No units[]: HEMTT would list the soldiers below as this addon's, and missions with them would then ask for Hannibal
+        // Arma wants the entry. It stays empty, see the second patch below
+        units[] = {};
         weapons[] = {};
 
         // Used for forcing load order
@@ -24,6 +25,18 @@ class CfgPatches
             "OCI_fieldgear",
             "HWS_Weapons"
         };
+        skipWhenMissingDependencies = 1;
+    };
+    // Keep this second patch. With only one, HEMTT fills its empty units[] with the changed soldiers below, and
+    // missions with them would then ask for Hannibal
+    class DOUBLES(SUBADDON,NoAutoUnits)
+    {
+        addonRootClass = QUOTE(ADDON);
+
+        name = QUOTE(SUBCOMPONENT_NAME);
+        units[] = {};
+        weapons[] = {};
+        requiredAddons[] = {QUOTE(ADDON), "HWS_Weapons"};
         skipWhenMissingDependencies = 1;
     };
 };

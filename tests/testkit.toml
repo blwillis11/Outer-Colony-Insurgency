@@ -8,7 +8,7 @@ workers  = 3                      # the stages don't depend on each other
 [settings]
 base = "origin/main"              # what the files are compared with; change it with --set base=<branch>
 
-[[stage]]                         # units, crews and groups that don't exist or that a Zeus can't see, one case per addon
+[[stage]]                         # units, crews and groups that don't exist or that a Zeus can't see, patches without units[], per addon
 module = "addons:Configs"
 name   = "Configs"
 
