@@ -28,8 +28,8 @@ count   = { warnings = "^warning" }
 module = "console"
 
 [[use]]
-module   = "window"               # progress window on the PC: --with window
-optional = true
+module      = "window"            # progress window where there is a screen; --without window leaves it out
+close_after = 5                   # seconds
 
 [[use]]
 module = "report"
