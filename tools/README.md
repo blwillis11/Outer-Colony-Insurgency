@@ -12,6 +12,10 @@ python Outer-Colony-Insurgency/tools/arma/check_mod.py path/to/your/mod
 
 Needs Python 3.11 or newer. Every script explains itself: open it, or run it with `--help` or without a file. The scripts import each other, so copy the whole `arma` folder rather than one file.
 
+## Look in Hannibal's tools too
+
+[`tools/` in Hannibal-Weapon-Systems](https://github.com/blwillis11/Hannibal-Weapon-Systems/tree/main/tools) (private repository) also works on any mod. Its `hws.py` is the better choice for a check before every push, comparing a texture, model or animation with an older version, and writing `.paa` files, normal maps included.
+
 ## arma: works on any mod
 
 | Script | What it does |
