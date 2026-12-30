@@ -17,7 +17,7 @@ _platform spawn {
         private _ground = (getPosASL _platform) select 2;
         {
             private _height = [5, 5.04] select (_x isKindOf "OPTRE_C9_SAM_SR_Low_Cluster_F");
-            if (_x distance2D _platform < 0.5 && {abs (((getPosASL _x) select 2) - _ground) < 1}) then {
+            if (_x distance2D _platform < 1.5 && {abs (((getPosASL _x) select 2) - _ground) < 1}) then {
                 if (is3DEN) then {
                     private _position = (_x get3DENAttribute "position") select 0;
                     _x set3DENAttribute ["position", [_position select 0, _position select 1, (_position select 2) + _height]];
@@ -27,8 +27,6 @@ _platform spawn {
                     _x setPosASL _position;
                 };
             };
-        } forEach ((nearestObjects [_platform, ["OPTRE_C9_SAM_SR_Low_Cluster_F", "House"], 6]) select {
-            _x isKindOf "OPTRE_C9_SAM_SR_Low_Cluster_F" || {"PortableMast" in typeOf _x}
-        });
+        } forEach (nearestObjects [_platform, ["OPTRE_C9_SAM_SR_Low_Cluster_F", "Land_TCP_PortableMast_01_base"], 8]);
     };
 };
