@@ -409,7 +409,7 @@
             "\OPTRE_Vehicles_Air\Falcon\data\falcon_interior_co.paa",
             "\OPTRE_Vehicles_Air\Falcon\data\falcon_glass_ca.paa",
             "\OPTRE_Vehicles_Air\Falcon\data\falcon_glass_ca.paa",
-            ""
+            "#(argb,8,8,3)color(0,0,0,0,ca)"
         };
         class TextureSources
         {
@@ -424,7 +424,7 @@
                     "\OPTRE_Vehicles_Air\Falcon\data\falcon_interior_co.paa",
                     "\OPTRE_Vehicles_Air\Falcon\data\falcon_glass_ca.paa",
                     "\OPTRE_Vehicles_Air\Falcon\data\falcon_glass_ca.paa",
-                    ""
+                    "#(argb,8,8,3)color(0,0,0,0,ca)"
                 };
                 factions[] = {"OCI_Colonists_Fac"};
             };
