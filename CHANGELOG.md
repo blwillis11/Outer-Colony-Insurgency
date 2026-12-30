@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-30
 ### Fixed
 
 - With Hannibal Weapon Systems loaded, the game no longer shows the error "No entry ... OCI_compats_HWS_Compat.units"
