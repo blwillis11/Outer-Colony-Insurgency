@@ -7,7 +7,7 @@ include = [
     "mod.cpp",
     "meta.cpp",
     "LICENSE",
-    "logo_co.paa",
+    "logo_ca.paa",
 ]
 
 [hemtt.publish]
