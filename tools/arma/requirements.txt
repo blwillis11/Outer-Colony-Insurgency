@@ -1,5 +1,0 @@
-numpy
-numba
-pillow
-lzallright
-scipy
