@@ -30,17 +30,29 @@ if (is3DEN || {!isServer}) exitWith {};
     private _militia = ["OCI_Militia_Fac", "OCI_Militia_OPFOR_Fac"];
 
     // Never for the Militia, civilians, the side set in Eden, or people who creep up to defuse it
+    private _isTarget = {
+        !(faction _x in _militia) && {!(side group _x in [_safeSide, civilian])} && {alive _x} && {!isNull objectParent _x || {!_onlyVehicles}}
+    };
     private _setsOff = {
-        !(faction _x in _militia) && {!(side group _x in [_safeSide, civilian])} && {alive _x} && {!isNull objectParent _x || {!_onlyVehicles && {vectorMagnitude velocity _x > 1.7}}}
+        call _isTarget && {!isNull objectParent _x || {vectorMagnitude velocity _x > 1.7}}
+    };
+    // Everyone within a distance, on foot or in a ground vehicle
+    private _peopleWithin = {
+        params ["_distance"];
+        flatten ((_object nearEntities [["CAManBase", "LandVehicle"], _distance]) apply {
+            if (_x isKindOf "CAManBase") then {_x} else {crew _x}
+        })
     };
 
+    // Looks closely only while someone who could set it off is in the area, which is checked every 2 seconds
+    private _alert = false;
+    private _nextLook = 0;
     while {mineActive _mine} do {
-        private _near = _object nearEntities [["CAManBase", "LandVehicle"], 200];
-        if (_near isEqualTo []) then {
-            sleep 2;
-        } else {
-            sleep 0.15;
+        if (time >= _nextLook) then {
+            _alert = ([200] call _peopleWithin) findIf _isTarget >= 0;
+            _nextLook = time + 2;
         };
+        sleep ([2, 0.15] select _alert);
         if (isNull _object) exitWith {
             deleteVehicle _mine;
         };
@@ -49,10 +61,7 @@ if (is3DEN || {!isServer}) exitWith {};
         if (_mine distance2D _now > 0.5) then {
             _mine setPosATL _now;
         };
-        private _people = flatten ((_object nearEntities [["CAManBase", "LandVehicle"], _radius]) apply {
-            if (_x isKindOf "CAManBase") then {_x} else {crew _x}
-        });
-        if (mineActive _mine && {_people findIf _setsOff >= 0}) exitWith {
+        if (_alert && {mineActive _mine} && {([_radius] call _peopleWithin) findIf _setsOff >= 0}) exitWith {
             _mine setDamage 1;
             deleteVehicle _object;
         };

@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The mod has its own logo, and shows it with its name and a short description in the Arma 3 launcher
 - Colonists: 15 civilian vehicles with their own drivers, for Eden and Zeus: City Car, Jeep, Pickup, Minibus, Ambulance, Cargo Van, Intersystem News van, Flatbed, Box, Fuel and Heavy Trucks, Forklift, Tractor, Mongoose and a yellow work Warthog. Most come in random colors
 
+### Changed
+
+- Roadside bombs cost the server less: they only check often while someone who could set them off is within 200 m, no longer for Militia, civilians or parked vehicles
+
 ## [1.5.0] - 2026-12-29
 ### Changed
 
