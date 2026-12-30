@@ -21,10 +21,17 @@ _platform spawn {
                 if (is3DEN) then {
                     private _position = (_x get3DENAttribute "position") select 0;
                     _x set3DENAttribute ["position", [_position select 0, _position select 1, (_position select 2) + _height]];
+                    if !(_x isKindOf "OPTRE_C9_SAM_SR_Low_Cluster_F") then {
+                        _x set3DENAttribute ["enableSimulation", false];
+                    };
                 } else {
                     private _position = getPosASL _x;
                     _position set [2, _ground + _height];
                     _x setPosASL _position;
+                    // The mast is a loose object and would slide off
+                    if !(_x isKindOf "OPTRE_C9_SAM_SR_Low_Cluster_F") then {
+                        _x enableSimulationGlobal false;
+                    };
                 };
             };
         } forEach (nearestObjects [_platform, ["OPTRE_C9_SAM_SR_Low_Cluster_F", "Land_TCP_PortableMast_01_base"], 8]);

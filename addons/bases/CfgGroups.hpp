@@ -53,8 +53,8 @@ class CfgGroups
                     name = "[OCI] Militia Camp";
                     side = 8;
                     icon = "\a3\Ui_f\data\Map\VehicleIcons\iconVehicle_ca.paa";
-                #define CAMP_NET CamoNet_INDP_F
-                #define CAMP_NET_OPEN CamoNet_INDP_open_F
+                #define CAMP_NET OCI_Camp_CamoNet_INDP_F
+                #define CAMP_NET_OPEN OCI_Camp_CamoNet_INDP_open_F
                 #define CAMP_MORTAR OCI_INDFOR_Militia_Mortar
                 #define CAMP_FLAG Land_OCI_FlagPole_02_OCI
                 #include "layouts\Camp.hpp"
@@ -69,8 +69,8 @@ class CfgGroups
                     name = "[OCI] Militia Camp (OPFOR)";
                     side = 8;
                     icon = "\a3\Ui_f\data\Map\VehicleIcons\iconVehicle_ca.paa";
-                #define CAMP_NET CamoNet_OPFOR_F
-                #define CAMP_NET_OPEN CamoNet_OPFOR_open_F
+                #define CAMP_NET OCI_Camp_CamoNet_OPFOR_F
+                #define CAMP_NET_OPEN OCI_Camp_CamoNet_OPFOR_open_F
                 #define CAMP_MORTAR OCI_OPFOR_Militia_Mortar
                 #define CAMP_FLAG Land_OCI_FlagPole_Militia_OPFOR
                 #include "layouts\Camp.hpp"

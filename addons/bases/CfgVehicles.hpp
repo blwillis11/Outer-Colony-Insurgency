@@ -10,8 +10,27 @@
         hiddenSelectionsTextures[] = {TRIM, TILE}; \
     }
 
+// The game's camo nets collapse as soon as something under them moves a little, which happens when a place is put down
+#define CAMP_CAMONET(PARENT) \
+    class PARENT; \
+    class OCI_Camp_##PARENT: PARENT \
+    { \
+        author = AUTHOR; \
+        scope = 1; \
+        scopeCurator = 0; \
+        class EventHandlers \
+        { \
+            init = "(_this select 0) allowDamage false"; \
+        }; \
+    }
+
 class CfgVehicles
 {
+    CAMP_CAMONET(CamoNet_INDP_F);
+    CAMP_CAMONET(CamoNet_INDP_open_F);
+    CAMP_CAMONET(CamoNet_OPFOR_F);
+    CAMP_CAMONET(CamoNet_OPFOR_open_F);
+
     class House_F;
     class Land_TCP_FOB_Platform_Small_02_Base: House_F
     {
