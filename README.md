@@ -8,4 +8,4 @@ Gear randomization code by Crisco.
 
 Optional: Hannibal Weapon Systems, a separate mod that is not on the Workshop yet. With it loaded, OCLF medics, crewmen and pilots carry the HVAP-1 and the squad drops use its drop pods. Without it they carry the M7 and drop in Operation TREBUCHET's HEV pods.
 
-Helper scripts for textures, models and config checks, usable from any Arma mod project, are in [tools](tools/README.md).
+Helper scripts for textures, models and config checks: see [tools](tools/README.md).
