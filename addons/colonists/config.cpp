@@ -18,6 +18,15 @@ class CfgPatches
             "OCI_Colonist_Reporter",
             "OCI_Colonist_Scientist",
             "OCI_Colonist_Official",
+            "OCI_Colonist_CraneOperator",
+            "OCI_Colonist_CargoLoader",
+            "OCI_Colonist_DrillOperator",
+            "OCI_Colonist_MineForeman",
+            "OCI_Colonist_MineRescue",
+            "OCI_Colonist_PoliceOfficer",
+            "OCI_Colonist_PoliceSergeant",
+            "OCI_Colonist_Detective",
+            "OCI_Colonist_Priest",
             "OCI_Colonist_CityCar",
             "OCI_Colonist_Jeep",
             "OCI_Colonist_Pickup",
@@ -34,7 +43,7 @@ class CfgPatches
             "OCI_Colonist_Mongoose",
             "OCI_Colonist_Warthog"
         };
-        weapons[] = {};
+        weapons[] = {"OCI_U_Priest_Black","OCI_U_Priest_Gray"};
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] =
         {
@@ -47,6 +56,7 @@ class CfgPatches
             "A3_Characters_F_Orange_Headgear",
             "A3_Characters_F_Orange_Vests",
             "A3_Characters_F_Enoch",
+            "A3_Characters_F_AoW",
             "A3_Supplies_F_Orange_Bags",
             "A3_Soft_F_Offroad_01",
             "A3_Soft_F_Exp_Offroad_02",
@@ -67,4 +77,4 @@ class CfgPatches
 #include "CfgEditor.hpp"
 #include "CfgGroups.hpp"
 #include "CfgVehicles.hpp"
-#include "CfgCars.hpp"
+#include "CfgWeapons.hpp"

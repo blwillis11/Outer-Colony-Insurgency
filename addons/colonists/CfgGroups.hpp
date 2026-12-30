@@ -387,6 +387,187 @@ class CfgGroups
                         vehicle = "OCI_Colonist_Reporter";
                     };
                 };
+
+                class OCI_Colonists_MineRescueTeam
+                {
+                    name = "[OCI] Mine Rescue Team";
+                    side = 3;
+                    faction = "OCI_Colonists_Fac";
+                    icon = "\A3\ui_f\data\map\markers\nato\c_unknown.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 3;
+                        vehicle = "OCI_Colonist_MineForeman";
+                    };
+
+                    class Unit1
+                    {
+                        position[] = {2,-1,0};
+                        rank = "PRIVATE";
+                        side = 3;
+                        vehicle = "OCI_Colonist_MineRescue";
+                    };
+
+                    class Unit2
+                    {
+                        position[] = {-2,-1,0};
+                        rank = "PRIVATE";
+                        side = 3;
+                        vehicle = "OCI_Colonist_MineRescue";
+                    };
+
+                    class Unit3
+                    {
+                        position[] = {1,-3,0};
+                        rank = "PRIVATE";
+                        side = 3;
+                        vehicle = "OCI_Colonist_MineRescue";
+                    };
+                };
+
+                class OCI_Colonists_PolicePatrol
+                {
+                    name = "[OCI] Police Patrol";
+                    side = 3;
+                    faction = "OCI_Colonists_Fac";
+                    icon = "\A3\ui_f\data\map\markers\nato\c_unknown.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 3;
+                        vehicle = "OCI_Colonist_PoliceOfficer";
+                    };
+
+                    class Unit1
+                    {
+                        position[] = {2,-1,0};
+                        rank = "PRIVATE";
+                        side = 3;
+                        vehicle = "OCI_Colonist_PoliceOfficer";
+                    };
+                };
+
+                class OCI_Colonists_PoliceSquad
+                {
+                    name = "[OCI] Police Squad";
+                    side = 3;
+                    faction = "OCI_Colonists_Fac";
+                    icon = "\A3\ui_f\data\map\markers\nato\c_unknown.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 3;
+                        vehicle = "OCI_Colonist_PoliceSergeant";
+                    };
+
+                    class Unit1
+                    {
+                        position[] = {2,-1,0};
+                        rank = "PRIVATE";
+                        side = 3;
+                        vehicle = "OCI_Colonist_PoliceOfficer";
+                    };
+
+                    class Unit2
+                    {
+                        position[] = {-2,-1,0};
+                        rank = "PRIVATE";
+                        side = 3;
+                        vehicle = "OCI_Colonist_PoliceOfficer";
+                    };
+
+                    class Unit3
+                    {
+                        position[] = {1,-3,0};
+                        rank = "PRIVATE";
+                        side = 3;
+                        vehicle = "OCI_Colonist_PoliceOfficer";
+                    };
+                };
+
+                class OCI_Colonists_Detectives
+                {
+                    name = "[OCI] Detectives";
+                    side = 3;
+                    faction = "OCI_Colonists_Fac";
+                    icon = "\A3\ui_f\data\map\markers\nato\c_unknown.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 3;
+                        vehicle = "OCI_Colonist_Detective";
+                    };
+
+                    class Unit1
+                    {
+                        position[] = {2,-1,0};
+                        rank = "PRIVATE";
+                        side = 3;
+                        vehicle = "OCI_Colonist_Detective";
+                    };
+                };
+
+                class OCI_Colonists_Congregation
+                {
+                    name = "[OCI] Congregation";
+                    side = 3;
+                    faction = "OCI_Colonists_Fac";
+                    icon = "\A3\ui_f\data\map\markers\nato\c_unknown.paa";
+                    rarityGroup = 0.5;
+
+                    class Unit0
+                    {
+                        position[] = {0,0,0};
+                        rank = "SERGEANT";
+                        side = 3;
+                        vehicle = "OCI_Colonist_Priest";
+                    };
+
+                    class Unit1
+                    {
+                        position[] = {2,-1,0};
+                        rank = "PRIVATE";
+                        side = 3;
+                        vehicle = "OCI_Colonist_Townsperson";
+                    };
+
+                    class Unit2
+                    {
+                        position[] = {-2,-1,0};
+                        rank = "PRIVATE";
+                        side = 3;
+                        vehicle = "OCI_Colonist_Townsperson";
+                    };
+
+                    class Unit3
+                    {
+                        position[] = {1,-3,0};
+                        rank = "PRIVATE";
+                        side = 3;
+                        vehicle = "OCI_Colonist_Townsperson";
+                    };
+
+                    class Unit4
+                    {
+                        position[] = {-1,-3,0};
+                        rank = "PRIVATE";
+                        side = 3;
+                        vehicle = "OCI_Colonist_Townsperson";
+                    };
+                };
             };
         };
     };
