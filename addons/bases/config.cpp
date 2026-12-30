@@ -36,5 +36,6 @@ class CfgEditorSubcategories
     };
 };
 
+#include "CfgFunctions.hpp"
 #include "CfgVehicles.hpp"
 #include "CfgGroups.hpp"

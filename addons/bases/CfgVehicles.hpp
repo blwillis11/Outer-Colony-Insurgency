@@ -25,6 +25,10 @@ class CfgVehicles
         scopeCurator = 0;
         editorCategory = "OCI_Objects_EdCat";
         editorSubcategory = "OCI_Bases_EdSubCat";
+        class EventHandlers
+        {
+            init = "_this call OCI_fnc_platformLoad";
+        };
         class AnimationSources: AnimationSources
         {
             class Panel_03_Hide_Source
