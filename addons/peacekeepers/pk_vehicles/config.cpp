@@ -294,6 +294,45 @@ class cfgVehicles
             };
         };
         textureList[] = {"OCI_Peacekeepers", 1};
+        // The parent's own actions never show: they look for beacon parts this car doesn't have
+        class UserActions
+        {
+            class beacons_start
+            {
+                position = "";
+                priority = 1.5;
+                radius = 3;
+                onlyForPlayer = 1;
+                showWindow = 0;
+                hideOnUse = 1;
+                shortcut = "";
+                displayName = "Beacons On";
+                displayNameDefault = "Beacons On";
+                condition = "alive this && {driver this == player} && {this animationPhase 'lights_em_hide' < 0.5}";
+                statement = "this animate ['lights_em_hide', 1, true]";
+            };
+            class beacons_stop: beacons_start
+            {
+                displayName = "Beacons Off";
+                displayNameDefault = "Beacons Off";
+                condition = "alive this && {driver this == player} && {this animationPhase 'lights_em_hide' > 0.5}";
+                statement = "this animate ['lights_em_hide', 0, true]";
+            };
+            class siren_start: beacons_start
+            {
+                displayName = "Siren On";
+                displayNameDefault = "Siren On";
+                condition = "alive this && {driver this == player} && {getCustomSoundController [this, 'CustomSoundController1'] < 0.5}";
+                statement = "[this, 'CustomSoundController1', 1, 0.2] remoteExec ['BIS_fnc_setCustomSoundController', 0, ['CustomSoundController1', netId this] joinString ':']";
+            };
+            class siren_stop: beacons_start
+            {
+                displayName = "Siren Off";
+                displayNameDefault = "Siren Off";
+                condition = "alive this && {driver this == player} && {getCustomSoundController [this, 'CustomSoundController1'] > 0.5}";
+                statement = "[this, 'CustomSoundController1', 0, 0.4] remoteExec ['BIS_fnc_setCustomSoundController', 0, ['CustomSoundController1', netId this] joinString ':']";
+            };
+        };
     };
 
     // Full parent chain, so the lock actions can be added below
