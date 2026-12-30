@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Colonists: nine new people for Eden and Zeus: Crane Operator, Cargo Loader, Drill Operator, Mine Foreman, Mine Rescue, Police Officer, Police Sergeant, Detective and Priest, with five new groups. The police carry an M6 pistol; everyone else is unarmed
 - Priest suits in black and gray, with a white collar and a cross, in the arsenal
 
+## [1.5.1] - 2026-12-30
 ### Fixed
 
 - With Hannibal Weapon Systems loaded, the game no longer shows the error "No entry ... OCI_compats_HWS_Compat.units"
