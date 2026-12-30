@@ -7,3 +7,4 @@ hemtt.exe
 pngs/
 releases/
 __pycache__/
+tests/results/

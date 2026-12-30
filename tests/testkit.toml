@@ -1,0 +1,27 @@
+# Tests that need no game. Run them with: python3 tests/run.py
+[suite]
+name     = "Outer Colony Insurgency"
+requires = ">=1.0, <2"
+out      = "results"
+workers  = 3                      # the stages don't depend on each other
+
+[settings]
+base = "origin/main"              # what the files are compared with; change it with --set base=<branch>
+
+[[stage]]                         # units, crews and groups that don't exist or that a Zeus can't see, one case per addon
+module = "configs"
+name   = "Configs"
+
+[[stage]]                         # missing files, damaged models and textures, lost sharpness, one case per addon
+module = "files"
+name   = "Files"
+
+[[stage]]                         # skipped where HEMTT isn't installed
+module = "hemtt"
+name   = "HEMTT"
+
+[[use]]
+module = "console"
+
+[[use]]
+module = "report"
