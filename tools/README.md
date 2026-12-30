@@ -25,6 +25,18 @@ Then, from this mod's folder:
 
 A job that other mods could use goes there, not here.
 
+## Tests
+
+`python3 ../Hannibal-Weapon-Systems/tools/hws.py test` runs this mod's tests that need no game, in seconds: the jobs `configs` and `check` from above with a result per addon, and `hemtt check` where HEMTT is installed. It ends with an error if anything fails, and writes a page to read in `tests/results/results.html`. On a PC a small window shows the progress; closing it before the end stops the run.
+
+| | |
+|---|---|
+| Only one addon | `python3 ../Hannibal-Weapon-Systems/tools/hws.py test --only militia` |
+| Without the window | `python3 ../Hannibal-Weapon-Systems/tools/hws.py test --without window` |
+| Compare with another branch than main | `python3 ../Hannibal-Weapon-Systems/tools/hws.py test --set base=origin/<branch>` |
+
+What runs is listed in `tests/testkit.toml`, and our own checks are in `tests/testkit_modules`. Tests inside Arma are not part of it yet.
+
 ## Only for this mod
 
 `publish_signed.ps1` publishes to the Workshop, signed with our own key. `.hemtt/hooks/post_release/own_key.rhai` belongs to it.
