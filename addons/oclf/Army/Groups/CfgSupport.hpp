@@ -40,6 +40,44 @@ class Support
             position[] = {10,-10,0};
         };
     };
+    class DOUBLES(FACTION,Medical_Team)
+    {
+        name = "Medical Team";
+
+        side = SIDE_ID;
+        faction = QUOTE(FACTION);
+
+        icon = "\A3\ui_f\data\map\markers\nato\b_med.paa";
+
+        class Unit0
+        {
+            side = SIDE_ID;
+            vehicle = QUOTE(DOUBLES(FACTION,Soldier_Surgeon));
+            rank = "LIEUTENANT";
+            position[] = {0,0,0};
+        };
+        class Unit1
+        {
+            side = SIDE_ID;
+            vehicle = QUOTE(DOUBLES(FACTION,Soldier_Medic));
+            rank = "CORPORAL";
+            position[] = {5,-5,0};
+        };
+        class Unit2
+        {
+            side = SIDE_ID;
+            vehicle = QUOTE(DOUBLES(FACTION,Soldier_Stretcher));
+            rank = "PRIVATE";
+            position[] = {-5,-5,0};
+        };
+        class Unit3
+        {
+            side = SIDE_ID;
+            vehicle = QUOTE(DOUBLES(FACTION,Soldier_Stretcher));
+            rank = "PRIVATE";
+            position[] = {10,-10,0};
+        };
+    };
     class DOUBLES(FACTION,BUS_Support_EOD)
     {
         name = "$STR_A3_CfgGroups_West_BLU_F_Support_BUS_Support_EOD0";

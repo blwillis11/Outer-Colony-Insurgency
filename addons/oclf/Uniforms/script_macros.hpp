@@ -27,6 +27,21 @@
     uniformClass=Q(DOUBLES(OCLF_U_B_CBUU,TShirt_Tucked_##CAMO)); \
 };
 
+#define TCP_TSHIRT_TUCKED_GLOVES_VEH_CLASS_DEFS(CAMO) \
+    class DOUBLES(OCLF_B_CBUU,TShirt_Tucked_Gloves_##CAMO) : TCP_B_CBUU_TShirt_Tucked_Gloves_Base { \
+    displayName= Q(TAG OCLF T-Shirt with Gloves (##CAMO##)); \
+    SCOPE_S \
+    SCOPEA_S \
+    modelSides[] = {0,2}; \
+    hiddenSelectionsTextures[]= \
+    { \
+        QP(SUBCOMPONENT\data\camo\##CAMO##\CBUU_UnderShirt_CO.paa), \
+        QP(SUBCOMPONENT\data\camo\##CAMO##\CBUU_Pants_CO.paa), \
+        QP(SUBCOMPONENT\data\camo\##CAMO##\CBUU_Gloves_CO.paa) \
+    }; \
+    uniformClass=Q(DOUBLES(OCLF_U_B_CBUU,TShirt_Tucked_Gloves_##CAMO)); \
+};
+
 #define NEW_UNIFORM_VEH_CLASS_DEFS(SHIRT, SLEEVE, CAMO) \
     class DOUBLES(OCLF_B_CBUU,SHIRT##_##SLEEVE##_##CAMO) : DOUBLES(TCP_B_CBUU,SHIRT##_##SLEEVE##_Base) { \
         displayName= Q(TAG OCLF Combat Uniform (##CAMO##)); \
@@ -163,6 +178,21 @@
             camo=Q(##CAMO##); \
         }; \
     }; \
+
+#define TCP_TSHIRT_TUCKED_GLOVES_WEP_CLASS_DEFS(CAMO) \
+    class DOUBLES(OCLF_U_B_CBUU,TShirt_Tucked_Gloves_##CAMO) : TCP_U_B_CBUU_TShirt_Tucked_Gloves_Base { \
+        displayName= Q(TAG T-Shirt with Gloves (##CAMO##)); \
+        SCOPE_S \
+        SCOPEA_S \
+        hiddenSelectionsTextures[]= \
+        { \
+            QP(SUBCOMPONENT\data\camo\##CAMO##\CBUU_UnderShirt_CO.paa) \
+        }; \
+        class ItemInfo: ItemInfo \
+        { \
+            uniformClass=Q(DOUBLES(OCLF_B_CBUU,TShirt_Tucked_Gloves_##CAMO)); \
+        }; \
+    };
 
 #define NEW_UNIFORM_WEP_CLASS_DEFS(SHIRT, SLEEVE, CAMO) \
     class DOUBLES(OCLF_U_B_CBUU,SHIRT##_##SLEEVE##_##CAMO) : DOUBLES(TCP_U_B_CBUU,SHIRT##_##SLEEVE##_Base) { \

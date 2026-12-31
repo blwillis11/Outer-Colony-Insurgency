@@ -156,6 +156,7 @@ class CfgVehicles
     PROP(OCI_Sign_PK_NoWeapons,OCI_Sign_Posts_Base,"Sign (No Weapons)","OCI_Propaganda_PK_EdSubCat",Sign_PK_NoWeapons_CO.paa);
     PROP(OCI_Sign_PK_Restricted,OCI_Sign_Posts_Base,"Sign (Restricted Area)","OCI_Propaganda_PK_EdSubCat",Sign_PK_Restricted_CO.paa);
     PROP(OCI_Sign_OCLF_Outpost,OCI_Sign_Posts_Base,"Sign (OCLF Outpost)","OCI_Propaganda_OCLF_EdSubCat",Sign_OCLF_Outpost_CO.paa);
+    PROP(OCI_Sign_OCLF_Hospital,OCI_Sign_Posts_Base,"Sign (Field Hospital)","OCI_Propaganda_OCLF_EdSubCat",Sign_OCLF_Hospital_CO.paa);
     PROP(OCI_Sign_AAC_LandingZone,OCI_Sign_Posts_Base,"Sign (Landing Zone)","OCI_Propaganda_OCLF_EdSubCat",Sign_AAC_LandingZone_CO.paa);
     PROP(OCI_Sign_BH_Private,OCI_Sign_Posts_Base,"Sign (Private Property)","OCI_Propaganda_Blackhorse_EdSubCat",Sign_BH_Private_CO.paa);
     PROP(OCI_Sign_BH_Gate,OCI_Sign_Posts_Base,"Sign (All Visitors)","OCI_Propaganda_Blackhorse_EdSubCat",Sign_BH_Gate_CO.paa);
@@ -174,6 +175,7 @@ class CfgVehicles
     PROP(OCI_Sign_PK_NoWeapons_Wall,OCI_Sign_Wall_Base,"Wall Sign (No Weapons)","OCI_Propaganda_PK_EdSubCat",Sign_PK_NoWeapons_CO.paa);
     PROP(OCI_Sign_PK_Restricted_Wall,OCI_Sign_Wall_Base,"Wall Sign (Restricted Area)","OCI_Propaganda_PK_EdSubCat",Sign_PK_Restricted_CO.paa);
     PROP(OCI_Sign_OCLF_Outpost_Wall,OCI_Sign_Wall_Base,"Wall Sign (OCLF Outpost)","OCI_Propaganda_OCLF_EdSubCat",Sign_OCLF_Outpost_CO.paa);
+    PROP(OCI_Sign_OCLF_Hospital_Wall,OCI_Sign_Wall_Base,"Wall Sign (Field Hospital)","OCI_Propaganda_OCLF_EdSubCat",Sign_OCLF_Hospital_CO.paa);
     PROP(OCI_Sign_AAC_LandingZone_Wall,OCI_Sign_Wall_Base,"Wall Sign (Landing Zone)","OCI_Propaganda_OCLF_EdSubCat",Sign_AAC_LandingZone_CO.paa);
     PROP(OCI_Sign_BH_Private_Wall,OCI_Sign_Wall_Base,"Wall Sign (Private Property)","OCI_Propaganda_Blackhorse_EdSubCat",Sign_BH_Private_CO.paa);
     PROP(OCI_Sign_BH_Gate_Wall,OCI_Sign_Wall_Base,"Wall Sign (All Visitors)","OCI_Propaganda_Blackhorse_EdSubCat",Sign_BH_Gate_CO.paa);
@@ -228,6 +230,15 @@ class CfgVehicles
     PROP(OCI_Shop_Bakery,OCI_ShopSign_Base,"Shop Sign (Bakery)","OCI_Propaganda_Colony_EdSubCat",Shop_Bakery_CO.paa);
     PROP(OCI_Shop_School,OCI_ShopSign_Base,"Shop Sign (School)","OCI_Propaganda_Colony_EdSubCat",Shop_School_CO.paa);
     PROP(OCI_Shop_Hall,OCI_ShopSign_Base,"Shop Sign (Harvest Hall)","OCI_Propaganda_Colony_EdSubCat",Shop_Hall_CO.paa);
+
+    // Name signs, the same size as the shop signs but high enough to hang over the door of the prefab huts
+    class OCI_Nameplate_Base: OCI_Propaganda_Base
+    {
+        model = "\z\OCI\addons\propaganda\data\ShopSign_02.p3d";
+    };
+    PROP(OCI_Nameplate_PK_Police,OCI_Nameplate_Base,"Name Sign (Police)","OCI_Propaganda_PK_EdSubCat",Nameplate_PK_Police_CO.paa);
+    PROP(OCI_Nameplate_PK_Detention,OCI_Nameplate_Base,"Name Sign (Detention Center)","OCI_Propaganda_PK_EdSubCat",Nameplate_PK_Detention_CO.paa);
+    PROP(OCI_Nameplate_BH,OCI_Nameplate_Base,"Name Sign (Blackhorse)","OCI_Propaganda_Blackhorse_EdSubCat",Nameplate_BH_CO.paa);
 
     // Street signs, two crossed plates
     class OCI_StreetSign_Base: OCI_Propaganda_Base

@@ -4,5 +4,6 @@ class CfgVehicles {
     #include "..\Backpack.hpp"
     #include "..\Soldier.hpp"
     #include "..\Support.hpp"
+    #include "..\Medical.hpp"
     #include "..\Crew.hpp"
 };
