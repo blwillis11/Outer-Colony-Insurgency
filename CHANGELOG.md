@@ -22,6 +22,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - With Hannibal Weapon Systems loaded, the game no longer shows the error "No entry ... OCI_compats_HWS_Compat.units"
 
+### Changed
+
+- Roadside bombs cost the server less: they only check often while someone who could set them off is within 200 m, no longer for Militia, civilians or parked vehicles
+
 ## [1.5.0] - 2026-12-29
 ### Changed
 
