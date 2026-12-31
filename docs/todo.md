@@ -12,9 +12,20 @@ As of 2026-12-31. Check pull request status on GitHub before relying on this pag
 | [42](https://github.com/blwillis11/Outer-Colony-Insurgency/pull/42), [43](https://github.com/blwillis11/Outer-Colony-Insurgency/pull/43) | The parts of 44, without its fixes | Replaced by 44. Don't merge; close them once 44 is in |
 | [48](https://github.com/blwillis11/Outer-Colony-Insurgency/pull/48) | Roadside bombs look for targets less often | Waiting for a short Arma test and the owner's yes |
 
-## To do for PR 44
+## Branches
 
-Branch `claude/project-thread-q21gl1`.
+No Claude work is running on any branch of this repository as of 2026-12-31, so there is none to stay off. Before you push to a branch you didn't start, look at when it last changed.
+
+| Branch | PR | Use it? |
+|---|---|---|
+| `claude/project-thread-q21gl1` | 44 | Yes, continue here |
+| `claude/project-thread-qlij7o` | 48 | Yes, continue here |
+| `claude/project-thread-ljvx76` | 42 | No, its work is in 44 |
+| `claude/project-thread-6zpzqw` | 43 | No, its work is in 44 |
+
+The other `claude/...` branches are already in main. Start new work from main.
+
+## To do for PR 44
 
 1. **Radio mast at the OCLF anti-air sites is still broken.** It is thrown 6 to 7 m aside within a second of appearing, before `addons/bases/functions/fn_platformLoad.sqf` gets to it. Idea: a mast class of our own with physics off from the start. Then one short retest.
 2. **The game can freeze with the prisoner van.** It froze twice when a locked-in prisoner was told to take the empty driver's seat, also with the one-frame delay in `fn_prisonerSeat.sqf`. It didn't happen on a server without a window. Compare Arma's own van, ours unlocked and ours locked. Lead: the order to get out may loop; try about 0.5 s with `CBA_fnc_waitAndExecute`.
