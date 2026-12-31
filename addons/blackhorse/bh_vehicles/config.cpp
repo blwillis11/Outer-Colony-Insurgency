@@ -12,7 +12,12 @@ class CfgPatches
             "OCI_Blackhorse_M411",
             "OCI_Blackhorse_MH_144",
             "OCI_Blackhorse_MH_144S",
-            "OCI_Blackhorse_Pelican"
+            "OCI_Blackhorse_Pelican",
+            "OCI_Blackhorse_MRAP_01_hmg",
+            "OCI_Blackhorse_Stallion_Covered",
+            "OCI_Blackhorse_Stallion_Repair",
+            "OCI_Blackhorse_Stallion_Fuel",
+            "OCI_Blackhorse_Stallion_Ammo"
         };
         weapons[]=
         {
@@ -21,7 +26,8 @@ class CfgPatches
         {
             "OCI_Blackhorse",
             "OPTRE_Vehicles_Air_Falcon",
-            "OPTRE_Vehicles_Pelican"
+            "OPTRE_Vehicles_Pelican",
+            "OPTRE_Vehicles_Misc"
         };
     };
 };
@@ -148,6 +154,103 @@ class CfgVehicles {
         hiddenSelectionsTextures[] = {
             "\z\OCI\addons\blackhorse\data\vehicles\PelicanExterior_CO.paa",
             ""
+        };
+        textureList[] = {};
+    };
+
+    class B_MRAP_01_hmg_F;
+    class OCI_Blackhorse_MRAP_01_hmg : B_MRAP_01_hmg_F
+    {
+        displayName="[OCI] Blackhorse MRAP (HMG)";
+        faction = "OCI_Blackhorse";
+        editorSubcategory = "EdSubcat_Cars";
+        scopeCurator=2;
+        scope=2;
+        side=2;
+        crew = "oci_o_bh_pmg_s_soldier";
+        typicalCargo[] = {"oci_o_bh_pmg_s_soldier"};
+        hiddenSelectionsTextures[] = {
+            "\z\OCI\addons\blackhorse\data\vehicles\MRAP_01_base_CO.paa",
+            "\z\OCI\addons\blackhorse\data\vehicles\MRAP_01_adds_CO.paa",
+            "\A3\Data_F\Vehicles\Turret_CO.paa"
+        };
+        textureList[] = {};
+    };
+
+    class OPTRE_m1087_stallion_cover_unsc;
+    class OCI_Blackhorse_Stallion_Covered : OPTRE_m1087_stallion_cover_unsc
+    {
+        displayName="[OCI] Blackhorse Stallion Troop Truck";
+        faction = "OCI_Blackhorse";
+        editorSubcategory = "EdSubcat_Cars";
+        scopeCurator=2;
+        scope=2;
+        side=2;
+        crew = "oci_o_bh_pmg_s_soldier";
+        typicalCargo[] = {"oci_o_bh_pmg_s_soldier"};
+        hiddenSelectionsTextures[] = {
+            "\z\OCI\addons\blackhorse\data\vehicles\stallion\Truck_ext01_CO.paa",
+            "\z\OCI\addons\blackhorse\data\vehicles\stallion\Truck_ext02_CO.paa",
+            "\z\OCI\addons\blackhorse\data\vehicles\stallion\Truck_cargo_CO.paa",
+            "\z\OCI\addons\blackhorse\data\vehicles\stallion\Truck_cover_CO.paa"
+        };
+        textureList[] = {};
+    };
+
+    class OPTRE_m1087_stallion_unsc_repair;
+    class OCI_Blackhorse_Stallion_Repair : OPTRE_m1087_stallion_unsc_repair
+    {
+        displayName="[OCI] Blackhorse Stallion Cargo Truck (Repair)";
+        faction = "OCI_Blackhorse";
+        editorSubcategory = "EdSubcat_Cars";
+        scopeCurator=2;
+        scope=2;
+        side=2;
+        crew = "oci_o_bh_pmg_s_soldier";
+        typicalCargo[] = {"oci_o_bh_pmg_s_soldier"};
+        hiddenSelectionsTextures[] = {
+            "\z\OCI\addons\blackhorse\data\vehicles\stallion\Truck_ext01_CO.paa",
+            "\z\OCI\addons\blackhorse\data\vehicles\stallion\Truck_ext02_CO.paa",
+            "\z\OCI\addons\blackhorse\data\vehicles\stallion\Truck_ammo_CO.paa"
+        };
+        textureList[] = {};
+    };
+
+    class OPTRE_m1087_stallion_unsc_refuel;
+    class OCI_Blackhorse_Stallion_Fuel : OPTRE_m1087_stallion_unsc_refuel
+    {
+        displayName="[OCI] Blackhorse Stallion Fuel Truck";
+        faction = "OCI_Blackhorse";
+        editorSubcategory = "EdSubcat_Cars";
+        scopeCurator=2;
+        scope=2;
+        side=2;
+        crew = "oci_o_bh_pmg_s_soldier";
+        typicalCargo[] = {"oci_o_bh_pmg_s_soldier"};
+        hiddenSelectionsTextures[] = {
+            "\z\OCI\addons\blackhorse\data\vehicles\stallion\Truck_ext01_CO.paa",
+            "\z\OCI\addons\blackhorse\data\vehicles\stallion\Truck_ext02_CO.paa",
+            "\z\OCI\addons\blackhorse\data\vehicles\stallion\Truck_fuel_CO.paa"
+        };
+        textureList[] = {};
+    };
+
+    class OPTRE_m1087_stallion_unsc_resupply;
+    class OCI_Blackhorse_Stallion_Ammo : OPTRE_m1087_stallion_unsc_resupply
+    {
+        displayName="[OCI] Blackhorse Stallion Ammo Truck";
+        faction = "OCI_Blackhorse";
+        editorSubcategory = "EdSubcat_Cars";
+        scopeCurator=2;
+        scope=2;
+        side=2;
+        crew = "oci_o_bh_pmg_s_soldier";
+        typicalCargo[] = {"oci_o_bh_pmg_s_soldier"};
+        hiddenSelectionsTextures[] = {
+            "\z\OCI\addons\blackhorse\data\vehicles\stallion\Truck_ext01_CO.paa",
+            "\z\OCI\addons\blackhorse\data\vehicles\stallion\Truck_ext02_CO.paa",
+            "\z\OCI\addons\blackhorse\data\vehicles\stallion\Truck_cargo_CO.paa",
+            "\A3\Structures_F\Data\Metal\Containers\Containers_02_set_CO.paa"
         };
         textureList[] = {};
     };

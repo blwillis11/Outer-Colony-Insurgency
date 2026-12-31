@@ -149,24 +149,40 @@ class CfgVehicles
     class OCI_OCLF_CamoNet_Big_Woodland: CamoNet_BLUFOR_big_F
     {
         GEAR_COMMON(OCI_OCLF_CamoNet_Big_Woodland,"OCLF Camo Net (Vehicle, Woodland)","OCI_FieldGear_Nets_EdSubCat");
+        class EventHandlers
+        {
+            init = "(_this select 0) allowDamage false"; // or it collapses when it touches the tent under it
+        };
         faction = "Default";
         hiddenSelectionsTextures[] = {DATA_PATH(CamoNet_Woodland_CA.paa)};
     };
     class OCI_OCLF_CamoNet_Big_Desert: CamoNet_BLUFOR_big_F
     {
         GEAR_COMMON(OCI_OCLF_CamoNet_Big_Desert,"OCLF Camo Net (Vehicle, Desert)","OCI_FieldGear_Nets_EdSubCat");
+        class EventHandlers
+        {
+            init = "(_this select 0) allowDamage false"; // or it collapses when it touches the tent under it
+        };
         faction = "Default";
         hiddenSelectionsTextures[] = {DATA_PATH(CamoNet_Desert_CA.paa)};
     };
     class OCI_OCLF_CamoNet_Big_Arctic: CamoNet_BLUFOR_big_F
     {
         GEAR_COMMON(OCI_OCLF_CamoNet_Big_Arctic,"OCLF Camo Net (Vehicle, Arctic)","OCI_FieldGear_Nets_EdSubCat");
+        class EventHandlers
+        {
+            init = "(_this select 0) allowDamage false"; // or it collapses when it touches the tent under it
+        };
         faction = "Default";
         hiddenSelectionsTextures[] = {DATA_PATH(CamoNet_Arctic_CA.paa)};
     };
     class OCI_OCLF_CamoNet_Big_Tropic: CamoNet_BLUFOR_big_F
     {
         GEAR_COMMON(OCI_OCLF_CamoNet_Big_Tropic,"OCLF Camo Net (Vehicle, Tropic)","OCI_FieldGear_Nets_EdSubCat");
+        class EventHandlers
+        {
+            init = "(_this select 0) allowDamage false"; // or it collapses when it touches the tent under it
+        };
         faction = "Default";
         hiddenSelectionsTextures[] = {DATA_PATH(CamoNet_Tropic_CA.paa)};
     };

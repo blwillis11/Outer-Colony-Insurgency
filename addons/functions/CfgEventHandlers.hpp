@@ -53,3 +53,25 @@ class Extended_InitPost_EventHandlers
         };
     };
 };
+
+// The back of the Peacekeeper prisoner van can be locked
+class Extended_GetOut_EventHandlers
+{
+    class PK_Prisoner_Van
+    {
+        class OCI_Prisoners
+        {
+            getOut = "_this call OCI_fnc_prisonerOut";
+        };
+    };
+};
+class Extended_SeatSwitched_EventHandlers
+{
+    class PK_Prisoner_Van
+    {
+        class OCI_Prisoners
+        {
+            seatSwitched = "_this call OCI_fnc_prisonerSeat";
+        };
+    };
+};

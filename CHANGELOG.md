@@ -10,7 +10,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Colonists: 15 civilian vehicles with their own drivers, for Eden and Zeus: City Car, Jeep, Pickup, Minibus, Ambulance, Cargo Van, Intersystem News van, Flatbed, Box, Fuel and Heavy Trucks, Forklift, Tractor, Mongoose and a yellow work Warthog. Most come in random colors
 - Colonists: nine new people for Eden and Zeus: Crane Operator, Cargo Loader, Drill Operator, Mine Foreman, Mine Rescue, Police Officer, Police Sergeant, Detective and Priest, with five new groups. The police carry an M6 pistol; everyone else is unarmed
+- Colonists: a Motorboat, Harbor Boat, Water Scooter, orange Work Boat and a white and teal Shuttle (an unarmed Falcon) with its own Shuttle Pilot
+- Peacekeepers: a Police Car and a Prisoner Van, both with lights and a siren. The driver can lock the back of the van so prisoners can't get out; the driver or anyone outside can unlock it
+- Blackhorse: covered, repair, fuel and ammo Stallion trucks and an MRAP with a machine gun, plus two ready-made groups: Supply Convoy and Small Escort
 - Priest suits in black and gray, with a white collar and a cross, in the arsenal
+- Ready-made places for Eden and Zeus, under Compositions > Empty > [OCI] Outer Colony Insurgency: a Peacekeeper police station and detention center, a Blackhorse mining security post and corporate office, and an OCLF field hospital with a helipad and an OCLF anti-air and radar site, both in woodland, desert, arctic and tropic versions. They come without people or vehicles; the anti-air site has a C9 missile launcher, a Scythe gun and a radar bunker, all without crew
+- OCLF Army: Surgeon and Stretcher Bearer, and a Medical Team group with both and a Medic, in woodland, desert, arctic and tropic camo. The Surgeon's T-shirt uniform with gloves is in the arsenal
+- FOB platforms with one side of the railing open for a ladder, in olive, tan, white and green
+- Name signs for buildings (Police, Detention Center, Blackhorse) and a Field Hospital sign, on posts or for walls
 
 ## [1.5.2] - 2026-12-30
 ### Added

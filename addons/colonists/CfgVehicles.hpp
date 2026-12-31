@@ -722,6 +722,35 @@ class CfgVehicles
         };
     };
 
+    class OCI_Colonist_ShuttlePilot: OCI_Colonist_Base
+    {
+        SCOPE_S
+        SCOPEC_S
+        displayName = "[OCI] Shuttle Pilot";
+        uniformClass = "U_C_WorkerCoveralls";
+        linkedItems[] = {"H_HeadSet_white_F","ItemMap","ItemCompass","ItemWatch","ItemRadio"};
+        respawnLinkedItems[] = {"H_HeadSet_white_F","ItemMap","ItemCompass","ItemWatch","ItemRadio"};
+        uniformList[] =
+        {
+            "U_C_WorkerCoveralls", 1
+        };
+        headgearList[] =
+        {
+            "H_HeadSet_white_F", 1,
+            "H_HeadSet_yellow_F", 0.5
+        };
+        facewearList[] =
+        {
+            "G_Aviator", 1,
+            "G_Shades_Black", 0.5,
+            "None", 0.5
+        };
+        class EventHandlers: EventHandlers
+        {
+            postInit = "[(_this select 0), 1, nil, 1, 1, nil] call OCI_fnc_RandomizeGear";
+        };
+    };
+
     class OCI_Colonist_Priest: OCI_Colonist_Base
     {
         SCOPE_S
